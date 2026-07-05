@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Iterable
 
 from .config import SCHOLAR_UI_ARTIFACT_DIR
+from .search_memory import filter_candidates_by_memory
 
 
 def extract_year(text: str) -> str:
@@ -13,7 +14,12 @@ def extract_year(text: str) -> str:
     return match.group(0) if match else ""
 
 
-def load_add_articles_candidates(artifact_dir: Path | None = None) -> list[dict]:
+def load_add_articles_candidates(
+    artifact_dir: Path | None = None,
+    *,
+    memory: dict | None = None,
+    include_decided: bool = False,
+) -> list[dict]:
     base_dir = artifact_dir or SCHOLAR_UI_ARTIFACT_DIR
     if not base_dir.exists():
         return []
@@ -41,13 +47,20 @@ def load_add_articles_candidates(artifact_dir: Path | None = None) -> list[dict]
             existing = candidates_by_key.get(key)
             if existing is None or candidate["artifact_mtime"] >= existing.get("artifact_mtime", 0):
                 candidates_by_key[key] = candidate
-    return sorted(
+    candidates = sorted(
         candidates_by_key.values(),
         key=lambda candidate: (
             candidate.get("search_query", "").lower(),
             candidate.get("title", "").lower(),
         ),
     )
+    if memory is not None:
+        candidates = filter_candidates_by_memory(
+            candidates,
+            memory,
+            include_decided=include_decided,
+        )
+    return candidates
 
 
 def format_add_articles_candidates(
@@ -63,6 +76,9 @@ def format_add_articles_candidates(
     lines = []
     for index, row in enumerate(rows[:limit], start=1):
         status = "in profile" if row.get("in_profile") else "not in profile"
+        memory_status = row.get("memory_disposition", "")
+        if memory_status:
+            status = f"{status}, memory={memory_status}"
         lines.append(
             f"{index}. {row.get('title', '')} "
             f"({status}, doc_id={row.get('doc_id', '')}, query={row.get('search_query', '')})"

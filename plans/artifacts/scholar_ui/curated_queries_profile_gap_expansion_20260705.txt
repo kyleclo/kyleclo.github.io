@@ -1,0 +1,99 @@
+# 005 profile-gap Add Articles expansion
+# Strategy: profile papers that were weakly covered by prior memory, plus old
+# curated seeds that existed as files but were not represented in search memory.
+
+# Earlier curated seeds missing from persistent search memory
+OLMo
+"2 OLMo 2 Furious"
+Olmoe
+Molmo
+Pixmo
+Dolma
+S2ORC
+SciBERT
+"Semantic Scholar Open Data Platform"
+"CORD-19" "Wang"
+"COVID-19 open research dataset" "Wang"
+"Text mining approaches" "Wang"
+"Fact or Fiction" "Wadden"
+SciFact-open
+MultiVerS
+ROUTERRETRIEVER
+"Back to Basics" "Soldaini"
+FollowIR
+
+# Weakly covered current-profile title and identifier handles
+Molmo "Kyle Lo"
+PixMo "Kyle Lo"
+"Molmo and PixMo" "Kyle Lo"
+"2409.17146" "Kyle Lo"
+"10.1109/CVPR52734.2025.00018"
+RouterRetriever "Kyle Lo"
+"Routing over a Mixture of Expert Embedding Models" "Kyle Lo"
+"2409.02685" "Kyle Lo"
+"10.1609/aaai.v39i11.33306"
+Olmoe "Kyle Lo"
+"Open mixture-of-experts language models" "Kyle Lo"
+"2409.02060" "Kyle Lo"
+KIWI "Kyle Lo"
+"Knowledge-Intensive Writing Instructions" "Kyle Lo"
+"Answering Research Questions" "Kyle Lo"
+FollowIR "Kyle Lo"
+"Teaching Information Retrieval Models to Follow Instructions" "Kyle Lo"
+"2403.15246" "Kyle Lo"
+"Semantic Scholar Open Data Platform" "Kyle Lo"
+"2301.10140" "Kyle Lo"
+S2ORC "Kyle Lo"
+"Semantic Scholar Open Research Corpus" "Kyle Lo"
+SciBERT "Kyle Lo"
+BLOOM "Kyle Lo"
+"176B-Parameter" "Kyle Lo"
+"2211.05100" "Kyle Lo"
+"BigScience ROOTS" "Kyle Lo"
+"1.6TB Composite Multilingual Dataset" "Kyle Lo"
+"Data Governance" "Kyle Lo"
+"Large-Scale Data-Driven Language Technology" "Kyle Lo"
+"2206.03216" "Kyle Lo"
+"Exploring the Role of Local and Global Explanations" "Kyle Lo"
+"Local and Global Explanations" "Kyle Lo"
+"Information-Seeking Questions" "Kyle Lo"
+"Anchored in Research Papers" "Kyle Lo"
+"10.18653/v1/2021.naacl-main.365"
+"Discourse Understanding" "Kyle Lo"
+"Factual Consistency in Abstractive Summarization" "Kyle Lo"
+"10.18653/v1/2021.eacl-main.34"
+TREC-COVID "Kyle Lo"
+"Constructing a Pandemic Information Retrieval Test Collection" "Kyle Lo"
+"2005.04474" "Kyle Lo"
+"TREC-COVID" "Ellen Voorhees"
+"rationale and structure" "TREC-COVID" "Kyle Lo"
+"Combining Distant and Direct Supervision" "Kyle Lo"
+"Neural Relation Extraction" "Kyle Lo"
+"10.18653/v1/N19-1184"
+"Ontology alignment" "Kyle Lo"
+"biomedical domain" "Kyle Lo"
+"10.18653/v1/W18-2306"
+CORD-19 "Kyle Lo"
+"COVID-19 Open Research Dataset" "Kyle Lo"
+"Text mining approaches" "Kyle Lo"
+"Fact or Fiction" "Kyle Lo"
+"SciFact-open" "Kyle Lo"
+MultiVerS "Kyle Lo"
+"Back to Basics" "Kyle Lo"
+
+# Coauthor handles from weakly covered current-profile papers
+"Kyle Lo" "Matt Deitke"
+"Kyle Lo" "Hyunji Lee"
+"Kyle Lo" "Fangyuan Xu"
+"Kyle Lo" "Orion Weller"
+"Kyle Lo" "Teven Le Scao"
+"Kyle Lo" "Yacine Jernite"
+"Kyle Lo" "Hugo Laurencon"
+"Kyle Lo" "Marissa Radensky"
+"Kyle Lo" "Pradeep Dasigi"
+"Kyle Lo" "Saadia Gabriel"
+"Kyle Lo" "Kirk Roberts"
+"Kyle Lo" "Tasmeer Alam"
+"Kyle Lo" "Mark Neumann"
+"Kyle Lo" "Waleed Ammar"
+"Kyle Lo" "Chandra Bhagavatula"

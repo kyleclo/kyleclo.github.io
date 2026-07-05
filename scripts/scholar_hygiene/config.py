@@ -12,6 +12,7 @@ ISSUES_JSON_FILE = REPO_ROOT / "_bibliography" / "scholar_issues.json"
 ISSUES_CSV_FILE = REPO_ROOT / "_bibliography" / "scholar_issues.csv"
 STATE_JSON_FILE = REPO_ROOT / "_bibliography" / "scholar_state.json"
 DISMISSALS_JSON_FILE = REPO_ROOT / "_bibliography" / "scholar_dismissals.json"
+ADD_ARTICLES_MEMORY_FILE = REPO_ROOT / "_bibliography" / "scholar_add_articles_memory.json"
 SCHOLAR_UI_ARTIFACT_DIR = REPO_ROOT / "plans" / "artifacts" / "scholar_ui"
 LOCAL_SCHOLAR_UI_ARTIFACT_DIR = REPO_ROOT / "_local" / "scholar_ui"
 

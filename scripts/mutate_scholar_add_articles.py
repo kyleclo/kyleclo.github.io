@@ -27,7 +27,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.investigate_scholar_ui import default_artifact_dir
 from scripts.parse_scholar_add_articles_snapshot import parse_snapshot
 from scripts.parse_scholar_add_articles_snapshot import normalize_space
-from scripts.scholar_hygiene.config import LOCAL_SCHOLAR_UI_ARTIFACT_DIR, SCHOLAR_UI_ARTIFACT_DIR
+from scripts.scholar_hygiene.config import (
+    ADD_ARTICLES_MEMORY_FILE,
+    LOCAL_SCHOLAR_UI_ARTIFACT_DIR,
+    SCHOLAR_UI_ARTIFACT_DIR,
+)
+from scripts.scholar_hygiene.search_memory import (
+    load_search_memory,
+    record_candidate_decision,
+    save_search_memory,
+)
 
 
 def normalize_title_text(text: str) -> str:
@@ -75,6 +84,8 @@ async def run(
     execute: bool,
     artifact_dir: Path,
     wait_seconds: int,
+    update_search_memory: bool,
+    search_memory_path: Path,
 ) -> None:
     from playwright.async_api import async_playwright
 
@@ -404,6 +415,19 @@ async def run(
             "visible_row_count_after": len(post_rows),
             "post_artifacts": {key: str(value) for key, value in post_artifacts.items()},
         }
+        if update_search_memory:
+            memory = load_search_memory(search_memory_path)
+            record_candidate_decision(
+                memory,
+                doc_id=doc_id,
+                title=target_row.get("title", ""),
+                authors_venue=target_row.get("authors_venue", ""),
+                disposition="added",
+                reason="confirmed_add_articles_mutation",
+                source_query=query or await add_articles_search_query(page),
+            )
+            save_search_memory(memory, search_memory_path)
+            outcome["search_memory_updated"] = str(search_memory_path)
         print("")
         print(json.dumps(outcome, indent=2, sort_keys=True))
         await browser.close()
@@ -456,6 +480,17 @@ def main() -> None:
         default=20,
         help="How long to wait for the modal and post-click queue change.",
     )
+    parser.add_argument(
+        "--memory-path",
+        type=Path,
+        default=ADD_ARTICLES_MEMORY_FILE,
+        help="Path to the Add Articles search memory JSON to update after successful execution.",
+    )
+    parser.add_argument(
+        "--no-update-memory",
+        action="store_true",
+        help="Do not record a successful Add in Add Articles search memory.",
+    )
     args = parser.parse_args()
     asyncio.run(
         run(
@@ -469,6 +504,8 @@ def main() -> None:
             execute=args.execute,
             artifact_dir=args.artifact_dir,
             wait_seconds=args.wait_seconds,
+            update_search_memory=not args.no_update_memory,
+            search_memory_path=args.memory_path,
         )
     )
 
