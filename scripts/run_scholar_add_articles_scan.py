@@ -33,6 +33,18 @@ def main() -> None:
     parser.add_argument("--cdp-url", default="http://127.0.0.1:9222")
     parser.add_argument("--artifact-dir", type=Path, default=default_artifact_dir())
     parser.add_argument("--capture-add-articles-pages", type=int, default=3)
+    parser.add_argument(
+        "--max-queries",
+        type=int,
+        default=3,
+        help="Safety cap for query-file length. Raise explicitly for broader read-only scans.",
+    )
+    parser.add_argument(
+        "--max-add-articles-pages",
+        type=int,
+        default=3,
+        help="Safety cap for --capture-add-articles-pages. Raise explicitly for broader read-only scans.",
+    )
     parser.add_argument("--between-pages-seconds", type=int, default=8)
     parser.add_argument("--between-queries-seconds", type=int, default=12)
     parser.add_argument("--wait-seconds", type=int, default=45)
@@ -42,12 +54,21 @@ def main() -> None:
     queries = load_queries(args.query_file)
     if not queries:
         parser.error("query file did not contain any usable queries")
-    if len(queries) > 3:
-        parser.error("query file must contain at most 3 queries during investigation")
+    if args.max_queries < 1:
+        parser.error("--max-queries must be at least 1")
+    if len(queries) > args.max_queries:
+        parser.error(
+            f"query file contains {len(queries)} queries, exceeding --max-queries {args.max_queries}"
+        )
     if args.capture_add_articles_pages < 1:
         parser.error("--capture-add-articles-pages must be at least 1")
-    if args.capture_add_articles_pages > 3:
-        parser.error("--capture-add-articles-pages must not exceed 3 during investigation")
+    if args.max_add_articles_pages < 1:
+        parser.error("--max-add-articles-pages must be at least 1")
+    if args.capture_add_articles_pages > args.max_add_articles_pages:
+        parser.error(
+            "--capture-add-articles-pages exceeds "
+            f"--max-add-articles-pages {args.max_add_articles_pages}"
+        )
 
     asyncio.run(
         run(

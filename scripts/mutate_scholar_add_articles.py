@@ -22,9 +22,14 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import parse_qs, unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.investigate_scholar_ui import default_artifact_dir
+from scripts.investigate_scholar_ui import (
+    default_artifact_dir,
+    extract_query_from_relative_url,
+    normalize_query_text,
+)
 from scripts.parse_scholar_add_articles_snapshot import parse_snapshot
 from scripts.parse_scholar_add_articles_snapshot import normalize_space
 from scripts.scholar_hygiene.config import LOCAL_SCHOLAR_UI_ARTIFACT_DIR, SCHOLAR_UI_ARTIFACT_DIR
@@ -79,9 +84,9 @@ async def run(
 
     async def page_markers(page) -> dict[str, bool]:
         return {
-            "has_add_articles_input": await page.locator("#gsc_ia_ac").count() > 0,
-            "has_add_articles_results": await page.locator("#gsc_ia_res").count() > 0,
-            "has_add_articles_dialog": await page.locator("#gsc_md_iad").count() > 0,
+            "has_add_articles_input": await page.locator("#gsc_ia_ac:visible").count() > 0,
+            "has_add_articles_results": await page.locator("#gsc_ia_res:visible").count() > 0,
+            "has_add_articles_dialog": await page.locator("#gsc_md_iad:visible").count() > 0,
         }
 
     async def wait_for_add_articles_ui(page, timeout_seconds: int) -> None:
@@ -132,12 +137,30 @@ async def run(
             })"""
         )
 
-    async def add_articles_search_query(page) -> str:
+    async def add_articles_input_query(page) -> str:
         input_locator = page.locator("#gsc_iads_tsi")
         if await input_locator.count() == 0:
             return ""
         value = await input_locator.first.input_value()
         return normalize_space(value)
+
+    async def add_articles_dom_query(page) -> str:
+        data = page.locator("#gsc_iadb_data")
+        if await data.count() > 0:
+            for attr in ("data-next", "data-prev"):
+                value = await data.first.get_attribute(attr)
+                query_text = extract_query_from_relative_url(value or "")
+                if query_text:
+                    return query_text
+        if "#d=gsc_md_iad" in page.url and "&u=" in page.url:
+            fragment = page.url.split("#", 1)[1]
+            params = parse_qs(fragment)
+            nested = unquote(params.get("u", [""])[0])
+            return extract_query_from_relative_url(nested)
+        return ""
+
+    async def add_articles_doc_ids(page) -> tuple[str, ...]:
+        return tuple(row.get("doc_id", "") for row in await add_articles_rows(page) if row.get("doc_id"))
 
     async def add_articles_start(page) -> str:
         data = page.locator("#gsc_iadb_data")
@@ -182,7 +205,71 @@ async def run(
         if not await checkbox.first.is_checked():
             await checkbox.first.evaluate("(node) => node.click()")
 
-    async def open_add_articles_modal_from_profile(page, query_text: str) -> None:
+    async def set_add_articles_query(page, query_text: str) -> None:
+        input_locator = page.locator("#gsc_iads_tsi")
+        if await input_locator.count() == 0:
+            raise RuntimeError("Could not find Add Articles query input after opening the modal.")
+        await input_locator.first.evaluate(
+            """(el, value) => {
+                el.value = value;
+                el.dispatchEvent(new Event("input", { bubbles: true }));
+                el.dispatchEvent(new Event("change", { bubbles: true }));
+            }""",
+            query_text,
+        )
+
+    async def submit_add_articles_query(
+        page,
+        query_text: str,
+        expected_visible_doc_id: str | None,
+    ) -> None:
+        form_locator = page.locator("#gsc_iads_frm")
+        if await form_locator.count() == 0:
+            raise RuntimeError("Could not find Add Articles form after opening the modal.")
+
+        normalized_query = normalize_query_text(query_text)
+        current_dom_query = await add_articles_dom_query(page)
+        current_start = await add_articles_start(page)
+        current_doc_ids = await add_articles_doc_ids(page)
+
+        previous_url = page.url
+        previous_start = current_start
+        previous_dom_query = current_dom_query
+        previous_doc_ids = current_doc_ids
+        await set_add_articles_query(page, query_text)
+        await form_locator.first.evaluate("(form) => form.requestSubmit()")
+
+        deadline = asyncio.get_running_loop().time() + wait_seconds
+        while asyncio.get_running_loop().time() < deadline:
+            await wait_for_add_articles_ui(page, 2)
+            current_start = await add_articles_start(page)
+            current_dom_query = await add_articles_dom_query(page)
+            current_input_query = normalize_query_text(await add_articles_input_query(page))
+            current_doc_ids = await add_articles_doc_ids(page)
+            url_changed = page.url != previous_url
+            start_changed = current_start != previous_start
+            query_matches = current_dom_query == normalized_query
+            input_matches = current_input_query == normalized_query
+            doc_ids_changed = current_doc_ids != previous_doc_ids
+            query_changed = current_dom_query != previous_dom_query
+
+            if (
+                expected_visible_doc_id
+                and expected_visible_doc_id in current_doc_ids
+                and input_matches
+                and (query_matches or not current_dom_query)
+            ):
+                return
+            if query_matches and (query_changed or doc_ids_changed or url_changed or start_changed):
+                return
+            await page.wait_for_timeout(500)
+        raise RuntimeError(f'Timed out waiting for Add Articles results for query "{query_text}".')
+
+    async def open_add_articles_modal_from_profile(
+        page,
+        query_text: str,
+        expected_visible_doc_id: str | None,
+    ) -> None:
         await wait_for_profile_page(page, wait_seconds)
         close_button = page.locator("#gsc_md_iad-x")
         if await close_button.count() > 0:
@@ -203,35 +290,9 @@ async def run(
         menu_item = page.locator("#gsc_dd_add-d a.gs_md_li").filter(has_text="Add articles")
         if await menu_item.count() == 0:
             raise RuntimeError("Could not find the Add articles menu item in the profile menu.")
-        await menu_item.first.click()
+        await menu_item.first.evaluate("(link) => link.click()")
         await wait_for_add_articles_ui(page, wait_seconds)
-        input_locator = page.locator("#gsc_iads_tsi")
-        if await input_locator.count() == 0:
-            raise RuntimeError("Could not find Add Articles query input after opening the modal.")
-        await input_locator.first.evaluate(
-            """(el, value) => {
-                el.value = value;
-                el.dispatchEvent(new Event("input", { bubbles: true }));
-                el.dispatchEvent(new Event("change", { bubbles: true }));
-            }""",
-            query_text,
-        )
-        form_locator = page.locator("#gsc_iads_frm")
-        if await form_locator.count() == 0:
-            raise RuntimeError("Could not find Add Articles form after opening the modal.")
-        previous_doc_ids = tuple(row.get("doc_id", "") for row in await add_articles_rows(page))
-        await form_locator.first.evaluate("(form) => form.requestSubmit()")
-        deadline = asyncio.get_running_loop().time() + wait_seconds
-        normalized_query = normalize_space(query_text)
-        while asyncio.get_running_loop().time() < deadline:
-            await wait_for_add_articles_ui(page, 2)
-            current_query = await add_articles_search_query(page)
-            rows = await add_articles_rows(page)
-            current_doc_ids = tuple(row.get("doc_id", "") for row in rows)
-            if current_query == normalized_query and current_doc_ids != previous_doc_ids:
-                return
-            await page.wait_for_timeout(500)
-        raise RuntimeError(f'Timed out waiting for Add Articles results for query "{query_text}".')
+        await submit_add_articles_query(page, query_text, expected_visible_doc_id)
 
     async def click_add_button(page) -> None:
         add_button = page.locator("#gsc_iad_add")
@@ -262,18 +323,53 @@ async def run(
             await page.wait_for_timeout(250)
         return False
 
+    async def retreat_add_articles_page(page) -> bool:
+        prev_button = page.locator("#gsc_iads_pp .gsc_pgn_ppr")
+        if await prev_button.count() == 0:
+            return False
+        if await prev_button.first.is_disabled():
+            return False
+        previous_start = await add_articles_start(page)
+        await prev_button.first.evaluate("(button) => button.click()")
+        deadline = asyncio.get_running_loop().time() + wait_seconds
+        while asyncio.get_running_loop().time() < deadline:
+            await wait_for_add_articles_ui(page, 2)
+            current_start = await add_articles_start(page)
+            if current_start != previous_start:
+                return True
+            await page.wait_for_timeout(250)
+        return False
+
+    def add_articles_start_matches(current_start: str, desired_start: str) -> bool:
+        if desired_start in {"", "1"}:
+            return current_start in {"", "1"}
+        return current_start == desired_start
+
     async def page_to_add_articles_start(page, desired_start: str) -> None:
         current_start = await add_articles_start(page)
-        if current_start == desired_start:
+        if add_articles_start_matches(current_start, desired_start):
             return
+        try:
+            current_offset = int(current_start or "1")
+            desired_offset = int(desired_start or "1")
+        except ValueError:
+            current_offset = 1
+            desired_offset = 1
         max_steps = 20
         for _ in range(max_steps):
-            advanced = await advance_add_articles_page(page)
-            if not advanced:
+            if current_offset > desired_offset:
+                changed_page = await retreat_add_articles_page(page)
+            else:
+                changed_page = await advance_add_articles_page(page)
+            if not changed_page:
                 break
             current_start = await add_articles_start(page)
-            if current_start == desired_start:
+            if add_articles_start_matches(current_start, desired_start):
                 return
+            try:
+                current_offset = int(current_start or "1")
+            except ValueError:
+                current_offset = 1
         raise RuntimeError(
             f"Could not reach Add Articles start={desired_start} within the bounded page limit."
         )
@@ -311,7 +407,12 @@ async def run(
             context = await browser.new_context()
         page = await select_existing_page(context)
         if query:
-            await open_add_articles_modal_from_profile(page, query)
+            expected_visible_doc_id = doc_id if target_start in {"", "1", None} else None
+            await open_add_articles_modal_from_profile(
+                page,
+                query,
+                expected_visible_doc_id=expected_visible_doc_id,
+            )
         else:
             await wait_for_add_articles_ui(page, wait_seconds)
         if target_start:
@@ -346,7 +447,11 @@ async def run(
             print("Dry run only. No mutation was performed.")
             print(f'If this reviewed row is correct, rerun with: --execute --confirm "{expected_confirmation}"')
             await browser.close()
-            return
+            return {
+                "mode": "dry_run",
+                "summary": summary,
+                "expected_confirmation": expected_confirmation,
+            }
 
         await ensure_candidate_selected(page, target_row["checkbox_id"])
         await click_add_button(page)
@@ -366,6 +471,12 @@ async def run(
         print("")
         print(json.dumps(outcome, indent=2, sort_keys=True))
         await browser.close()
+        return {
+            "mode": "execute",
+            "summary": summary,
+            "outcome": outcome,
+            "expected_confirmation": expected_confirmation,
+        }
 
 
 def main() -> None:

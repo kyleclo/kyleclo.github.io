@@ -126,7 +126,7 @@ async def run(
         while asyncio.get_running_loop().time() < deadline:
             has_input = await page.locator("#gsc_ia_ac:visible").count() > 0
             has_results = await page.locator("#gsc_ia_res:visible").count() > 0
-            has_dialog = await page.locator("#gsc_md_iad").count() > 0
+            has_dialog = await page.locator("#gsc_md_iad:visible").count() > 0
             if trace_navigation:
                 trace = await trace_page_state(page)
                 trace_key = (trace["url"], "|".join(trace["visible_markers"]))
@@ -159,9 +159,9 @@ async def run(
             "has_profile_name": await page.locator("#gsc_prf_in").count() > 0,
             "has_detail_title": await page.locator("#gsc_oci_title").count() > 0,
             "has_versions_results": await page.locator(".gs_r.gs_or.gs_scl").count() > 0,
-            "has_add_articles_input": await page.locator("#gsc_ia_ac").count() > 0,
-            "has_add_articles_results": await page.locator("#gsc_ia_res").count() > 0,
-            "has_add_articles_dialog": await page.locator("#gsc_md_iad").count() > 0,
+            "has_add_articles_input": await page.locator("#gsc_ia_ac:visible").count() > 0,
+            "has_add_articles_results": await page.locator("#gsc_ia_res:visible").count() > 0,
+            "has_add_articles_dialog": await page.locator("#gsc_md_iad:visible").count() > 0,
         }
 
     async def add_articles_dom_query(page) -> str:
@@ -223,7 +223,7 @@ async def run(
         menu_item = page.locator("#gsc_dd_add-d a.gs_md_li").filter(has_text="Add articles")
         if await menu_item.count() == 0:
             raise RuntimeError("Could not find the Add articles menu item in the profile menu.")
-        await menu_item.first.click()
+        await menu_item.first.evaluate("(link) => link.click()")
         await wait_for_add_articles_ui(page, wait_seconds)
         await submit_add_articles_query(page, query_text, wait_seconds)
 
@@ -524,7 +524,7 @@ async def run(
                     f"Waiting {wait_seconds} seconds for manual login / page settling "
                     f"before capturing a {capture_kind} screenshot and HTML snapshot."
                 )
-                if wait_for_add_articles:
+                if wait_for_add_articles and not add_articles_queries:
                     await wait_for_add_articles_ui(page, wait_seconds)
                     print("Detected visible add-articles UI; capturing immediately.")
                 else:
@@ -575,6 +575,12 @@ def main() -> None:
             "Curated Add Articles query to run in the already-open modal. "
             "Repeat this flag for multiple queries."
         ),
+    )
+    parser.add_argument(
+        "--max-add-articles-queries",
+        type=int,
+        default=3,
+        help="Safety cap for repeated --add-articles-query. Raise explicitly for broader read-only scans.",
     )
     parser.add_argument(
         "--capture-profile",
@@ -657,6 +663,12 @@ def main() -> None:
         ),
     )
     parser.add_argument(
+        "--max-add-articles-pages",
+        type=int,
+        default=3,
+        help="Safety cap for --capture-add-articles-pages. Raise explicitly for broader read-only scans.",
+    )
+    parser.add_argument(
         "--between-pages-seconds",
         type=int,
         default=8,
@@ -671,10 +683,21 @@ def main() -> None:
     args = parser.parse_args()
     if args.capture_add_articles_pages < 1:
         parser.error("--capture-add-articles-pages must be at least 1")
-    if args.capture_add_articles_pages > 3:
-        parser.error("--capture-add-articles-pages must not exceed 3 during investigation")
-    if len(args.add_articles_queries) > 3:
-        parser.error("--add-articles-query must not be provided more than 3 times during investigation")
+    if args.max_add_articles_pages < 1:
+        parser.error("--max-add-articles-pages must be at least 1")
+    if args.capture_add_articles_pages > args.max_add_articles_pages:
+        parser.error(
+            "--capture-add-articles-pages exceeds "
+            f"--max-add-articles-pages {args.max_add_articles_pages}"
+        )
+    if args.max_add_articles_queries < 1:
+        parser.error("--max-add-articles-queries must be at least 1")
+    if len(args.add_articles_queries) > args.max_add_articles_queries:
+        parser.error(
+            "--add-articles-query was provided "
+            f"{len(args.add_articles_queries)} times, exceeding --max-add-articles-queries "
+            f"{args.max_add_articles_queries}"
+        )
     asyncio.run(
         run(
             args.query,
