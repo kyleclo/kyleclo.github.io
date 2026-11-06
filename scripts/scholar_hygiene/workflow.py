@@ -13,6 +13,7 @@ from .detector import (
     write_issue_artifacts,
 )
 from .expected import load_expected_papers
+from .search_memory import load_search_memory
 from .ui_artifacts import load_add_articles_candidates
 from .utils import title_similarity
 
@@ -46,7 +47,7 @@ def collect_issues() -> list[dict]:
         conn.close()
 
     expected_papers = load_expected_papers()
-    add_articles_candidates = load_add_articles_candidates()
+    add_articles_candidates = load_add_articles_candidates(memory=load_search_memory())
 
     missing = detect_missing_profile_articles(
         expected_papers,
@@ -111,7 +112,7 @@ def review_issues(issue_type: str | None = None, limit: int = 20) -> str:
         issues = json.loads(ISSUES_JSON_FILE.read_text())
     if issue_type:
         issues = [issue for issue in issues if issue["type"] == issue_type]
-    add_articles_candidates = load_add_articles_candidates()
+    add_articles_candidates = load_add_articles_candidates(memory=load_search_memory())
 
     lines = []
     for index, issue in enumerate(issues[:limit], start=1):

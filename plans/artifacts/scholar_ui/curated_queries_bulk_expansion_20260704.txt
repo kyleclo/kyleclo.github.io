@@ -1,0 +1,26 @@
+# 003 bulk Add Articles expansion
+# Broad author/name queries
+Kyle Lo
+"Kyle Lo" scholar
+"Kyle Lo" "Allen Institute for AI"
+"K Lo" "Allen Institute for AI"
+"Kyle Lo" "Semantic Scholar"
+
+# Coauthor-pair expansion queries
+"Kyle Lo" "Lucy Lu Wang"
+"Kyle Lo" "Joseph Chee Chang"
+"Kyle Lo" "Andrew Head"
+"Kyle Lo" "Luca Soldaini"
+"Kyle Lo" "David Wadden"
+"Kyle Lo" "Doug Downey"
+"Kyle Lo" "Hannaneh Hajishirzi"
+
+# Project/title-family expansion queries
+"Semantic Reader Project"
+"PaperMage" "Kyle Lo"
+"CiteSee" "Kyle Lo"
+"SciRIFF" "Kyle Lo"
+"ArxivDIGESTables" "Kyle Lo"
+"olmOCR" "Kyle Lo"
+"FlexOlmo" "Kyle Lo"
+"Olmix" "Kyle Lo"
