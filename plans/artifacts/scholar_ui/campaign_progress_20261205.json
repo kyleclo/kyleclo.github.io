@@ -1,0 +1,80 @@
+{
+  "recorded_at": "2026-12-05T18:56:19.961946+00:00",
+  "coverage_file": "_local/scholar_ui/campaign_20261205/coverage.json",
+  "coverage_sha256": "3bdd39f492aa290eb6a71c0bada8dad23125036151a418cd6a50d180798aee83",
+  "total_paper_records": 170,
+  "searched_paper_records": 2,
+  "searched_titles": [
+    "peS2o (pretraining efficiently on S2ORC) dataset",
+    "S2ORC: The semantic scholar open research corpus"
+  ],
+  "queries": [
+    {
+      "query": "\"peS2o (pretraining efficiently on S2ORC) dataset\"",
+      "status": "exhausted",
+      "pages": 1,
+      "result_count": 2,
+      "unlinked_count": 0,
+      "stop_reason": "no_next_page",
+      "page_starts": [
+        "1"
+      ]
+    },
+    {
+      "query": "\"S2ORC: The semantic scholar open research corpus\"",
+      "status": "exhausted",
+      "pages": 1,
+      "result_count": 1,
+      "unlinked_count": 0,
+      "stop_reason": "no_next_page",
+      "page_starts": [
+        "1"
+      ]
+    },
+    {
+      "query": "peS2o (pretraining efficiently on S2ORC) dataset",
+      "status": "exhausted",
+      "pages": 14,
+      "result_count": 140,
+      "unlinked_count": 123,
+      "stop_reason": "no_next_page",
+      "page_starts": [
+        "1",
+        "11",
+        "21",
+        "31",
+        "41",
+        "51",
+        "61",
+        "71",
+        "81",
+        "91",
+        "101",
+        "111",
+        "121",
+        "131"
+      ]
+    },
+    {
+      "query": "S2ORC: The semantic scholar open research corpus",
+      "status": "exhausted",
+      "pages": 1,
+      "result_count": 1,
+      "unlinked_count": 0,
+      "stop_reason": "no_next_page",
+      "page_starts": [
+        "1"
+      ]
+    }
+  ],
+  "review_candidates": [],
+  "stop_reason": "paper_budget",
+  "limits": {
+    "between_pages_seconds": 8,
+    "between_queries_seconds": 12,
+    "low_yield_pages": 8,
+    "pages_per_query": 20
+  },
+  "account_mutations": 0,
+  "assessment": "Quoted and unquoted queries completed for two title records. No title-matched unlinked candidate was flagged; no unlinked result showed K Lo or Kyle Lo in the visible author snippet. These checks do not establish that every unlinked result is unrelated, nor that the full profile is complete. Candidate identity and any correction still require review."
+}
