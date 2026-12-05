@@ -99,6 +99,17 @@
       "title": "BooookScore: a systematic exploration of book-length summarization in the era of LLMs (2024)",
       "title_fingerprint": "booookscore a systematic exploration of book length summarization in the era of llms 2024"
     },
+    "8dVKLI6pdEYJ": {
+      "authors_venue": "P Walsh, L Soldaini, D Groeneveld, K Lo, S Arora\u2026\u00a0- Preprint",
+      "decided_at": "2026-11-07T02:52:28Z",
+      "disposition": "added",
+      "doc_id": "8dVKLI6pdEYJ",
+      "note": "",
+      "reason": "confirmed_add_articles_mutation",
+      "source_query": "\"2 OLMo 2 Furious\"",
+      "title": "Faeze Brahman, Christopher Clark, Pradeep Dasigi, Nouha Dziri, Michal Guerquin, and 20 others. 2025. 2 OLMo 2 Furious",
+      "title_fingerprint": "faeze brahman christopher clark pradeep dasigi nouha dziri michal guerquin and 20 others 2025 2 olmo 2 furious"
+    },
     "BZu165jmnP4J": {
       "authors_venue": "I Beltagy, K Lo, A Cohan\u00a0- arXiv preprint arXiv:1903.10676, 2019",
       "decided_at": "2026-07-05T06:01:24Z",
