@@ -1,43 +1,133 @@
 {
-  "recorded_at": "2026-12-05T18:56:19.961946+00:00",
+  "recorded_at": "2026-12-05T19:47:00.665754+00:00",
   "coverage_file": "_local/scholar_ui/campaign_20261205/coverage.json",
-  "coverage_sha256": "3bdd39f492aa290eb6a71c0bada8dad23125036151a418cd6a50d180798aee83",
+  "coverage_sha256": "6dc60080e7847d36f7c015991883291f0c3d2d909a73fb1dde0ff55d61f5152f",
   "total_paper_records": 170,
-  "searched_paper_records": 2,
+  "searched_paper_records": 10,
   "searched_titles": [
     "peS2o (pretraining efficiently on S2ORC) dataset",
-    "S2ORC: The semantic scholar open research corpus"
+    "S2ORC: The semantic scholar open research corpus",
+    "S2ORC: the semantic scholar open research corpus (No. arXiv: 1911.02782). 2020. arXiv. 10.48550",
+    "S2ORC: The Semantic Scholar Open Research Corpus. Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+    "SciBERT: A Pretrained Language Model for Scientific 798 Text",
+    "SciBERT: A pretrained language model for scientific text",
+    "SciBERT: A Pretrained Language Model for Scientific Text, EMNLP 2019",
+    "SciBERT: A Pretrained Language Model for Scientific Text. 3606-3611. 10.18653/v1",
+    "SciBERT: A pretrained language model for scientific text. arXiv 2019",
+    "SciBERT: A pretrained language model for scientific text. In arXiv [cs. CL]. arXiv"
   ],
   "queries": [
     {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
       "query": "\"peS2o (pretraining efficiently on S2ORC) dataset\"",
-      "status": "exhausted",
-      "pages": 1,
       "result_count": 2,
-      "unlinked_count": 0,
+      "status": "exhausted",
       "stop_reason": "no_next_page",
-      "page_starts": [
-        "1"
-      ]
+      "unlinked_count": 0
     },
     {
-      "query": "\"S2ORC: The semantic scholar open research corpus\"",
-      "status": "exhausted",
+      "page_starts": [
+        "1"
+      ],
       "pages": 1,
+      "query": "\"S2ORC: the semantic scholar open research corpus (No. arXiv: 1911.02782). 2020. arXiv. 10.48550\"",
       "result_count": 1,
-      "unlinked_count": 0,
+      "status": "exhausted",
       "stop_reason": "no_next_page",
-      "page_starts": [
-        "1"
-      ]
+      "unlinked_count": 0
     },
     {
-      "query": "peS2o (pretraining efficiently on S2ORC) dataset",
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "\"S2ORC: The semantic scholar open research corpus\"",
+      "result_count": 1,
       "status": "exhausted",
-      "pages": 14,
-      "result_count": 140,
-      "unlinked_count": 123,
       "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "\"S2ORC: The Semantic Scholar Open Research Corpus. Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics\"",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "\"SciBERT: A Pretrained Language Model for Scientific 798 Text\"",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "\"SciBERT: A pretrained language model for scientific text\"",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "\"SciBERT: A Pretrained Language Model for Scientific Text, EMNLP 2019\"",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "\"SciBERT: A Pretrained Language Model for Scientific Text. 3606-3611. 10.18653/v1\"",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "\"SciBERT: A pretrained language model for scientific text. arXiv 2019\"",
+      "result_count": 2,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 1
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "\"SciBERT: A pretrained language model for scientific text. In arXiv [cs. CL]. arXiv\"",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
       "page_starts": [
         "1",
         "11",
@@ -53,22 +143,163 @@
         "111",
         "121",
         "131"
-      ]
+      ],
+      "pages": 14,
+      "query": "peS2o (pretraining efficiently on S2ORC) dataset",
+      "result_count": 140,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 123
     },
     {
-      "query": "S2ORC: The semantic scholar open research corpus",
-      "status": "exhausted",
-      "pages": 1,
-      "result_count": 1,
-      "unlinked_count": 0,
-      "stop_reason": "no_next_page",
       "page_starts": [
         "1"
-      ]
+      ],
+      "pages": 1,
+      "query": "S2ORC: The semantic scholar open research corpus",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "S2ORC: the semantic scholar open research corpus (No. arXiv: 1911.02782). 2020. arXiv. 10.48550",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "S2ORC: The Semantic Scholar Open Research Corpus. Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "SciBERT: A Pretrained Language Model for Scientific 798 Text",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "SciBERT: A pretrained language model for scientific text",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "SciBERT: A Pretrained Language Model for Scientific Text, EMNLP 2019",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "SciBERT: A Pretrained Language Model for Scientific Text. 3606-3611. 10.18653/v1",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1"
+      ],
+      "pages": 1,
+      "query": "SciBERT: A pretrained language model for scientific text. arXiv 2019",
+      "result_count": 1,
+      "status": "exhausted",
+      "stop_reason": "no_next_page",
+      "unlinked_count": 0
+    },
+    {
+      "page_starts": [
+        "1",
+        "11",
+        "21",
+        "31",
+        "41",
+        "51",
+        "61",
+        "71",
+        "81",
+        "91",
+        "101",
+        "111",
+        "121",
+        "131",
+        "141",
+        "151",
+        "161",
+        "171",
+        "181",
+        "191"
+      ],
+      "pages": 20,
+      "query": "SciBERT: A pretrained language model for scientific text. In arXiv [cs. CL]. arXiv",
+      "result_count": 200,
+      "status": "capped",
+      "stop_reason": "page_cap",
+      "unlinked_count": 197
     }
   ],
-  "review_candidates": [],
-  "stop_reason": "paper_budget",
+  "review_candidates": [
+    {
+      "artifact_file": "_local/scholar_ui/campaign_20261205/captures/c04e8c31f7d6725b1cde0968a7c0f9c9a6a6ef09b35d9672dbc6c21210273af5/1/current_page_20261205_110034_add_articles.json",
+      "authors_venue": "I Beltagy, K Lo, A Cohan - arXiv preprint arXiv:1903.10676, 1903",
+      "doc_id": "rxrSJhtguLMJ",
+      "paper_id": "968b7ef7ffa61693b717d5c048d4ba7c348bff8c525db92e2fd2f5be1963cedb",
+      "status": "needs_review",
+      "title": "SciBERT: A pretrained language model for scientific text. arXiv; 2019;[DOI: https://dx. doi. org/10.48550/arXiv",
+      "title_similarity": 0.7857
+    },
+    {
+      "artifact_file": "_local/scholar_ui/campaign_20261205/captures/ab5bb4a62cf11cc89e678ac597dccebf23376f43a2c53ebf83edafb7f3edb5c3/1/current_page_20261205_110330_add_articles.json",
+      "authors_venue": "I Beltagy, K Lo, A Cohan - 1903",
+      "doc_id": "1Q4bPZGZIncJ",
+      "paper_id": "ab5bb4a62cf11cc89e678ac597dccebf23376f43a2c53ebf83edafb7f3edb5c3",
+      "status": "needs_review",
+      "title": "SciBERT: a pretrained language model for scientific text. arXiv [csCL]. 2019",
+      "title_similarity": 0.9116
+    },
+    {
+      "artifact_file": "_local/scholar_ui/campaign_20261205/captures/ab5bb4a62cf11cc89e678ac597dccebf23376f43a2c53ebf83edafb7f3edb5c3/1/current_page_20261205_110356_add_articles.json",
+      "authors_venue": "I Beltagy, K Lo, A Cohan - 1903",
+      "doc_id": "rPpOIh2V0HAJ",
+      "paper_id": "ab5bb4a62cf11cc89e678ac597dccebf23376f43a2c53ebf83edafb7f3edb5c3",
+      "status": "needs_review",
+      "title": "SciBERT: A pretrained language model for scientific text. arXiv [cs. CL]",
+      "title_similarity": 0.9371
+    }
+  ],
+  "stop_reason": "candidate_review",
   "limits": {
     "between_pages_seconds": 8,
     "between_queries_seconds": 12,
@@ -76,5 +307,31 @@
     "pages_per_query": 20
   },
   "account_mutations": 0,
-  "assessment": "Quoted and unquoted queries completed for two title records. No title-matched unlinked candidate was flagged; no unlinked result showed K Lo or Kyle Lo in the visible author snippet. These checks do not establish that every unlinked result is unrelated, nor that the full profile is complete. Candidate identity and any correction still require review."
+  "latest_run": {
+    "authorized_max_papers": 10,
+    "authorized_max_queries": 20,
+    "authorized_max_pages": 400,
+    "searched_paper_records": 8,
+    "queries": 16,
+    "pages": 35,
+    "candidate_stop_threshold": 2,
+    "candidate_count_at_stop": 3,
+    "candidate_stop_granularity": "after each query; final query yielded two new candidates, increasing total from one to three"
+  },
+  "post_run_profile_verification": {
+    "status": "not_performed",
+    "reason": "Playwright unavailable in offline cache; no packages downloaded. Search captures are not a fresh complete profile comparison."
+  },
+  "offline_detector": {
+    "report_directory": "_local/scholar_ui/campaign_20261205/review_next10",
+    "issue_count": 12,
+    "membership_snapshot": "_local/scholar_ui/campaign_20261205/profile_baseline.json",
+    "fresh_post_run_snapshot": false
+  },
+  "assessment": "Eight additional title records searched; stopped for review before the ten-record budget. Three enabled, unlinked SciBERT variants have visible authors I Beltagy, K Lo, A Cohan. One also names arXiv:1903.10676. These are unapproved review candidates, not verified adds. One broad query reached the 20-page cap; coverage is bounded, not exhaustive. Other unlinked results remain unreviewed.",
+  "next_steps": [
+    "Inspect the three SciBERT variants and choose two for the live add-batch test; dry-run exact identities before asking for approval.",
+    "Restore the browser dependency with permission if not available locally, then capture a fresh complete profile comparison.",
+    "Before a further broad scan, consider checking candidate thresholds after each page rather than only after each query."
+  ]
 }

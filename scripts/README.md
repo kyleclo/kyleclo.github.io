@@ -104,7 +104,12 @@ the intended canonical entry and unrelated metadata were preserved, and the surv
 The profile went from 151 to 150 entries. The two-item add batch is still pending: bounded searches on December 5
 found no verified missing candidate pair. The first 120 Kyle Lo results and three title queries were reviewed;
 unlinked results remain unapproved. No additional articles were added, and a fresh 150-entry profile comparison
-confirmed unchanged membership and metadata after the scans. The paper-by-paper campaign has started; its resumable ledger records actual query coverage.
+confirmed unchanged membership and metadata after the scans. The paper-by-paper campaign has searched 10 of
+170 title records (20 queries, 52 pages). The next-ten run stopped after eight additional records when three
+unapproved SciBERT variants needed review. One query hit the 20-page cap. Candidate stops currently occur after
+each query, so the final query raised the pending count from one to three. The final profile comparison for this
+campaign checkpoint remains pending because Playwright was unavailable in the offline cache; no download was attempted.
+See `plans/artifacts/scholar_ui/campaign_progress_20261205.json` for the bounded coverage and review candidates.
 
 `scholar_campaign.py --profile-snapshot SNAPSHOT --output-dir NEW_DIRECTORY` creates a paper coverage ledger
 and query list. Use 20 pages per query, eight low-yield pages, eight seconds between pages, and twelve seconds
