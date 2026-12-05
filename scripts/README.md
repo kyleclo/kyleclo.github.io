@@ -101,7 +101,10 @@ An explicitly approved single add (`8dVKLI6pdEYJ`) was verified by a fresh in-pr
 151-entry profile comparison with no unrelated changes. Loaded-result pagination was exercised over two pages.
 The initial search exposed and fixed a loading-dialog capture race. The first live merge passed on December 5: the approved OLMo duplicate disappeared,
 the intended canonical entry and unrelated metadata were preserved, and the survivor detail contained the added variant.
-The profile went from 151 to 150 entries. The two-item add batch is still pending; the full search campaign has not run.
+The profile went from 151 to 150 entries. The two-item add batch is still pending: bounded searches on December 5
+found no verified missing candidate pair. The first 120 Kyle Lo results and three title queries were reviewed;
+unlinked results remain unapproved. No additional articles were added, and a fresh 150-entry profile comparison
+confirmed unchanged membership and metadata after the scans. The full search campaign has not run.
 
 `scholar_campaign.py --profile-snapshot SNAPSHOT --output-dir NEW_DIRECTORY` creates a paper coverage ledger
 and query list. Use 20 pages per query, eight low-yield pages, eight seconds between pages, and twelve seconds

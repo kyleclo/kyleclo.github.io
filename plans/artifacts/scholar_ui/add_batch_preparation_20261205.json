@@ -1,0 +1,373 @@
+{
+  "assessment": "Historical OpenScholar candidates are now in profile. The first 120 Kyle Lo results provided no verified missing paper; unlinked matches appear to be other authors. Targeted bibliography-title searches also produced no verified pair. Unlinked search results remain unapproved; this is not an exhaustive campaign or a claim that all papers are present.",
+  "evidence_files": [
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan/current_page_20261205_001004_add_articles.json",
+      "sha256": "e222939662631144d4f8587ccf93d2bbb7f24d0fc923ba0254189eb3bb873ae9"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan/current_page_20261205_001013_add_articles.json",
+      "sha256": "5c205fa1547bb6030d20ce09bb37284d8e9c8b3576d943ef5a768396288a2745"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan/current_page_20261205_001022_add_articles.json",
+      "sha256": "fdc7a1922f20c6370a2ebdcc09bf9fc479b0b1540dc4bc6ed46efe7a8c5239e6"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle/current_page_20261205_001055_add_articles.json",
+      "sha256": "ef1c290343693b0a841625d612a7689e006c8c3eac1169dd77c717322c2ee29d"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle/current_page_20261205_001104_add_articles.json",
+      "sha256": "86c329281dd789b1e1463ddbbcc0d03881895633c29e6683a6e23b5e80b915e0"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle/current_page_20261205_001112_add_articles.json",
+      "sha256": "a5494ab8fd0d1bedc153325c03e2107ae5206470e3622197a44a1962bb760eed"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle/current_page_20261205_001121_add_articles.json",
+      "sha256": "b4dc94c3cffa6dc168dc8c57dd02d6638c4d72d4c60822efc48b0ec9de823e48"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle/current_page_20261205_001130_add_articles.json",
+      "sha256": "0f647a128d22e42ba3a73fbc63576d730fb6fcfda57ed56221c6a4b2f32a3d0a"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle_deeper/current_page_20261205_001331_add_articles.json",
+      "sha256": "93c422afeab268e28834d4ab18754d774e65a87beadfff7aef55bff1a4167f86"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle_deeper/current_page_20261205_001340_add_articles.json",
+      "sha256": "2bfae905980f926aaf4c81b8f3630297dc9bb895a799adf49ddcfe217597fc75"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle_deeper/current_page_20261205_001349_add_articles.json",
+      "sha256": "0c39470491f409169f8f82a873374010d1efb22ef3c3d9e48427910e65e8a1c2"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle_deeper/current_page_20261205_001357_add_articles.json",
+      "sha256": "1671a18793e3718945d5008ce9a77e11872144642a48350a6f9df6ef8158c285"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle_deeper/current_page_20261205_001406_add_articles.json",
+      "sha256": "820a1a85e74eb66bc01521db071be303dc1ec7f63837be93ba1c5873894d5b5a"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle_deeper/current_page_20261205_001415_add_articles.json",
+      "sha256": "0d09809496299a8487b014150b10ab5fe2aa7b50dbd68bf67268b46092e77ba9"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle_deeper/current_page_20261205_001424_add_articles.json",
+      "sha256": "1e1a6f983179a36a6b0f00c6d95d587cbe65cd2a652803b532506d3fc617fe9a"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_kyle_deeper/current_page_20261205_001433_add_articles.json",
+      "sha256": "dbae00db75734041324cf6f2c1b31d0439c259ef00b0553c4923502800fe8d5d"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_titles/current_page_20261205_001608_add_articles.json",
+      "sha256": "afcf8acd5612bb74644e24cd1d97f8aedce6c7ce98550b225fb3d7280bf6b51f"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_titles/current_page_20261205_001620_add_articles.json",
+      "sha256": "c72c39891aaae51d728645dcc8342e811a15b8b05f8f9aa263b66615a876f928"
+    },
+    {
+      "path": "_local/scholar_ui/live_tests_20261205/add_scan_titles/current_page_20261205_001629_add_articles.json",
+      "sha256": "5100427679528010ada8444d9afcba0476c12bb5409f003d0139e0d8cb4e9688"
+    }
+  ],
+  "live_adds_executed": 0,
+  "next_step": "Continue the paper-by-paper campaign and execute the frozen batch only after two genuine missing candidates have exact previews and operator approval.",
+  "profile_count_after_scans": 150,
+  "profile_membership_and_metadata_unchanged": true,
+  "queries": [
+    {
+      "distinct_results": 30,
+      "in_profile_results": 6,
+      "page_starts": [
+        1,
+        11,
+        21
+      ],
+      "query": "\"OpenScholar\"",
+      "stop_reason": "bounded_scan_cap",
+      "unlinked_not_approved": [
+        {
+          "authors_venue": "M Weiss, MQ Li, AH Artiles, Y Mkhinini, C Pal\u2026 - arXiv preprint arXiv:2606.26246, 2026",
+          "doc_id": "CBd8oGGhTlsJ",
+          "title": "Lacuna: A Research Map for Machine Learning"
+        },
+        {
+          "authors_venue": "LO Data - The Outreach of Digital Libraries: A Globalized \u2026, 2012",
+          "doc_id": "lN3JspH_u1sJ",
+          "title": "Linked OpenScholar: A Researcher Network Using"
+        },
+        {
+          "authors_venue": "OF von FEIGENBLATT, A RIVERA, C SANTIAGO - \" Ethics and Deontology\" Journal, 2022",
+          "doc_id": "4McmkbQD8E4J",
+          "title": "Scholarly publications in the 21st Century: The need for creativity and flexibility"
+        },
+        {
+          "authors_venue": "L Pilt, T Tartes, T Morandi - EUNIS Journal of Higher Education, 2014",
+          "doc_id": "Z_eDhbaSQZkJ",
+          "title": "Tool for creating learning modules developed on the basis of open source OpenScholar software"
+        },
+        {
+          "authors_venue": "C Nonthakarn, V Wuwongse - International Conference on Asian Digital Libraries, 2012",
+          "doc_id": "MxYCGZB0Nr0J",
+          "title": "Linked OpenScholar: A researcher network using linked open data"
+        },
+        {
+          "authors_venue": "L Patel, N Arabzadeh, H Gupta, A Sundar, I Stoica\u2026 - arXiv preprint arXiv:2508.20033, 2025",
+          "doc_id": "0bNASqvqk54J",
+          "title": "Deepscholar-bench: A live benchmark and automated evaluation for generative research synthesis"
+        },
+        {
+          "authors_venue": "M Weiss, A Hernandez, Y Mkhinini, MQ Li, C Pal\u2026 - ICML 2026 Workshop: AI as a Tool for Mathematics \u2026",
+          "doc_id": "QhsugFeSTmwJ",
+          "title": "Lacuna: A Research Map for Machine Learning Problem Formulation"
+        },
+        {
+          "authors_venue": "L Wu, Y Xu, D Li, VLC Lei - SoftwareX, 2026",
+          "doc_id": "gy32LHQC8bQJ",
+          "title": "ScholarRAG: an open-source retrieval-augmented platform for literature screening and citation-grounded drafting with record-and claim-level verification"
+        },
+        {
+          "authors_venue": "P Goyal, M Parmar, Y Song, H Palangi, T Pfister\u2026 - arXiv preprint arXiv:2601.22638, 2026",
+          "doc_id": "1e3gNxLqIjkJ",
+          "title": "ScholarPeer: A context-aware multi-agent framework for automated peer review"
+        },
+        {
+          "authors_venue": "Y Du, T Jin, J Kang, X Pang, J Chai, T Miao, F Liu\u2026 - ICML 2026 AI for Science Workshop, 2026",
+          "doc_id": "Mw4OnaVL1LIJ",
+          "title": "Towards Self-Evolving Agentic Literature Retrieval"
+        },
+        {
+          "authors_venue": "H Ding, Y Zhao, T Hu, M Patwardhan, A Cohan - Proceedings of the 19th Conference of the European \u2026, 2026",
+          "doc_id": "3n4liiovL8UJ",
+          "title": "SciRAG: Adaptive, citation-aware, and outline-guided retrieval and synthesis for scientific literature"
+        },
+        {
+          "authors_venue": "SO Potapova, ND Ambrosenko, OA Lysak - Open Education, 2025",
+          "doc_id": "NKBMbcUBJXYJ",
+          "title": "Methodological Principles for Adapting of Performance Indexes of Classical Libraries for a Comprehensive Assessment of Electronic Library Systems in Vocational \u2026"
+        },
+        {
+          "authors_venue": "E Gibney - Nature, 2026",
+          "doc_id": "oVblI1n1VPcJ",
+          "title": "Open-Source AI Tool Beats Giant LLMS in Literature Reviews\u2014and Gets Citations Right"
+        },
+        {
+          "authors_venue": "J Pan, L Zhang, Y Lu, M Zhao, M Luo, Z Yang, Y Zhang\u2026 - arXiv preprint arXiv:2609.05072, 2026",
+          "doc_id": "WnaYSxLseDMJ",
+          "title": "Westlake Scholar: AI-Enhanced Scholarly Discovery over an Institutional Repository"
+        },
+        {
+          "authors_venue": "B Whitakker",
+          "doc_id": "s-9WRvKMW9kJ",
+          "title": "\u03a8 2112\u27e9\u201cThe Downloaded Self\u201d"
+        },
+        {
+          "authors_venue": "A Haddad",
+          "doc_id": "VSnNGC1e5-UJ",
+          "title": "\u03a8 2116\u27e9\u201cThe Physical Twin Condition\u201d"
+        },
+        {
+          "authors_venue": "R Thunberg",
+          "doc_id": "b0zmN0KnlJ8J",
+          "title": "\u03a8 2122\u27e9\u201cGlobal Citizen Program: 50 Years\u201d"
+        },
+        {
+          "authors_venue": "NK Ahmed, B Burns, S Chen, Z Chen, TY Chiu, V Dey\u2026 - 2025",
+          "doc_id": "b7tiI4KHjiUJ",
+          "title": "AutoSDT: Scaling Data-Driven Discovery Tasks Toward Open Co-Scientists"
+        },
+        {
+          "authors_venue": "KW Jeeter",
+          "doc_id": "-B-7caZcrJkJ",
+          "title": "\u03a8 2110\u27e9\u201cAlways There, Never Seen: The Disappearance from View of Information Overlays\u201d"
+        },
+        {
+          "authors_venue": "MS Khalid, AM El-Haj Moussa, J Wu, J Ekstr\u00f8m - International Conference on Human-Computer \u2026, 2025",
+          "doc_id": "R2_9dAJ-JFEJ",
+          "title": "Generative AI tools for systematic approaches to literature review: Insights from Danish librarians"
+        },
+        {
+          "authors_venue": "A Asai - AI Matters, 2026",
+          "doc_id": "r--31sB3PdsJ",
+          "title": "Interview with Akari Asai-Beyond Scaling: Frontiers of Retrieval-Augmented Language Models"
+        },
+        {
+          "authors_venue": "KW Jeeter",
+          "doc_id": "4PZBvu4KLUcJ",
+          "title": "\u03a8 2111\u27e9\u201cIndividualized Virtual Narratives\u201d"
+        },
+        {
+          "authors_venue": "ES Aluthman - International Journal of English Linguistics, 2016",
+          "doc_id": "Q2-bJZUonM0J",
+          "title": "The effect of using automated essay evaluation on ESL undergraduate students' writing skill"
+        },
+        {
+          "authors_venue": "H Hirata, T Shimizu - 2004",
+          "doc_id": "B51wK11jiLAJ",
+          "title": "Purchase of SME-related ABS by the Bank of Japan: Monetary Policy and SME financing in Japan"
+        }
+      ]
+    },
+    {
+      "distinct_results": 120,
+      "in_profile_results": 112,
+      "page_starts": [
+        1,
+        11,
+        21,
+        31,
+        41,
+        51,
+        61,
+        71,
+        81,
+        91,
+        101,
+        111
+      ],
+      "query": "Kyle Lo",
+      "stop_reason": "bounded_scan_cap",
+      "unlinked_not_approved": [
+        {
+          "authors_venue": "KSH Lo, J Peters - IEEE Geoscience and Remote Sensing Letters, 2024",
+          "doc_id": "AIZCmYMFs80J",
+          "title": "Diff-dem: A diffusion probabilistic approach to digital elevation model void filling"
+        },
+        {
+          "authors_venue": "V Wong, B Chung, S Hui, A Fong, C Lau, B Law, K Lo\u2026 - Journal of child neurology, 2004",
+          "doc_id": "mkC1GjY_6KEJ",
+          "title": "Cerebral palsy: correlation of risk factors and functional performance using the Functional Independence Measure for Children (WeeFIM)"
+        },
+        {
+          "authors_venue": "CH Yeh, KSH Lo, W Lin - IEEE Transactions on industrial electronics, 2018",
+          "doc_id": "stnb6PvzQu8J",
+          "title": "Visual-attention-based pixel dimming technique for OLED displays of mobile devices"
+        },
+        {
+          "authors_venue": "J Peters, K Lo, K Kar\u010diauskas - ACM Transactions on Mathematical Software, 2023",
+          "doc_id": "VFOIZ2OUGoQJ",
+          "title": "Algorithm 1032: Bi-cubic splines for polyhedral control nets"
+        },
+        {
+          "authors_venue": "KSH Lo, J Peters, E Spellman - European Conference on Computer Vision, 2024",
+          "doc_id": "Sil0Q4yOTU8J",
+          "title": "Roofdiffusion: Constructing roofs from severely corrupted point data via diffusion"
+        },
+        {
+          "authors_venue": "K Kar\u010diauskas, KSH Lo, E Gunpinar, J Peters - Axioms, 2024",
+          "doc_id": "8OehOLTIWjoJ",
+          "title": "Bicubic splines for fast-contracting control nets"
+        },
+        {
+          "authors_venue": "KSH Lo, CH Yeh, WJ Huang - 2017 IEEE International Conference on Consumer \u2026, 2017",
+          "doc_id": "pY9VpL43Cy0J",
+          "title": "Robust OLED displays dimming algorithm based on visual perceptual analysis techniques"
+        },
+        {
+          "authors_venue": "CH Yeh, KSH Lo, W Lin - IEEE Transactions on Circuits and Systems for Video \u2026, 2018",
+          "doc_id": "v288OC3Ds0wJ",
+          "title": "Visual-quality guided global backlight dimming for video display on mobile devices"
+        }
+      ]
+    },
+    {
+      "distinct_results": 3,
+      "in_profile_results": 1,
+      "page_starts": [
+        1
+      ],
+      "query": "\"Setting The Table with Intent\"",
+      "stop_reason": "no_next_page",
+      "unlinked_not_approved": [
+        {
+          "authors_venue": "W Wang, J Ou, Y Song, B Van Durme, D Khashabi - Proceedings of the 64th Annual Meeting of the \u2026, 2026",
+          "doc_id": "bj1nSoftbpwJ",
+          "title": "arXiv2Table: Toward Realistic Benchmarking and Evaluation for LLM-Based Literature-Review Table Generation"
+        },
+        {
+          "authors_venue": "J Bragg, M D'Arcy, N Balepur, D Bareket\u2026 - International conference on learning \u2026, 2026",
+          "doc_id": "GuWNr2RL4-YJ",
+          "title": "Astabench: Rigorous benchmarking of ai agents with a scientific research suite"
+        }
+      ]
+    },
+    {
+      "distinct_results": 20,
+      "in_profile_results": 9,
+      "page_starts": [
+        1,
+        11
+      ],
+      "query": "\"Molmo and Pixmo\"",
+      "stop_reason": "bounded_scan_cap",
+      "unlinked_not_approved": [
+        {
+          "authors_venue": "A Srivastava, V Natarajkumar, U Bheemanaboyna\u2026 - arXiv preprint arXiv:2507.05146, 2025",
+          "doc_id": "VOq7qM4LV1gJ",
+          "title": "VERITAS: Verification and Explanation of Realness in Images for Transparency in AI Systems"
+        },
+        {
+          "authors_venue": "P Sil, D Karnam, VR Venumuddala, P Bhattacharyya - Proceedings of the 19th Conference of the \u2026, 2026",
+          "doc_id": "-9TLDda2mgMJ",
+          "title": "How effective are VLMs in assisting humans in inferring the quality of mental models from Multimodal short answers?"
+        },
+        {
+          "authors_venue": "C Vitaloni, D Shullani, D Baracchi - 2025",
+          "doc_id": "TsZPY50_CRQJ",
+          "title": "A Comparative Study of Vision Language Models for Italian Cultural Heritage. Heritage 2025, 8, 95"
+        },
+        {
+          "authors_venue": "L Cheng, J Duan, YR Wang, H Fang, B Li, Y Huang\u2026 - arXiv preprint arXiv:2505.09990, 2025",
+          "doc_id": "mcL74qwj0skJ",
+          "title": "Pointarena: Probing multimodal grounding through language-guided pointing"
+        },
+        {
+          "authors_venue": "D Baiamonte, E Fano, M Gabburo, S Simonazzi\u2026 - arXiv preprint arXiv:2604.18347, 2026",
+          "doc_id": "udaARC_tptUJ",
+          "title": "Multilingual Training and Evaluation Resources for Vision-Language Models"
+        },
+        {
+          "authors_venue": "L Cheng, F Baldan",
+          "doc_id": "P7FkBmpvWqkJ",
+          "title": "Plan-Point-Act: o3-Molmo Powered Web Agent"
+        },
+        {
+          "authors_venue": "C Vitaloni, D Shullani, D Baracchi - Heritage, 2025",
+          "doc_id": "goqiJWzaFCcJ",
+          "title": "A comparative study of vision language models for Italian cultural heritage"
+        },
+        {
+          "authors_venue": "A Gomez-Villa, P Hern\u00e1ndez-C\u00e1mara, MA Butt\u2026 - arXiv preprint arXiv:2509.22524, 2025",
+          "doc_id": "ZCNHLqHzJGQJ",
+          "title": "Color Names in Vision-Language Models"
+        },
+        {
+          "authors_venue": "P Perali, B Geerhart, D Alexander, P Wang - Artificial Intelligence and Machine Learning for Multi \u2026, 2026",
+          "doc_id": "iLeMSrwIDX4J",
+          "title": "Vision-language models at the tactical edge: evaluation and challenges for defense-relevant captioning for situation awareness"
+        },
+        {
+          "authors_venue": "A Bavaresco, I Klari\u0107, R Fern\u00e1ndez, MF Moens - arXiv preprint arXiv:2607.16214, 2026",
+          "doc_id": "gJQJVmpSE5IJ",
+          "title": "What Makes Linguistic Representations Good Models of High-Level Visual Perception in the Human Brain?"
+        },
+        {
+          "authors_venue": "M Deitke, C Clark, S Lee, R Tripathi, Y Yang, JS Park\u2026 - CVF Conference on Computer Vision and Pattern \u2026",
+          "doc_id": "PKeTvsbDvcAJ",
+          "title": "Molmo and pixmo: Open weights and open data for state-ofthe-art vision-language models. In 2025 IEEE"
+        }
+      ]
+    }
+  ],
+  "recorded_at": "2026-12-05T08:17:53.824279+00:00",
+  "status": "pending_no_reviewed_candidate_pair",
+  "test": "two-item frozen add batch"
+}
