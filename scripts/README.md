@@ -96,7 +96,7 @@ Uncertain or interrupted operations cannot be repeated; inspect their evidence a
 with fresh read-only captures. This command updates the operation journal; reconcile its queue record separately
 through review after inspecting the journal. Do not erase journals to bypass this requirement.
 
-Current validation: 105 offline tests pass after consolidation. Three isolated browser-fixture tests passed previously. A complete live profile snapshot contained 150 entries.
+Current validation: 110 offline tests pass, including campaign resume and evidence checks. Three isolated browser-fixture tests passed previously. A complete live profile snapshot contained 150 entries.
 An explicitly approved single add (`8dVKLI6pdEYJ`) was verified by a fresh in-profile result and a complete
 151-entry profile comparison with no unrelated changes. Loaded-result pagination was exercised over two pages.
 The initial search exposed and fixed a loading-dialog capture race. The first live merge passed on December 5: the approved OLMo duplicate disappeared,
@@ -124,3 +124,20 @@ Continue implementation on `scholar-cleanup-workflow` in `../kyleclo.github.io-s
 The original `main` checkout is preserved. Its modified and untracked files are archived under
 `_local/original-checkout-20261204/`; the tracked consolidation inventory records their hashes.
 The former `_local/scholar-implementation/` staging copy is retired; do not develop or run live corrections there.
+
+## Resumable search campaign
+
+Prepare a fresh ledger with `scholar_campaign.py`, then run:
+
+```bash
+uv run scripts/run_scholar_campaign.py _local/scholar_ui/campaign_20261205/coverage.json \
+  --cdp-url http://127.0.0.1:9223 --max-papers 2 --stop-after-candidates 2 \
+  --prioritize SciBERT --prioritize S2ORC
+```
+
+The runner saves each query before starting, skips completed queries on resumption, and retains interrupted
+attempts and their captures. Interrupted queries restart from page one in a new attempt directory.
+Queries stop at 20 pages, eight consecutive low-yield pages, or no next page; caps are not exhaustive coverage.
+Pagination drift and mismatched profile/query evidence stop the run. A profile lock excludes simultaneous mutations.
+Candidates are only suggestions for review: the runner never approves or performs account changes.
+Record reviewed dispositions in search memory (or update candidate status in the ledger) before resuming past a candidate stop.

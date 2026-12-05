@@ -415,8 +415,6 @@ async def run(
                     )
                     return
 
-            if pages_captured >= capture_add_articles_pages:
-                return
             next_url = await next_add_articles_url(page)
             if not next_url:
                 if search_memory is not None and query_label:
@@ -432,6 +430,11 @@ async def run(
                     f"stopping after {pages_captured} page(s)."
                 )
                 break
+            if pages_captured >= capture_add_articles_pages:
+                if search_memory is not None and query_label:
+                    record_query_stop(search_memory, query=query_label, status="paused", reason="page_cap")
+                    save_search_memory(search_memory, search_memory_path)
+                return
             print(
                 f"Waiting {between_pages_seconds} seconds before advancing "
                 "to the next Add Articles page."
@@ -439,11 +442,7 @@ async def run(
             await page.wait_for_timeout(between_pages_seconds * 1000)
             advanced = await advance_add_articles_page(page, wait_seconds)
             if not advanced:
-                print(
-                    "Modal next-page click did not advance results; "
-                    f"stopping after {pages_captured} page(s)."
-                )
-                break
+                raise RuntimeError("Modal pagination did not advance; stop for UI review.")
             print("Detected next Add Articles page; capturing.")
 
     async def capture_page_artifacts(page, *, stem: str, capture_kind: str) -> dict[str, object]:
@@ -593,6 +592,9 @@ async def run(
                 print("Opened your Scholar profile page.")
         else:
             print("Attached to the existing page without navigation.")
+        if add_articles_queries or wait_for_add_articles:
+            from scripts.scholar_browser import require_profile
+            require_profile(page.url)
         print("Log in manually if Scholar prompts for authentication.")
         if search_url and not detail_url:
             await page.goto(search_url)
