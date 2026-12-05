@@ -87,3 +87,36 @@ Generates `publications.tex` from `papers.bib` and pushes to the Overleaf CV pro
 - `scripts/investigate_scholar_ui.py` — Read-only Playwright helper for Scholar UI investigation, including CDP attach, bounded Add Articles pagination, and curated multi-query scanning
 - `scripts/mutate_scholar_add_articles.py` — Bounded one-row Add Articles mutation helper with explicit confirmation and pre/post evidence capture
 - `scripts/run_scholar_add_articles_scan.py` — File-based wrapper for bounded curated Add Articles scans
+
+## Integration and live validation (November 2026)
+
+The cleanup worktree combines the Add Articles queue with main's search memory and merge safeguards.
+Operation journals and frozen batch manifests are required for execution. Old approvals require renewed review.
+Uncertain or interrupted operations cannot be repeated; inspect their evidence and use `scholar_reconcile.py`
+with fresh read-only captures. This command updates the operation journal; reconcile its queue record separately
+through review after inspecting the journal. Do not erase journals to bypass this requirement.
+
+Current validation: 105 offline tests pass after consolidation. Three isolated browser-fixture tests passed previously. A complete live profile snapshot contained 150 entries.
+An explicitly approved single add (`8dVKLI6pdEYJ`) was verified by a fresh in-profile result and a complete
+151-entry profile comparison with no unrelated changes. Loaded-result pagination was exercised over two pages.
+The initial search exposed and fixed a loading-dialog capture race. A live merge and two-item add batch are
+still pending; the full search campaign has been prepared but has not run.
+
+`scholar_campaign.py --profile-snapshot SNAPSHOT --output-dir NEW_DIRECTORY` creates a paper coverage ledger
+and query list. Use 20 pages per query, eight low-yield pages, eight seconds between pages, and twelve seconds
+between queries; record caps and interruptions rather than claiming exhaustive coverage. The current ledger
+contains 170 distinct title records from the profile and bibliography.
+
+`scholar_hygiene.py detect --profile-snapshot SNAPSHOT` uses current membership evidence while explicitly
+labeling historical versions-based metadata issues for recapture. Raw captures stay under `_local/scholar_ui/`.
+
+Remaining release checks: live merge, frozen add batch, full campaign and dispositions, reconciliation of the
+historical records, broader browser fixture coverage, and local Jekyll build. The available system Ruby lacks Bundler
+2.5.18 and Docker is not running. No push or deployment is authorized as part of this delivery.
+
+## Working checkout
+
+Continue implementation on `scholar-cleanup-workflow` in `../kyleclo.github.io-scholar-cleanup/`.
+The original `main` checkout is preserved. Its modified and untracked files are archived under
+`_local/original-checkout-20261204/`; the tracked consolidation inventory records their hashes.
+The former `_local/scholar-implementation/` staging copy is retired; do not develop or run live corrections there.

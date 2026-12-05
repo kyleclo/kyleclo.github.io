@@ -13,7 +13,11 @@ class TestRunNextScholarMergeQueueItem(unittest.TestCase):
         )
         self.assertEqual(
             build_verification_filter({"family_label": "2 OLMo 2 Furious"}),
-            "OLMo Furious",
+            "2 OLMo 2 Furious",
+        )
+        self.assertEqual(
+            build_verification_filter({"family_label": "Olmo 3"}),
+            "Olmo 3",
         )
 
 

@@ -15,6 +15,7 @@ import traceback
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.scholar_hygiene.config import LOCAL_SCHOLAR_UI_ARTIFACT_DIR, ADD_ARTICLES_MEMORY_FILE
 from scripts.mutate_scholar_add_articles import build_confirmation_phrase, run as run_add_candidate
 from scripts.scholar_add_queue import (
     default_add_queue_path,
@@ -53,6 +54,10 @@ async def run_queue_item(
     print(format_add_queue_item(item))
     print("")
 
+    if execute:
+        pending = update_queue_item_result(payload, item_id=item["id"], result={"reason":"execution started"}, status="executing", increment_execution_attempts=False)
+        save_add_queue(queue_file, pending)
+        payload = pending
     try:
         result = await run_add_candidate(
             cdp_url=cdp_url,
@@ -60,16 +65,19 @@ async def run_queue_item(
             title=item.get("title", ""),
             query=item.get("search_query", ""),
             target_start=item.get("target_start", ""),
+            find_doc_id_pages=20,
+            update_search_memory=True,
+            search_memory_path=ADD_ARTICLES_MEMORY_FILE,
             confirm=build_confirmation_phrase(item["doc_id"]) if execute else None,
             execute=execute,
-            artifact_dir=artifact_dir or queue_file.parent,
+            artifact_dir=artifact_dir or LOCAL_SCHOLAR_UI_ARTIFACT_DIR,
             wait_seconds=wait_seconds,
         )
         updated = update_queue_item_result(
             payload,
             item_id=item["id"],
             result=result or {},
-            status="added" if execute else "approved",
+            status=("added" if result.get("outcome", {}).get("verification", {}).get("status") == "verified" else "needs_verification") if execute else "approved",
             increment_execution_attempts=execute,
         )
     except Exception as exc:
@@ -80,19 +88,21 @@ async def run_queue_item(
                 "error": str(exc),
                 "traceback": traceback.format_exc(),
             },
-            status="failed",
+            status="needs_verification" if execute else "failed",
             increment_execution_attempts=execute,
         )
         save_add_queue(queue_file, updated)
         raise
 
     save_add_queue(queue_file, updated)
+    if execute and next(i["status"] for i in updated["items"] if i["id"] == item["id"]) == "needs_verification":
+        raise RuntimeError("Operation outcome is uncertain; verify before proceeding.")
     return {
         "item_id": item["id"],
         "doc_id": item.get("doc_id", ""),
         "title": item.get("title", ""),
         "execute": execute,
-        "status": "added" if execute else "approved",
+        "status": next(i["status"] for i in updated["items"] if i["id"] == item["id"]),
     }
 
 

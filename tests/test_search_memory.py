@@ -40,10 +40,7 @@ class TestSearchMemory(unittest.TestCase):
             candidate_decision(memory, {"doc_id": "doc-1", "title": "Other"})["disposition"],
             "rejected",
         )
-        self.assertEqual(
-            candidate_decision(memory, {"doc_id": "doc-2", "title": "OLMo 2 Furious"})["doc_id"],
-            "doc-1",
-        )
+        self.assertIsNone(candidate_decision(memory, {"doc_id": "doc-2", "title": "OLMo 2 Furious"}))
         self.assertEqual(title_fingerprint("OLMo: 2 Furious"), "olmo 2 furious")
 
     def test_filter_candidates_suppresses_permanent_decisions(self) -> None:

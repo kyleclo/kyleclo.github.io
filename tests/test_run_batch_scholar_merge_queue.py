@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from scholar_test_helpers import approved
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
@@ -18,14 +19,15 @@ class TestRunBatchScholarMergeQueue(unittest.IsolatedAsyncioTestCase):
                 {
                     "generated_at": None,
                     "items": [
-                        {
+                        approved({
                             "id": "a",
                             "status": "approved",
                             "approved_by_operator": True,
                             "approved_at": "2026-04-13T00:00:01Z",
                             "family_label": "A",
-                            "targets": [],
-                        }
+                            "canonical_row_id": "a1",
+                            "targets": [{"row_id": "a1", "title": "A"}],
+                        })
                     ],
                 },
             )
@@ -47,22 +49,24 @@ class TestRunBatchScholarMergeQueue(unittest.IsolatedAsyncioTestCase):
                 {
                     "generated_at": None,
                     "items": [
-                        {
+                        approved({
                             "id": "b",
                             "status": "approved",
                             "approved_by_operator": True,
                             "approved_at": "2026-04-13T00:00:02Z",
                             "family_label": "B",
-                            "targets": [],
-                        },
-                        {
+                            "canonical_row_id": "b1",
+                            "targets": [{"row_id": "b1", "title": "B"}],
+                        }),
+                        approved({
                             "id": "a",
                             "status": "approved",
                             "approved_by_operator": True,
                             "approved_at": "2026-04-13T00:00:01Z",
                             "family_label": "A",
-                            "targets": [],
-                        },
+                            "canonical_row_id": "a1",
+                            "targets": [{"row_id": "a1", "title": "A"}],
+                        }),
                     ],
                 },
             )
@@ -87,22 +91,24 @@ class TestRunBatchScholarMergeQueue(unittest.IsolatedAsyncioTestCase):
                 {
                     "generated_at": None,
                     "items": [
-                        {
+                        approved({
                             "id": "a",
                             "status": "approved",
                             "approved_by_operator": True,
                             "approved_at": "2026-04-13T00:00:01Z",
                             "family_label": "A",
-                            "targets": [],
-                        },
-                        {
+                            "canonical_row_id": "a1",
+                            "targets": [{"row_id": "a1", "title": "A"}],
+                        }),
+                        approved({
                             "id": "b",
                             "status": "approved",
                             "approved_by_operator": True,
                             "approved_at": "2026-04-13T00:00:02Z",
                             "family_label": "B",
-                            "targets": [],
-                        },
+                            "canonical_row_id": "b1",
+                            "targets": [{"row_id": "b1", "title": "B"}],
+                        }),
                     ],
                 },
             )

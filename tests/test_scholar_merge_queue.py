@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from scholar_test_helpers import approved
 from pathlib import Path
 
 from scripts.scholar_merge_queue import (
     build_discovered_queue_items,
+    canonical_row_is_valid,
     classify_family_type,
     classify_queue_confidence,
     discover_merge_families,
@@ -21,6 +23,7 @@ from scripts.scholar_merge_queue import (
     select_approved_items,
     select_queue_items,
     select_next_approved_item,
+    suggested_canonical_target,
     titles_pass_family_heuristics,
     summarize_verification_output,
     update_queue_item_result,
@@ -136,19 +139,22 @@ class TestScholarMergeQueue(unittest.TestCase):
         self.assertEqual(items[0]["status"], "discovered")
         self.assertEqual(len(items[0]["targets"]), 2)
         self.assertEqual(items[0]["discovery_source"]["captured_url"], "https://scholar.google.com/example")
+        self.assertEqual(items[0]["canonical_row_id"], "")
 
     def test_merge_discovered_items_preserves_existing_status(self) -> None:
         existing = {
             "generated_at": "2026-04-13T00:00:00Z",
             "items": [
-                {
+                approved({
                     "id": "merge:dolma:123",
                     "status": "approved",
                     "family_label": "Old Label",
                     "targets": [{"row_id": "a", "title": "Old", "citations": "1", "year": "2024"}],
                     "review_notes": "keep me",
                     "approved_by_operator": True,
-                }
+                    "canonical_row_id": "a",
+                    "canonical_title": "Old",
+                })
             ],
         }
         discovered = [
@@ -166,7 +172,7 @@ class TestScholarMergeQueue(unittest.TestCase):
             }
         ]
         payload = merge_discovered_items(existing, discovered)
-        self.assertEqual(payload["items"][0]["status"], "approved")
+        self.assertEqual(payload["items"][0]["status"], "needs_manual_choice")
         self.assertEqual(payload["items"][0]["review_notes"], "keep me")
         self.assertEqual(payload["items"][0]["family_label"], "Dolma")
         self.assertEqual(payload["items"][0]["targets"][0]["title"], "New")
@@ -236,7 +242,7 @@ class TestScholarMergeQueue(unittest.TestCase):
                 }
             ]
         )
-        self.assertIn("Dolma (status=discovered, targets=1)", text)
+        self.assertIn("Dolma (status=discovered, targets=1, canonical=unset)", text)
 
     def test_format_merge_queue_triage(self) -> None:
         text = format_merge_queue_triage(
@@ -273,7 +279,14 @@ class TestScholarMergeQueue(unittest.TestCase):
                     "id": "merge:dolma:123",
                     "status": "discovered",
                     "family_label": "Dolma",
-                    "targets": [],
+                    "targets": [
+                        {
+                            "row_id": "a",
+                            "title": "Dolma",
+                            "citations": "377",
+                            "year": "2024",
+                        }
+                    ],
                     "review_notes": "",
                     "approved_by_operator": False,
                 }
@@ -284,12 +297,50 @@ class TestScholarMergeQueue(unittest.TestCase):
             item_id="merge:dolma:123",
             status="approved",
             note="clear duplicate",
+            canonical_row_id="a",
+            canonical_note="highest citation row",
         )
         item = get_queue_item(updated, "merge:dolma:123")
         self.assertEqual(item["status"], "approved")
         self.assertTrue(item["approved_by_operator"])
         self.assertEqual(item["review_notes"], "clear duplicate")
+        self.assertEqual(item["canonical_row_id"], "a")
+        self.assertEqual(item["canonical_title"], "Dolma")
+        self.assertEqual(item["canonical_selection_note"], "highest citation row")
         self.assertIn("approved_at", item)
+
+    def test_update_queue_item_status_requires_canonical_for_approval(self) -> None:
+        payload = {
+            "generated_at": None,
+            "items": [
+                {
+                    "id": "merge:dolma:123",
+                    "status": "discovered",
+                    "family_label": "Dolma",
+                    "targets": [{"row_id": "a", "title": "Dolma"}],
+                    "review_notes": "",
+                    "approved_by_operator": False,
+                }
+            ],
+        }
+        with self.assertRaisesRegex(ValueError, "canonical_row_id"):
+            update_queue_item_status(
+                payload,
+                item_id="merge:dolma:123",
+                status="approved",
+            )
+
+    def test_suggested_canonical_target_uses_highest_citations(self) -> None:
+        item = {
+            "targets": [
+                {"row_id": "low", "title": "Dolma variant", "citations": "12"},
+                {"row_id": "high", "title": "Dolma", "citations": "377"},
+            ]
+        }
+        self.assertEqual(suggested_canonical_target(item)["row_id"], "high")
+        self.assertFalse(canonical_row_is_valid(item))
+        item["canonical_row_id"] = "high"
+        self.assertTrue(canonical_row_is_valid(item))
 
     def test_update_queue_item_status_needs_manual_repair_clears_approval(self) -> None:
         payload = {
@@ -319,7 +370,7 @@ class TestScholarMergeQueue(unittest.TestCase):
 
     def test_format_merge_queue_item(self) -> None:
         text = format_merge_queue_item(
-            {
+            approved({
                 "id": "merge:dolma:123",
                 "status": "approved",
                 "family_label": "Dolma",
@@ -333,7 +384,7 @@ class TestScholarMergeQueue(unittest.TestCase):
                 ],
                 "review_notes": "clear duplicate",
                 "discovery_source": {"captured_url": "https://example.com", "row_count": 100, "expanded_show_more_steps": 1},
-            }
+            })
         )
         self.assertIn("ID: merge:dolma:123", text)
         self.assertIn("Review Notes: clear duplicate", text)
@@ -342,20 +393,24 @@ class TestScholarMergeQueue(unittest.TestCase):
         item = select_next_approved_item(
             {
                 "items": [
-                    {
+                    approved({
                         "id": "b",
                         "status": "approved",
                         "approved_by_operator": True,
                         "approved_at": "2026-04-13T00:00:02Z",
                         "family_label": "B",
-                    },
-                    {
+                        "canonical_row_id": "b1",
+                        "targets": [{"row_id": "b1", "title": "B"}],
+                    }),
+                    approved({
                         "id": "a",
                         "status": "approved",
                         "approved_by_operator": True,
                         "approved_at": "2026-04-13T00:00:01Z",
                         "family_label": "A",
-                    },
+                        "canonical_row_id": "a1",
+                        "targets": [{"row_id": "a1", "title": "A"}],
+                    }),
                 ]
             }
         )
@@ -365,20 +420,24 @@ class TestScholarMergeQueue(unittest.TestCase):
         items = select_approved_items(
             {
                 "items": [
-                    {
+                    approved({
                         "id": "b",
                         "status": "approved",
                         "approved_by_operator": True,
                         "approved_at": "2026-04-13T00:00:02Z",
                         "family_label": "B",
-                    },
-                    {
+                        "canonical_row_id": "b1",
+                        "targets": [{"row_id": "b1", "title": "B"}],
+                    }),
+                    approved({
                         "id": "a",
                         "status": "approved",
                         "approved_by_operator": True,
                         "approved_at": "2026-04-13T00:00:01Z",
                         "family_label": "A",
-                    },
+                        "canonical_row_id": "a1",
+                        "targets": [{"row_id": "a1", "title": "A"}],
+                    }),
                 ]
             },
             limit=1,
@@ -429,14 +488,14 @@ class TestScholarMergeQueue(unittest.TestCase):
         payload = {
             "generated_at": None,
             "items": [
-                {
+                approved({
                     "id": "merge:dolma:123",
                     "status": "approved",
                     "family_label": "Dolma",
                     "targets": [],
                     "execution_attempts": 0,
                     "approved_by_operator": True,
-                }
+                })
             ],
         }
         updated = update_queue_item_result(
@@ -454,14 +513,14 @@ class TestScholarMergeQueue(unittest.TestCase):
         payload = {
             "generated_at": None,
             "items": [
-                {
+                approved({
                     "id": "merge:olmo:123",
                     "status": "approved",
                     "family_label": "OLMo",
                     "targets": [],
                     "execution_attempts": 0,
                     "approved_by_operator": True,
-                }
+                })
             ],
         }
         updated = update_queue_item_result(
@@ -481,6 +540,11 @@ class TestScholarMergeQueue(unittest.TestCase):
         )
         self.assertEqual(summary["status"], "verified_visible_rows")
         self.assertEqual(summary["visible_line_count"], 1)
+
+    def test_summarize_verification_output_no_visible_rows(self) -> None:
+        summary = summarize_verification_output("No visible Scholar profile rows found.")
+        self.assertEqual(summary["status"], "verification_empty")
+        self.assertEqual(summary["visible_line_count"], 0)
 
     def test_update_queue_item_verification(self) -> None:
         payload = {

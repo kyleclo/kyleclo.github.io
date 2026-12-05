@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from scripts.scholar_operation import atomic_json, identity, fingerprint
 import hashlib
 import json
 import re
@@ -17,6 +18,8 @@ ADD_QUEUE_STATUSES = {
     "skipped",
     "added",
     "failed",
+    "executing",
+    "needs_verification",
     "stale",
     "needs_manual_choice",
 }
@@ -129,7 +132,7 @@ def load_add_queue(path: Path) -> dict:
 
 def save_add_queue(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, sort_keys=True))
+    atomic_json(path, payload)
 
 
 def get_queue_item(payload: dict, item_id: str) -> dict:
@@ -161,6 +164,10 @@ def merge_discovered_items(existing_payload: dict, discovered_items: list[dict])
             "discovered_at",
         ]:
             updated[key] = discovered.get(key)
+        if updated.get("status") == "approved" and identity(existing) != identity(updated):
+            updated["status"] = "stale"
+            updated["approved_by_operator"] = False
+            updated.pop("approval_fingerprint", None)
         items_by_id[discovered["id"]] = updated
     items = sorted(items_by_id.values(), key=lambda item: (item.get("search_query", "").lower(), item.get("title", "").lower()))
     return {"generated_at": utc_now_iso(), "items": items}
@@ -187,6 +194,7 @@ def update_queue_item_status(
     if status == "approved":
         item["approved_by_operator"] = True
         item["approved_at"] = utc_now_iso()
+        item["approval_fingerprint"] = fingerprint(identity(item))
     elif status in {"skipped", "reviewed", "needs_manual_choice", "stale"}:
         item["approved_by_operator"] = bool(item.get("approved_by_operator", False) and status == "reviewed")
         if status != "reviewed":
@@ -198,7 +206,7 @@ def select_approved_items(payload: dict, *, limit: int | None = None) -> list[di
     approved_items = [
         item
         for item in payload.get("items", [])
-        if item.get("status") == "approved" and item.get("approved_by_operator")
+        if item.get("status") == "approved" and item.get("approved_by_operator") and item.get("approval_fingerprint") == fingerprint(identity(item))
     ]
     approved_items.sort(key=lambda item: (item.get("approved_at", ""), item.get("title", "").lower()))
     if limit is not None:
@@ -219,6 +227,7 @@ def update_queue_item_result(
     updated_payload = {"generated_at": utc_now_iso(), "items": [dict(item) for item in payload.get("items", [])]}
     item = get_queue_item(updated_payload, item_id)
     item["status"] = status
+    item.setdefault("attempt_history", []).append(result)
     item["result"] = result
     if increment_execution_attempts:
         item["execution_attempts"] = int(item.get("execution_attempts", 0)) + 1

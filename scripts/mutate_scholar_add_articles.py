@@ -77,6 +77,11 @@ def choose_target_row(rows: list[dict], doc_id: str, expected_title: str | None)
     return matches[0]
 
 
+from scripts.scholar_operation import guarded_operation, atomic_json
+from scripts.scholar_browser import snapshot, require_profile, verify_delta
+
+
+@guarded_operation("add")
 async def run(
     *,
     cdp_url: str,
@@ -130,6 +135,8 @@ async def run(
         return context.pages[-1] if context.pages else await context.new_page()
 
     async def add_articles_rows(page) -> list[dict]:
+        from scripts.scholar_browser import wait_search_results
+        await wait_search_results(page, wait_seconds)
         return await page.locator(".gsc_iadb_art").evaluate_all(
             """(rows) => rows.map((row) => {
                 const checkbox = row.querySelector("input[name='d']");
@@ -181,6 +188,9 @@ async def run(
         return await data.first.get_attribute("data-start") or ""
 
     async def capture_page_artifacts(page, *, stem: str, capture_kind: str) -> dict[str, Path]:
+        if await page.locator("#gsc_md_iad:visible").count():
+            from scripts.scholar_browser import wait_search_results
+            await wait_search_results(page, wait_seconds)
         artifact_dir.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         screenshot_path = artifact_dir / f"{stem}_{stamp}.png"
@@ -201,7 +211,9 @@ async def run(
         )
         if any((await page_markers(page)).values()):
             parsed_path = html_path.with_name(f"{html_path.stem}_add_articles.json")
-            parsed_path.write_text(json.dumps(parse_snapshot(html_path), indent=2, sort_keys=True))
+            parsed = parse_snapshot(html_path)
+            parsed.update(captured_at=datetime.now().astimezone().isoformat(), captured_url=page.url)
+            atomic_json(parsed_path, parsed)
         return {
             "screenshot_path": screenshot_path,
             "html_path": html_path,
@@ -434,6 +446,8 @@ async def run(
         else:
             context = await browser.new_context()
         page = await select_existing_page(context)
+        require_profile(page.url)
+        before_snapshot = await snapshot(page)
         if query:
             expected_visible_doc_id = doc_id if target_start in {"", "1", None} else None
             await open_add_articles_modal_from_profile(
@@ -449,7 +463,7 @@ async def run(
             except RuntimeError:
                 if find_doc_id_pages <= 1 or not query:
                     raise
-                await open_add_articles_modal_from_profile(page, query)
+                await open_add_articles_modal_from_profile(page, query, doc_id)
                 found = await find_doc_id_across_pages(page, doc_id, find_doc_id_pages)
                 if not found:
                     raise RuntimeError(
@@ -463,7 +477,7 @@ async def run(
                 )
 
         if find_doc_id_pages > 1 and not await page_has_doc_id(page, doc_id) and query:
-            await open_add_articles_modal_from_profile(page, query)
+            await open_add_articles_modal_from_profile(page, query, doc_id)
             found = await find_doc_id_across_pages(page, doc_id, find_doc_id_pages)
             if not found:
                 raise RuntimeError(
@@ -475,6 +489,9 @@ async def run(
             stem="mutation_pre",
             capture_kind=f"pre-mutation add articles review for {doc_id}",
         )
+        baseline_path = pre_artifacts["metadata_path"].with_suffix(".profile.json")
+        atomic_json(baseline_path, before_snapshot)
+        pre_artifacts["profile_path"] = baseline_path
         rows = await add_articles_rows(page)
         target_row = choose_target_row(rows, doc_id, title)
         summary = {
@@ -505,9 +522,16 @@ async def run(
                 "expected_confirmation": expected_confirmation,
             }
 
+        for other in await add_articles_rows(page):
+            if other.get("checked") and other.get("doc_id") != doc_id:
+                await page.locator("input[id=" + json.dumps(other["checkbox_id"]) + "]").uncheck()
         await ensure_candidate_selected(page, target_row["checkbox_id"])
+        if {r["doc_id"] for r in await add_articles_rows(page) if r.get("checked")} != {doc_id}:
+            raise RuntimeError("Selected Add Articles rows do not match reviewed candidate.")
         await click_add_button(page)
-        post_row, post_rows = await wait_for_post_add_change(page, rows)
+        await page.wait_for_timeout(1000)
+        post_rows = []
+        post_row = None
         post_artifacts = await capture_page_artifacts(
             page,
             stem="mutation_post",
@@ -515,12 +539,21 @@ async def run(
         )
         outcome = {
             "doc_id": doc_id,
-            "post_target_present": post_row is not None,
-            "post_target_in_profile": bool(post_row and post_row.get("in_profile")),
+            "immediate_target_present": post_row is not None,
+            "immediate_target_in_profile": bool(post_row and post_row.get("in_profile")),
             "visible_row_count_after": len(post_rows),
             "post_artifacts": {key: str(value) for key, value in post_artifacts.items()},
         }
-        if update_search_memory:
+        after_snapshot = await snapshot(page, refresh=True)
+        verified = False
+        if query:
+            await open_add_articles_modal_from_profile(page, query, doc_id)
+            found = await find_doc_id_across_pages(page, doc_id, max(1, find_doc_id_pages))
+            fresh = next((r for r in await add_articles_rows(page) if r["doc_id"] == doc_id), {}) if found else {}
+            verified = bool(fresh.get("in_profile")) and normalize_title_text(fresh.get("title", "")) == normalize_title_text(target_row["title"]) and verify_delta(before_snapshot, after_snapshot, added_limit=1)
+        atomic_json(post_artifacts["metadata_path"].with_suffix(".verification.json"), {"before":before_snapshot,"after":after_snapshot,"verified":verified})
+        outcome["verification"] = {"status": "verified" if verified else "needs_verification"}
+        if update_search_memory and outcome["verification"]["status"] == "verified":
             memory = load_search_memory(search_memory_path)
             record_candidate_decision(
                 memory,
@@ -529,7 +562,7 @@ async def run(
                 authors_venue=target_row.get("authors_venue", ""),
                 disposition="added",
                 reason="confirmed_add_articles_mutation",
-                source_query=query or await add_articles_search_query(page),
+                source_query=query or await add_articles_input_query(page),
             )
             save_search_memory(memory, search_memory_path)
             outcome["search_memory_updated"] = str(search_memory_path)

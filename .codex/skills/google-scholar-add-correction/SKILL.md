@@ -26,7 +26,7 @@ Supporting commands:
 
 - Mutate only after specific `doc_id` candidates have been reviewed from Add Articles evidence.
 - Dry-run first. For batches, dry-run all approved queue items before live execution.
-- Live batch add is serial. It only runs queue items marked `approved` and requires `--confirm "ADD APPROVED"`.
+- Live batch add is serial. It only runs queue items marked `approved` and requires `--confirm "ADD BATCH <manifest fingerprint>"`.
 - Stop a batch on the first failed exact-match check; do not continue through ambiguous state.
 - Use exact title checks whenever a title is available.
 - Use an isolated Chrome session for add corrections, conventionally port `9223` and profile `/tmp/chrome-scholar-002`.
@@ -82,7 +82,7 @@ env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/run_batch_scholar_add_queue.py \
   --cdp-url http://127.0.0.1:9223 \
   --queue-file _local/scholar_ui/add_batch/add_queue.json \
   --artifact-dir _local/scholar_ui/add_batch \
-  --limit 20
+  --limit 5
 ```
 
 If the dry-run results are correct and the operator approves the live batch, execute approved candidates serially:
@@ -93,8 +93,8 @@ env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/run_batch_scholar_add_queue.py \
   --queue-file _local/scholar_ui/add_batch/add_queue.json \
   --artifact-dir _local/scholar_ui/add_batch \
   --execute \
-  --confirm "ADD APPROVED" \
-  --limit 20
+  --confirm "ADD BATCH <manifest fingerprint>" \
+  --limit 5
 ```
 
 For one approved item by id:
@@ -111,7 +111,7 @@ env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/run_next_scholar_add_queue_item.py
 Review existing add-articles evidence:
 
 ```bash
-uv run scripts/scholar_hygiene.py evidence add-articles --status not-in-profile --limit 20
+uv run scripts/scholar_hygiene.py evidence add-articles --status not-in-profile --limit 5
 uv run scripts/scholar_hygiene.py review
 ```
 
@@ -158,3 +158,15 @@ uv run scripts/scholar_hygiene.py review
 ## Stop Conditions
 
 Stop without executing when a candidate is missing, duplicated, disabled, title-mismatched, already marked `in profile`, or when the Add button stays disabled. Stop on CAPTCHA, unexpected navigation, modal state drift, repeated screenshot/capture failure, or any mismatch between the reviewed evidence and visible UI.
+
+## Execution and evidence contract
+
+- Direct helpers require a matching successful preview in the same CDP session.
+- Approval is invalidated when reviewed identities or metadata change.
+- Operation journals live in `_local/scholar_ui/operations/`. Never delete a journal to retry an uncertain action.
+- `executing` or `needs_verification` requires read-only reconciliation; do not repeat the mutation.
+- An operation is successful only when fresh evidence verifies the intended profile change and unchanged unrelated entries.
+- Search captures must wait for loaded results; a loading dialog is not empty evidence.
+- Read-only campaign coverage must record capped and blocked queries explicitly.
+
+Live add batches are limited to five exact candidates. The successful batch preview writes a frozen manifest and prints its confirmation. Review that manifest before executing. Each item must verify before the next starts.

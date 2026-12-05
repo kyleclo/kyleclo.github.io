@@ -55,7 +55,8 @@ def build_parser() -> argparse.ArgumentParser:
     refresh.add_argument("--skip-profile", action="store_true", help="Do not refresh your own Scholar profile")
     refresh.add_argument("--coauthors", action="store_true", help="Refresh cached coauthor profiles")
 
-    subparsers.add_parser("detect", help="Detect Scholar hygiene issues and write JSON/CSV artifacts")
+    detect = subparsers.add_parser("detect", help="Detect Scholar hygiene issues and write JSON/CSV artifacts")
+    detect.add_argument("--profile-snapshot", type=Path, help="Complete current browser profile JSON; historical metadata remains labeled for review.")
 
     review = subparsers.add_parser("review", help="Print a ranked review queue")
     review.add_argument("--type", choices=[
@@ -122,7 +123,7 @@ def main() -> None:
         return
 
     if args.command == "detect":
-        issues = collect_issues()
+        issues = collect_issues(profile_snapshot=args.profile_snapshot)
         print(json.dumps({"issue_count": len(issues)}, indent=2, sort_keys=True))
         return
 

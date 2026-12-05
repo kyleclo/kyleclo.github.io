@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Iterable
 
 from .config import ADD_ARTICLES_MEMORY_FILE
+from scripts.scholar_operation import atomic_json
 
 MEMORY_VERSION = 1
 PERMANENT_DISPOSITIONS = {"added", "already_in_profile", "rejected"}
@@ -50,7 +51,7 @@ def load_search_memory(path: Path = ADD_ARTICLES_MEMORY_FILE) -> dict:
 
 def save_search_memory(memory: dict, path: Path = ADD_ARTICLES_MEMORY_FILE) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(memory, indent=2, sort_keys=True) + "\n")
+    atomic_json(path, memory)
 
 
 def query_entry(memory: dict, query: str, *, query_class: str = "manual") -> dict:
@@ -96,12 +97,6 @@ def candidate_decision(memory: dict, candidate: dict) -> dict | None:
     decisions = memory.get("candidate_decisions", {})
     if doc_id and doc_id in decisions:
         return decisions[doc_id]
-    fingerprint = title_fingerprint(candidate.get("title", ""))
-    if not fingerprint:
-        return None
-    for decision in decisions.values():
-        if decision.get("title_fingerprint", "") == fingerprint:
-            return decision
     return None
 
 

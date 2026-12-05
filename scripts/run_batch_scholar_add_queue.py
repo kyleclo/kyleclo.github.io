@@ -8,12 +8,14 @@
 
 from __future__ import annotations
 
+import json
 import argparse
 import asyncio
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.scholar_operation import atomic_json, identity, fingerprint
 from scripts.run_next_scholar_add_queue_item import run_queue_item
 from scripts.scholar_add_queue import (
     default_add_queue_path,
@@ -22,7 +24,7 @@ from scripts.scholar_add_queue import (
     select_approved_items,
 )
 
-LIVE_BATCH_CONFIRMATION = "ADD APPROVED"
+LIVE_BATCH_CONFIRMATION = "ADD BATCH <manifest fingerprint>"
 
 
 async def run_batch(
@@ -35,10 +37,28 @@ async def run_batch(
     wait_seconds: int,
     limit: int | None,
 ) -> list[dict]:
-    if execute and confirm != LIVE_BATCH_CONFIRMATION:
-        raise RuntimeError(f'Live add batch execution requires --confirm "{LIVE_BATCH_CONFIRMATION}".')
-
-    approved_items = select_approved_items(load_add_queue(queue_file), limit=limit)
+    limit = 5 if limit is None else limit
+    if not 1 <= limit <= 5:
+        raise ValueError("Add batches must contain between one and five items.")
+    manifest_path = queue_file.with_suffix('.batch.json')
+    if execute:
+        if not manifest_path.exists():
+            raise RuntimeError('Live add batch execution requires a successful frozen batch preview.')
+        manifest = json.loads(manifest_path.read_text())
+        if confirm != 'ADD BATCH ' + fingerprint(manifest):
+            raise RuntimeError('Live add batch execution requires the exact manifest confirmation.')
+        current = {i['id']:i for i in select_approved_items(load_add_queue(queue_file))}
+        approved_items = []
+        for entry in manifest['items']:
+            item = current.get(entry['id'])
+            if item is None or fingerprint(identity(item)) != entry['fingerprint']:
+                raise RuntimeError('Frozen batch changed; preview and review again.')
+            approved_items.append(item)
+        if len(approved_items) > limit or manifest['cdp_url'] != cdp_url:
+            raise RuntimeError('Batch limit or browser does not match preview.')
+    else:
+        approved_items = select_approved_items(load_add_queue(queue_file), limit=limit)
+        manifest = {'cdp_url':cdp_url,'items':[{'id':i['id'],'fingerprint':fingerprint(identity(i))} for i in approved_items]}
     if not approved_items:
         raise RuntimeError("No approved add queue items found.")
 
@@ -48,6 +68,10 @@ async def run_batch(
     results = []
     for index, item in enumerate(approved_items, start=1):
         print(f"[{index}/{len(approved_items)}] {item.get('title', '')}")
+        if execute:
+            current = {i["id"]:i for i in select_approved_items(load_add_queue(queue_file))}
+            if item["id"] not in current or fingerprint(identity(current[item["id"]])) != fingerprint(identity(item)):
+                raise RuntimeError("Batch candidate changed after preview; stopping.")
         result = await run_queue_item(
             cdp_url=cdp_url,
             queue_file=queue_file,
@@ -56,8 +80,13 @@ async def run_batch(
             artifact_dir=artifact_dir,
             wait_seconds=wait_seconds,
         )
+        if execute and result.get("status") != "added":
+            raise RuntimeError("Batch stopped: add did not independently verify.")
         results.append(result)
         print("")
+    if not execute:
+        atomic_json(manifest_path, manifest)
+        print("Review these exact candidates before executing with: --confirm \"ADD BATCH " + fingerprint(manifest) + "\"")
     return results
 
 

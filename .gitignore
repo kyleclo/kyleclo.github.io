@@ -15,3 +15,12 @@ vendor
 __pycache__/
 _overleaf/
 _local/
+
+.claude/
+*.bak
+_bibliography/quality_report.html
+plans/artifacts/scholar_ui/*.png
+plans/artifacts/scholar_ui/*.html
+plans/artifacts/scholar_ui/*_capture.json
+plans/artifacts/scholar_ui/*_add_articles.json
+plans/artifacts/scholar_ui/*_rows.json

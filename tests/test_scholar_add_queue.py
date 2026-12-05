@@ -90,7 +90,7 @@ class TestScholarAddQueue(unittest.TestCase):
         )
         payload = merge_discovered_items(existing, discovered)
         item = get_queue_item(payload, "add:abc")
-        self.assertEqual(item["status"], "approved")
+        self.assertEqual(item["status"], "stale")
         self.assertEqual(item["review_notes"], "keep note")
         self.assertEqual(item["title"], "New")
 

@@ -4,11 +4,14 @@ import unittest
 
 from scripts.mutate_scholar_merge_family import (
     build_confirmation_phrase,
+    choose_cancel_merge_action,
+    choose_canonical_merge_choice,
     choose_confirmation_merge_action,
     choose_merge_action,
     choose_target_rows,
     filter_rows_by_title,
     format_visible_actions,
+    format_merge_option_choices,
     format_visible_rows,
     normalize_title_text,
     parse_target_spec,
@@ -110,6 +113,50 @@ class TestMutateScholarMergeFamily(unittest.TestCase):
             )
         )
 
+    def test_choose_cancel_merge_action(self) -> None:
+        self.assertEqual(
+            choose_cancel_merge_action(
+                [
+                    {"id": "gsc_md_mopt_cancel", "text": "Cancel", "disabled": False, "hidden": False},
+                ]
+            )["id"],
+            "gsc_md_mopt_cancel",
+        )
+        with self.assertRaises(RuntimeError):
+            choose_cancel_merge_action(
+                [{"id": "gsc_md_mopt_cancel", "text": "Cancel", "disabled": False, "hidden": True}]
+            )
+
+    def test_choose_canonical_merge_choice(self) -> None:
+        choices = [
+            {"value": "row-a", "row_id": "row-a", "text": "A", "disabled": False},
+            {"value": "row-b", "row_id": "row-b", "text": "B", "disabled": False},
+        ]
+        self.assertEqual(choose_canonical_merge_choice(choices, "row-b")["text"], "B")
+        with self.assertRaisesRegex(RuntimeError, "Could not map"):
+            choose_canonical_merge_choice(choices, "missing")
+        with self.assertRaisesRegex(RuntimeError, "disabled"):
+            choose_canonical_merge_choice(
+                [{"value": "row-a", "row_id": "row-a", "text": "A", "disabled": True}],
+                "row-a",
+            )
+
+    def test_format_merge_option_choices(self) -> None:
+        text = format_merge_option_choices(
+            [
+                {
+                    "index": 1,
+                    "value": "row-a",
+                    "row_id": "row-a",
+                    "checked": True,
+                    "disabled": False,
+                    "text": "A",
+                }
+            ]
+        )
+        self.assertIn("row_id=row-a", text)
+        self.assertIn("checked, enabled", text)
+
     def test_format_visible_rows(self) -> None:
         text = format_visible_rows(
             [
@@ -137,14 +184,28 @@ class TestMutateScholarMergeFamily(unittest.TestCase):
         rows = [
             {"row_id": "a", "title": "2 OLMo 2 Furious"},
             {"row_id": "b", "title": "Dolma: An open corpus"},
+            {
+                "row_id": "c",
+                "title": "A dataset of information-seeking questions and answers anchored in research papers",
+            },
         ]
         self.assertEqual(
             [row["row_id"] for row in filter_rows_by_title(rows, "olmo")],
             ["a"],
         )
         self.assertEqual(
+            [
+                row["row_id"]
+                for row in filter_rows_by_title(
+                    rows,
+                    "dataset information seeking questions answers anchored",
+                )
+            ],
+            ["c"],
+        )
+        self.assertEqual(
             [row["row_id"] for row in filter_rows_by_title(rows, None)],
-            ["a", "b"],
+            ["a", "b", "c"],
         )
 
     def test_selector_for_id_uses_attribute_selector(self) -> None:

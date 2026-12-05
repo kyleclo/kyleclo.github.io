@@ -447,6 +447,9 @@ async def run(
             print("Detected next Add Articles page; capturing.")
 
     async def capture_page_artifacts(page, *, stem: str, capture_kind: str) -> dict[str, object]:
+        if await page.locator("#gsc_md_iad:visible").count():
+            from scripts.scholar_browser import wait_search_results
+            await wait_search_results(page, wait_seconds)
         artifact_dir.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         screenshot_path = artifact_dir / f"{stem}_{stamp}.png"
@@ -483,6 +486,8 @@ async def run(
         ):
             parsed_path = html_path.with_name(f"{html_path.stem}_add_articles.json")
             parsed_payload = parse_snapshot(html_path)
+            parsed_payload["captured_at"] = datetime.now().astimezone().isoformat()
+            parsed_payload["captured_url"] = page.url
             parsed_path.write_text(json.dumps(parsed_payload, indent=2, sort_keys=True))
             print(f"Saved parsed Add Articles JSON: {parsed_path}")
             print(f"Candidate rows parsed: {parsed_payload['row_count']}")
