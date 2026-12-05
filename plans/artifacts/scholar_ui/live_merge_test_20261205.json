@@ -1,0 +1,29 @@
+{
+  "after_count": 150,
+  "before_count": 151,
+  "journal_file": "_local/scholar_ui/operations/48773c897a21bd14dfe096ab42f744907a5708338fc17f9e9864ec0663e117a2.json",
+  "operation": "merge",
+  "operator_approved": true,
+  "recorded_at": "2026-12-05T08:09:25.184964+00:00",
+  "remaining_live_test": "two-item frozen add batch",
+  "removed_row_ids": [
+    "jY919eMAAAAJ:ILKRHgRFtOwC"
+  ],
+  "specification": {
+    "canonical_row_id": "jY919eMAAAAJ:roLk4NBRz8UC",
+    "kind": "merge",
+    "profile_id": "jY919eMAAAAJ",
+    "targets": [
+      "jY919eMAAAAJ:roLk4NBRz8UC::2 OLMo 2 Furious",
+      "jY919eMAAAAJ:ILKRHgRFtOwC::Faeze Brahman, Christopher Clark, Pradeep Dasigi, Nouha Dziri, Michal Guerquin, and 20 others. 2025. 2 OLMo 2 Furious"
+    ]
+  },
+  "status": "verified",
+  "survivor_citation_summary": "Cited by 949",
+  "survivor_contains_added_variant": true,
+  "survivor_detail_file": "_local/scholar_ui/live_tests_20261205/merge/merge_post_20261205_000741_capture.detail.html",
+  "survivor_title": "2 OLMo 2 Furious",
+  "unrelated_metadata_unchanged": true,
+  "verification_file": "_local/scholar_ui/live_tests_20261205/merge/merge_post_20261205_000741_capture.verification.json",
+  "verification_sha256": "13911442be04222ea681f0e9b43072780a2f19b7f3916f91c17d7f311704e426"
+}

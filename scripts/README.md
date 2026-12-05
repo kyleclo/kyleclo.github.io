@@ -99,8 +99,9 @@ through review after inspecting the journal. Do not erase journals to bypass thi
 Current validation: 105 offline tests pass after consolidation. Three isolated browser-fixture tests passed previously. A complete live profile snapshot contained 150 entries.
 An explicitly approved single add (`8dVKLI6pdEYJ`) was verified by a fresh in-profile result and a complete
 151-entry profile comparison with no unrelated changes. Loaded-result pagination was exercised over two pages.
-The initial search exposed and fixed a loading-dialog capture race. A live merge and two-item add batch are
-still pending; the full search campaign has been prepared but has not run.
+The initial search exposed and fixed a loading-dialog capture race. The first live merge passed on December 5: the approved OLMo duplicate disappeared,
+the intended canonical entry and unrelated metadata were preserved, and the survivor detail contained the added variant.
+The profile went from 151 to 150 entries. The two-item add batch is still pending; the full search campaign has not run.
 
 `scholar_campaign.py --profile-snapshot SNAPSHOT --output-dir NEW_DIRECTORY` creates a paper coverage ledger
 and query list. Use 20 pages per query, eight low-yield pages, eight seconds between pages, and twelve seconds
@@ -110,7 +111,7 @@ contains 170 distinct title records from the profile and bibliography.
 `scholar_hygiene.py detect --profile-snapshot SNAPSHOT` uses current membership evidence while explicitly
 labeling historical versions-based metadata issues for recapture. Raw captures stay under `_local/scholar_ui/`.
 
-Remaining release checks: live merge, frozen add batch, full campaign and dispositions, reconciliation of the
+Remaining release checks: frozen add batch, full campaign and dispositions, reconciliation of the
 historical records, broader browser fixture coverage, and local Jekyll build. The available system Ruby lacks Bundler
 2.5.18 and Docker is not running. No push or deployment is authorized as part of this delivery.
 
