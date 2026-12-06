@@ -233,6 +233,12 @@ include:
   - _pages/
   - google6907c355444c0174.html
 exclude:
+  - scripts/
+  - tests/
+  - plans/
+  - .codex/
+  - .claude/
+  - _local/
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md

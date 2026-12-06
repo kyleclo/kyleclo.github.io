@@ -13,6 +13,7 @@ from .detector import (
     write_issue_artifacts,
 )
 from .expected import load_expected_papers
+from .candidate_decisions import load_candidate_decisions
 from .ui_artifacts import load_add_articles_candidates
 from .utils import title_similarity
 
@@ -33,7 +34,7 @@ def run_refresh(refresh_profile_data: bool = True, refresh_coauthors_data: bool 
         conn.close()
 
 
-def collect_issues() -> list[dict]:
+def collect_issues(profile_snapshot=None) -> list[dict]:
     conn = connect()
     try:
         ensure_base_tables(conn)
@@ -45,8 +46,19 @@ def collect_issues() -> list[dict]:
     finally:
         conn.close()
 
+    historical_publications = publications
+    if profile_snapshot is not None:
+        from pathlib import Path
+        from .config import get_scholar_user_id
+        snapshot = json.loads(Path(profile_snapshot).read_text())
+        if not snapshot.get('complete') or snapshot.get('profile_id') != get_scholar_user_id():
+            raise ValueError('A complete current profile snapshot is required.')
+        publications = [{'id':r['row_id'], 'title':r['title'], 'author':r.get('authors',''), 'year':r.get('year',''),
+                         'venue':r.get('venue',''), 'num_citations':r.get('num_citations',0), 'cites_id':[], 'pub_url':r.get('detail_url',''), 'full_json':{}}
+                        for r in snapshot['rows']]
+        cached_coauthors = []  # Historical coauthor membership cannot override the fresh profile.
     expected_papers = load_expected_papers()
-    add_articles_candidates = load_add_articles_candidates()
+    add_articles_candidates = load_add_articles_candidates(decisions=load_candidate_decisions())
 
     missing = detect_missing_profile_articles(
         expected_papers,
@@ -59,7 +71,11 @@ def collect_issues() -> list[dict]:
         cached_coauthors,
         add_articles_candidates=add_articles_candidates,
     )
-    metadata = detect_metadata_anomalies(publications, versions_by_publication, expected_papers)
+    metadata = detect_metadata_anomalies(historical_publications, versions_by_publication, expected_papers)
+    if profile_snapshot is not None:
+        for issue in metadata:
+            issue['evidence']['freshness'] = 'historical_versions_require_review'
+            issue['recommended_action'] = 'Recapture current paper details before deciding whether this historical metadata issue still applies.'
 
     issues = sorted(
         missing + clusters + metadata,
@@ -111,7 +127,7 @@ def review_issues(issue_type: str | None = None, limit: int = 20) -> str:
         issues = json.loads(ISSUES_JSON_FILE.read_text())
     if issue_type:
         issues = [issue for issue in issues if issue["type"] == issue_type]
-    add_articles_candidates = load_add_articles_candidates()
+    add_articles_candidates = load_add_articles_candidates(decisions=load_candidate_decisions())
 
     lines = []
     for index, issue in enumerate(issues[:limit], start=1):

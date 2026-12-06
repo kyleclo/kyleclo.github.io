@@ -87,3 +87,12 @@ Structured outputs live under `_bibliography/`:
 - `scholar_state.json`
 
 Read-only UI artifacts default to `_local/scholar_ui/`. Commit only concise notes, query lists, or deliberately curated evidence under `plans/artifacts/scholar_ui/`.
+
+## Execution and evidence contract
+
+- Direct helpers require a matching successful preview in the same CDP session.
+- Approval is invalidated when reviewed identities or metadata change.
+- Operation journals live in `_local/scholar_ui/operations/`. Never delete a journal to retry an uncertain action.
+- `executing` or `needs_verification` requires read-only reconciliation; do not repeat the mutation.
+- An operation is successful only when fresh evidence verifies the intended profile change and unchanged unrelated entries.
+- Search captures must wait for loaded results; a loading dialog is not empty evidence.

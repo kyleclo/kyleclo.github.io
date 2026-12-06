@@ -87,6 +87,22 @@ class TestUiArtifacts(unittest.TestCase):
             self.assertEqual(candidates[0]["doc_id"], "o054MLHYLD4J")
             self.assertEqual(candidates[0]["captured_url"], "https://example.com/old")
 
+    def test_capture_timestamp_wins_over_copy_time(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            row = {"doc_id": "id", "title": "Paper", "in_profile": True}
+            (base / "fresh_add_articles.json").write_text(
+                json.dumps({"captured_at": "2026-11-06T10:01:00+00:00", "rows": [row]})
+            )
+            row["in_profile"] = False
+            (base / "copied_old_add_articles.json").write_text(
+                json.dumps({"captured_at": "2026-11-06T09:59:00+00:00", "rows": [row]})
+            )
+            (base / "legacy_add_articles.json").write_text(json.dumps({"rows": [row]}))
+            result = load_add_articles_candidates(base)
+            self.assertTrue(result[0]["in_profile"])
+            self.assertEqual(result[0]["timestamp_source"], "capture")
+
 
 if __name__ == "__main__":
     unittest.main()

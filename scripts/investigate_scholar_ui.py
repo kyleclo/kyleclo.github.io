@@ -126,7 +126,7 @@ async def run(
         while asyncio.get_running_loop().time() < deadline:
             has_input = await page.locator("#gsc_ia_ac:visible").count() > 0
             has_results = await page.locator("#gsc_ia_res:visible").count() > 0
-            has_dialog = await page.locator("#gsc_md_iad").count() > 0
+            has_dialog = await page.locator("#gsc_md_iad:visible").count() > 0
             if trace_navigation:
                 trace = await trace_page_state(page)
                 trace_key = (trace["url"], "|".join(trace["visible_markers"]))
@@ -159,9 +159,9 @@ async def run(
             "has_profile_name": await page.locator("#gsc_prf_in").count() > 0,
             "has_detail_title": await page.locator("#gsc_oci_title").count() > 0,
             "has_versions_results": await page.locator(".gs_r.gs_or.gs_scl").count() > 0,
-            "has_add_articles_input": await page.locator("#gsc_ia_ac").count() > 0,
-            "has_add_articles_results": await page.locator("#gsc_ia_res").count() > 0,
-            "has_add_articles_dialog": await page.locator("#gsc_md_iad").count() > 0,
+            "has_add_articles_input": await page.locator("#gsc_ia_ac:visible").count() > 0,
+            "has_add_articles_results": await page.locator("#gsc_ia_res:visible").count() > 0,
+            "has_add_articles_dialog": await page.locator("#gsc_md_iad:visible").count() > 0,
         }
 
     async def add_articles_dom_query(page) -> str:
@@ -332,11 +332,7 @@ async def run(
             await page.wait_for_timeout(between_pages_seconds * 1000)
             advanced = await advance_add_articles_page(page, wait_seconds)
             if not advanced:
-                print(
-                    "Modal next-page click did not advance results; "
-                    f"stopping after {page_index - 1} page(s)."
-                )
-                break
+                raise RuntimeError("Modal pagination did not advance; stop for UI review.")
             print(f"Detected Add Articles page {page_index}; capturing.")
             capture_kind = f"current page (add articles page {page_index})"
             if query_label:
@@ -350,6 +346,9 @@ async def run(
             )
 
     async def capture_page_artifacts(page, *, stem: str, capture_kind: str) -> dict[str, object]:
+        if await page.locator("#gsc_md_iad:visible").count():
+            from scripts.scholar_browser import wait_search_results
+            await wait_search_results(page, wait_seconds)
         artifact_dir.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         screenshot_path = artifact_dir / f"{stem}_{stamp}.png"
@@ -385,6 +384,8 @@ async def run(
         ):
             parsed_path = html_path.with_name(f"{html_path.stem}_add_articles.json")
             parsed_payload = parse_snapshot(html_path)
+            parsed_payload["captured_at"] = datetime.now().astimezone().isoformat()
+            parsed_payload["captured_url"] = page.url
             parsed_path.write_text(json.dumps(parsed_payload, indent=2, sort_keys=True))
             print(f"Saved parsed Add Articles JSON: {parsed_path}")
             print(f"Candidate rows parsed: {parsed_payload['row_count']}")
@@ -489,6 +490,9 @@ async def run(
                 print("Opened your Scholar profile page.")
         else:
             print("Attached to the existing page without navigation.")
+        if add_articles_queries or wait_for_add_articles:
+            from scripts.scholar_browser import require_profile
+            require_profile(page.url)
         print("Log in manually if Scholar prompts for authentication.")
         if search_url and not detail_url:
             await page.goto(search_url)
@@ -520,14 +524,20 @@ async def run(
                     await page.wait_for_timeout(1000)
                 print("Received Enter; capturing current page.")
             else:
-                print(
-                    f"Waiting {wait_seconds} seconds for manual login / page settling "
-                    f"before capturing a {capture_kind} screenshot and HTML snapshot."
-                )
-                if wait_for_add_articles:
+                if add_articles_queries:
+                    print(
+                        "Using the current profile page as the starting point for "
+                        "curated Add Articles queries."
+                    )
+                else:
+                    print(
+                        f"Waiting {wait_seconds} seconds for manual login / page settling "
+                        f"before capturing a {capture_kind} screenshot and HTML snapshot."
+                    )
+                if wait_for_add_articles and not add_articles_queries:
                     await wait_for_add_articles_ui(page, wait_seconds)
                     print("Detected visible add-articles UI; capturing immediately.")
-                else:
+                elif not add_articles_queries:
                     await page.wait_for_timeout(wait_seconds * 1000)
             if add_articles_queries:
                 if not wait_for_add_articles:

@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -118,6 +119,60 @@ def choose_confirmation_merge_action(actions: list[dict]) -> dict | None:
     return matches[0]
 
 
+def choose_cancel_merge_action(actions: list[dict]) -> dict:
+    matches = [
+        action
+        for action in actions
+        if action.get("id") == "gsc_md_mopt_cancel"
+        and not action.get("hidden")
+        and not action.get("disabled")
+    ]
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        raise RuntimeError(
+            f"Expected exactly one visible enabled merge-cancel action; found {len(matches)}."
+        )
+    raise RuntimeError("The expected visible merge-cancel action is not present.")
+
+
+def choose_canonical_merge_choice(choices: list[dict], canonical_row_id: str) -> dict:
+    canonical_row_id = normalize_space(canonical_row_id)
+    if not canonical_row_id:
+        raise RuntimeError("A canonical row id is required to choose a Scholar merge representative.")
+    matches = [
+        choice
+        for choice in choices
+        if choice.get("row_id") == canonical_row_id or choice.get("value") == canonical_row_id
+    ]
+    if not matches:
+        raise RuntimeError(
+            f"Could not map canonical row_id={canonical_row_id} to an exact Scholar merge option."
+        )
+    if len(matches) > 1:
+        raise RuntimeError(
+            f"Expected exactly one Scholar merge option for canonical row_id={canonical_row_id}; found {len(matches)}."
+        )
+    if matches[0].get("disabled"):
+        raise RuntimeError(f"Canonical merge option row_id={canonical_row_id} is disabled.")
+    return matches[0]
+
+
+def format_merge_option_choices(choices: list[dict]) -> str:
+    if not choices:
+        return "No Scholar merge canonical choices found."
+    lines = []
+    for choice in choices:
+        checked = "checked" if choice.get("checked") else "unchecked"
+        disabled = "disabled" if choice.get("disabled") else "enabled"
+        lines.append(
+            f"{choice.get('index', '')}. value={choice.get('value', '')} "
+            f"row_id={choice.get('row_id', '')} ({checked}, {disabled}) "
+            f"{choice.get('text', '')}"
+        )
+    return "\n".join(lines)
+
+
 def format_visible_rows(rows: list[dict], *, limit: int | None = None) -> str:
     visible_rows = rows[:limit] if limit is not None else rows
     if not visible_rows:
@@ -136,7 +191,18 @@ def filter_rows_by_title(rows: list[dict], title_filter: str | None) -> list[dic
     if not title_filter:
         return rows
     needle = normalize_title_text(title_filter)
-    return [row for row in rows if needle in normalize_title_text(row.get("title", ""))]
+    needle_tokens = [
+        token
+        for token in re.sub(r"[^a-z0-9]+", " ", needle).split()
+        if token
+    ]
+    matches = []
+    for row in rows:
+        title = normalize_title_text(row.get("title", ""))
+        title_tokens = set(re.sub(r"[^a-z0-9]+", " ", title).split())
+        if needle in title or (needle_tokens and all(token in title_tokens for token in needle_tokens)):
+            matches.append(row)
+    return matches
 
 
 def selector_for_id(tag: str, value: str) -> str:
@@ -157,10 +223,16 @@ def format_visible_actions(actions: list[dict]) -> str:
     return "\n".join(lines)
 
 
+from scripts.scholar_operation import guarded_operation, atomic_json
+from scripts.scholar_browser import snapshot, require_profile, verify_delta, capture_survivor_detail
+
+
+@guarded_operation("merge")
 async def run(
     *,
     cdp_url: str,
     targets: list[str],
+    canonical_row_id: str | None,
     confirm: str | None,
     execute: bool,
     list_visible_rows: bool,
@@ -173,6 +245,7 @@ async def run(
     from playwright.async_api import async_playwright
 
     reviewed_targets = [parse_target_spec(spec) for spec in targets]
+    canonical_row_id = normalize_space(canonical_row_id or "")
 
     async def wait_for_profile_page(page, timeout_seconds: int) -> None:
         deadline = asyncio.get_running_loop().time() + timeout_seconds
@@ -275,6 +348,20 @@ async def run(
         }
 
     async def ensure_rows_selected(page, selected_rows: list[dict]) -> None:
+        selected_checkbox_ids = {row.get("checkbox_id", "") for row in selected_rows if row.get("checkbox_id")}
+        checkboxes = page.locator(".gsc_a_tr input[type='checkbox']")
+        for index in range(await checkboxes.count()):
+            checkbox = checkboxes.nth(index)
+            checkbox_id = await checkbox.get_attribute("id") or ""
+            if checkbox_id in selected_checkbox_ids:
+                continue
+            if await checkbox.is_checked():
+                if await checkbox.is_disabled():
+                    raise RuntimeError(
+                        f"Non-target checkbox #{checkbox_id} is checked and disabled; refusing to mutate."
+                    )
+                await checkbox.evaluate("(node) => node.click()")
+
         for row in selected_rows:
             checkbox_id = row.get("checkbox_id", "")
             if not checkbox_id:
@@ -293,26 +380,88 @@ async def run(
         action_id = action.get("id", "")
         if action_id:
             locator = page.locator(selector_for_id(action.get("tag", "button"), action_id))
-            if await locator.count() > 0:
-                await locator.first.evaluate("(node) => node.click()")
+            if await locator.count() == 1:
+                await locator.click()
                 return
-        fallback = page.get_by_role("button", name="Merge")
-        if await fallback.count() > 0:
-            await fallback.first.evaluate("(node) => node.click()")
-            return
-        fallback_link = page.get_by_role("link", name="Merge")
-        if await fallback_link.count() > 0:
-            await fallback_link.first.evaluate("(node) => node.click()")
-            return
         raise RuntimeError("Could not click the previously discovered Merge action.")
 
-    async def maybe_confirm_merge_modal(page) -> bool:
+    async def wait_for_merge_options_modal(page) -> list[dict]:
+        deadline = asyncio.get_running_loop().time() + wait_seconds
+        while asyncio.get_running_loop().time() < deadline:
+            choices = await page.evaluate(
+                """() => {
+                    const modal = document.getElementById("gsc_md_mopt");
+                    if (!modal) return [];
+                    const modalStyle = window.getComputedStyle(modal);
+                    const modalRect = modal.getBoundingClientRect();
+                    const modalHidden =
+                        modalStyle.display === "none" ||
+                        modalStyle.visibility === "hidden" ||
+                        modalRect.width === 0 ||
+                        modalRect.height === 0;
+                    if (modalHidden) return [];
+                    return Array.from(modal.querySelectorAll("input[name='choose']")).map((input, index) => {
+                        const container =
+                            input.closest("tr") ||
+                            input.closest(".gsc_mob_art") ||
+                            input.closest("label") ||
+                            input.parentElement;
+                        const text = (container ? container.textContent : "").replace(/\\s+/g, " ").trim();
+                        const value = input.value || "";
+                        return {
+                            index: index + 1,
+                            value,
+                            row_id: value,
+                            input_id: input.id || "",
+                            checked: input.checked,
+                            disabled: input.disabled,
+                            text,
+                        };
+                    });
+                }"""
+            )
+            if choices:
+                return choices
+            await page.wait_for_timeout(250)
+        raise RuntimeError("Timed out waiting for Scholar merge canonical choices.")
+
+    async def select_canonical_merge_choice(page, canonical_choice: dict) -> dict:
+        value = canonical_choice.get("value", "")
+        input_id = canonical_choice.get("input_id", "")
+        if input_id:
+            locator = page.locator(selector_for_id("input", input_id))
+        else:
+            locator = page.locator(f'#gsc_md_mopt input[name="choose"][value="{value}"]')
+        if await locator.count() != 1:
+            raise RuntimeError(
+                f"Expected exactly one merge canonical radio input for value={value}; found {await locator.count()}."
+            )
+        if await locator.first.is_disabled():
+            raise RuntimeError(f"Merge canonical radio input for value={value} is disabled.")
+        if not await locator.first.is_checked():
+            await locator.first.evaluate("(node) => node.click()")
+        choices = await wait_for_merge_options_modal(page)
+        selected = choose_canonical_merge_choice(choices, canonical_choice.get("row_id", ""))
+        if not selected.get("checked"):
+            raise RuntimeError(
+                f"Scholar did not keep canonical row_id={canonical_choice.get('row_id', '')} selected."
+            )
+        return selected
+
+    async def open_merge_options_modal(page, merge_action: dict) -> list[dict]:
+        await click_merge_action(page, merge_action)
+        return await wait_for_merge_options_modal(page)
+
+    async def cancel_merge_options_modal(page) -> None:
         actions = await visible_actions(page)
-        confirmation_action = choose_confirmation_merge_action(actions)
-        if confirmation_action is None:
-            return False
-        await click_merge_action(page, confirmation_action)
-        return True
+        await click_merge_action(page, choose_cancel_merge_action(actions))
+        deadline = asyncio.get_running_loop().time() + wait_seconds
+        while asyncio.get_running_loop().time() < deadline:
+            actions = await visible_actions(page)
+            if choose_confirmation_merge_action(actions) is None:
+                return
+            await page.wait_for_timeout(250)
+        raise RuntimeError("Timed out waiting for the merge options modal to close.")
 
     async def dismiss_stale_merge_modal(page) -> bool:
         actions = await visible_actions(page)
@@ -340,7 +489,6 @@ async def run(
         original_checked = tuple(row.get("checked") for row in original_rows)
         original_ids = tuple(row.get("row_id", "") for row in original_rows)
         deadline = asyncio.get_running_loop().time() + wait_seconds
-        confirmation_clicked = False
         while asyncio.get_running_loop().time() < deadline:
             await wait_for_profile_page(page, 2)
             rows = await profile_rows(page)
@@ -350,8 +498,6 @@ async def run(
             current_checked = tuple(row.get("checked") for row in rows[: len(original_checked)])
             if current_checked != original_checked:
                 return rows
-            if not confirmation_clicked and await maybe_confirm_merge_modal(page):
-                confirmation_clicked = True
             await page.wait_for_timeout(500)
         raise RuntimeError("Timed out waiting for an observable profile-table change after clicking Merge.")
 
@@ -362,9 +508,11 @@ async def run(
         else:
             context = await browser.new_context()
         page = await select_existing_page(context)
+        require_profile(page.url)
         await wait_for_profile_page(page, wait_seconds)
         await dismiss_stale_merge_modal(page)
 
+        before_snapshot = await snapshot(page)
         rows = await profile_rows(page)
         if list_visible_rows:
             output = format_visible_rows(
@@ -380,12 +528,17 @@ async def run(
             raise RuntimeError(
                 f'Explicit confirmation mismatch. Re-run with --confirm "{expected_confirmation}".'
             )
+        if execute and not canonical_row_id:
+            raise RuntimeError("Live merge execution requires --canonical-row-id.")
 
         pre_artifacts = await capture_page_artifacts(
             page,
             stem="merge_pre",
             capture_kind="pre-mutation merge family review",
         )
+        baseline_path = pre_artifacts["metadata_path"].with_suffix(".profile.json")
+        atomic_json(baseline_path, before_snapshot)
+        pre_artifacts["profile_path"] = baseline_path
         target_rows = choose_target_rows(rows, reviewed_targets)
         await ensure_rows_selected(page, target_rows)
         actions = await visible_actions(page)
@@ -410,12 +563,35 @@ async def run(
             "merge_action": merge_action,
             "pre_artifacts": {key: str(value) for key, value in pre_artifacts.items()},
         }
+
+        selected_now = [r["row_id"] for r in await profile_rows(page) if r.get("checked")]
+        if set(selected_now) != {r["row_id"] for r in reviewed_targets}:
+            raise RuntimeError("Selected rows do not match reviewed targets.")
+        modal_choices = await open_merge_options_modal(page, merge_action)
+        if {c["row_id"] for c in modal_choices} != {r["row_id"] for r in reviewed_targets}:
+            raise RuntimeError("Confirmation choices do not match reviewed targets.")
+        summary["canonical_choices"] = modal_choices
+        selected_canonical_choice = None
+        if canonical_row_id:
+            canonical_choice = choose_canonical_merge_choice(modal_choices, canonical_row_id)
+            selected_canonical_choice = await select_canonical_merge_choice(page, canonical_choice)
+            summary["selected_canonical_choice"] = selected_canonical_choice
+
         print(json.dumps(summary, indent=2, sort_keys=True))
 
         if not execute:
+            await cancel_merge_options_modal(page)
             print("")
             print("Dry run only. No mutation was performed.")
-            print(f'If this reviewed family is correct, rerun with: --execute --confirm "{expected_confirmation}"')
+            canonical_hint = (
+                f" --canonical-row-id {canonical_row_id}"
+                if canonical_row_id
+                else " --canonical-row-id <reviewed canonical row id>"
+            )
+            print(
+                "If this reviewed family is correct, rerun with: "
+                f'--execute --confirm "{expected_confirmation}"{canonical_hint}'
+            )
             await browser.close()
             return {
                 "mode": "dry_run",
@@ -423,14 +599,30 @@ async def run(
                 "expected_confirmation": expected_confirmation,
             }
 
-        await click_merge_action(page, merge_action)
+        if selected_canonical_choice is None:
+            raise RuntimeError("Canonical merge choice was not selected before execution.")
+        actions = await visible_actions(page)
+        confirmation_action = choose_confirmation_merge_action(actions)
+        if confirmation_action is None:
+            raise RuntimeError("The Scholar merge confirmation action is not available after canonical selection.")
+        await click_merge_action(page, confirmation_action)
         post_rows = await wait_for_post_merge_change(page, rows)
         post_artifacts = await capture_page_artifacts(
             page,
             stem="merge_post",
             capture_kind="post-mutation merge family review",
         )
+        after_snapshot = await snapshot(page, refresh=True)
+        removed = {r["row_id"] for r in reviewed_targets} - {canonical_row_id}
+        verified = verify_delta(before_snapshot, after_snapshot, removed=removed)
+        survivor = next((r for r in after_snapshot['rows'] if r['row_id'] == canonical_row_id), None)
+        detail = None
+        if verified and survivor:
+            detail = await capture_survivor_detail(page, survivor, post_artifacts['metadata_path'].with_suffix('.detail.html'))
+            await snapshot(page, refresh=True)
+        atomic_json(post_artifacts["metadata_path"].with_suffix(".verification.json"), {"before":before_snapshot,"after":after_snapshot})
         outcome = {
+            "verification": {"status":"verified" if verified else "needs_verification", "canonical_row_id":canonical_row_id, "detail":detail},
             "post_visible_row_count": len(post_rows),
             "post_artifacts": {key: str(value) for key, value in post_artifacts.items()},
         }
@@ -452,6 +644,10 @@ def main() -> None:
         "--target",
         action="append",
         help='Reviewed profile target in the form "<row-id>::<expected title>". Repeat for each row in the merge family.',
+    )
+    parser.add_argument(
+        "--canonical-row-id",
+        help="Reviewed row id that should remain the canonical representative after the merge.",
     )
     parser.add_argument(
         "--list-visible-rows",
@@ -501,6 +697,7 @@ def main() -> None:
         run(
             cdp_url=args.cdp_url,
             targets=args.target or [],
+            canonical_row_id=args.canonical_row_id,
             confirm=args.confirm,
             execute=args.execute,
             list_visible_rows=args.list_visible_rows,

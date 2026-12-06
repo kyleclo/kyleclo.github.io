@@ -1,17 +1,21 @@
 ---
 name: google-scholar-add-correction
-description: Run bounded Google Scholar Add Articles corrections in this repo. Use when Codex has a reviewed Add Articles candidate doc_id and needs to dry-run or execute adding one missing or under-clustered paper through the logged-in Scholar UI with exact title checks, explicit confirmation, and pre/post evidence capture.
+description: Run bounded Google Scholar Add Articles corrections in this repo. Use when Codex needs to scan Add Articles candidates, build/review an add queue, or dry-run/execute one or more approved adds through the logged-in Scholar UI with exact title checks, explicit confirmation, and pre/post evidence capture.
 ---
 
 # Google Scholar Add Correction
 
 ## Scope
 
-Use this skill only for one reviewed Add Articles candidate at a time. Use `google-scholar-hygiene` first to collect and review evidence.
+Use this skill for Add Articles corrections after evidence has been collected from the logged-in Scholar UI. Prefer the queue workflow when reviewing many candidates; use the single-candidate workflow only for surgical fixes.
 
-Primary script:
+Primary scripts:
 
 - `scripts/mutate_scholar_add_articles.py`
+- `scripts/discover_scholar_add_queue.py`
+- `scripts/review_scholar_add_queue.py`
+- `scripts/run_next_scholar_add_queue_item.py`
+- `scripts/run_batch_scholar_add_queue.py`
 
 Supporting commands:
 
@@ -20,8 +24,10 @@ Supporting commands:
 
 ## Safety
 
-- Mutate only after a specific `doc_id` has been reviewed from Add Articles evidence.
-- Dry-run first. Execute only after the dry-run identifies exactly one visible row and prints the expected confirmation phrase.
+- Mutate only after specific `doc_id` candidates have been reviewed from Add Articles evidence.
+- Dry-run first. For batches, dry-run all approved queue items before live execution.
+- Live batch add is serial. It only runs queue items marked `approved` and requires `--confirm "ADD BATCH <manifest fingerprint>"`.
+- Stop a batch on the first failed exact-match check; do not continue through ambiguous state.
 - Use exact title checks whenever a title is available.
 - Use an isolated Chrome session for add corrections, conventionally port `9223` and profile `/tmp/chrome-scholar-002`.
 - Do not run live Scholar mutations concurrently with merge automation or another Scholar worktree.
@@ -30,10 +36,80 @@ Supporting commands:
 
 ## Workflow
 
-Review the current add-articles evidence:
+### Queue workflow for many candidates
+
+Use saved Add Articles evidence. When fresh collection is separately authorized, the bounded scanner accepts at most three queries and three pages per query:
 
 ```bash
-uv run scripts/scholar_hygiene.py evidence add-articles --status not-in-profile --limit 20
+env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/run_scholar_add_articles_scan.py \
+  _local/scholar_ui/add_queries.txt \
+  --cdp-url http://127.0.0.1:9223 \
+  --artifact-dir _local/scholar_ui/add_batch \
+  --capture-add-articles-pages 3
+```
+
+Build or refresh a local add queue from parsed evidence:
+
+```bash
+uv run scripts/discover_scholar_add_queue.py \
+  --artifact-dir _local/scholar_ui/add_batch \
+  --queue-file _local/scholar_ui/add_batch/add_queue.json
+uv run scripts/review_scholar_add_queue.py \
+  --queue-file _local/scholar_ui/add_batch/add_queue.json \
+  list --triage --limit 100
+```
+
+Show candidates and record operator decisions:
+
+```bash
+uv run scripts/review_scholar_add_queue.py \
+  --queue-file _local/scholar_ui/add_batch/add_queue.json \
+  show --id add:DOC_ID
+uv run scripts/review_scholar_add_queue.py \
+  --queue-file _local/scholar_ui/add_batch/add_queue.json \
+  update --id add:DOC_ID --status approved --note "Operator approved"
+uv run scripts/review_scholar_add_queue.py \
+  --queue-file _local/scholar_ui/add_batch/add_queue.json \
+  update --id add:OTHER_DOC_ID --status skipped --note "Not my paper"
+```
+
+Dry-run approved candidates serially:
+
+```bash
+env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/run_batch_scholar_add_queue.py \
+  --cdp-url http://127.0.0.1:9223 \
+  --queue-file _local/scholar_ui/add_batch/add_queue.json \
+  --artifact-dir _local/scholar_ui/add_batch \
+  --limit 5
+```
+
+If the dry-run results are correct and the operator approves the live batch, execute approved candidates serially:
+
+```bash
+env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/run_batch_scholar_add_queue.py \
+  --cdp-url http://127.0.0.1:9223 \
+  --queue-file _local/scholar_ui/add_batch/add_queue.json \
+  --artifact-dir _local/scholar_ui/add_batch \
+  --execute \
+  --confirm "ADD BATCH <manifest fingerprint>" \
+  --limit 5
+```
+
+For one approved item by id:
+
+```bash
+env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/run_next_scholar_add_queue_item.py \
+  --cdp-url http://127.0.0.1:9223 \
+  --queue-file _local/scholar_ui/add_batch/add_queue.json \
+  --id add:DOC_ID
+```
+
+### Single-candidate workflow
+
+Review existing add-articles evidence:
+
+```bash
+uv run scripts/scholar_hygiene.py evidence add-articles --status not-in-profile --limit 5
 uv run scripts/scholar_hygiene.py review
 ```
 
@@ -79,4 +155,15 @@ uv run scripts/scholar_hygiene.py review
 
 ## Stop Conditions
 
-Stop without executing when the candidate is missing, duplicated, disabled, title-mismatched, already marked `in profile`, or when the Add button stays disabled. Stop on CAPTCHA, unexpected navigation, modal state drift, or any mismatch between the reviewed evidence and visible UI.
+Stop without executing when a candidate is missing, duplicated, disabled, title-mismatched, already marked `in profile`, or when the Add button stays disabled. Stop on CAPTCHA, unexpected navigation, modal state drift, repeated screenshot/capture failure, or any mismatch between the reviewed evidence and visible UI.
+
+## Execution and evidence contract
+
+- Direct helpers require a matching successful preview in the same CDP session.
+- Approval is invalidated when reviewed identities or metadata change.
+- Operation journals live in `_local/scholar_ui/operations/`. Never delete a journal to retry an uncertain action.
+- `executing` or `needs_verification` requires read-only reconciliation; do not repeat the mutation.
+- An operation is successful only when fresh evidence verifies the intended profile change and unchanged unrelated entries.
+- Search captures must wait for loaded results; a loading dialog is not empty evidence.
+
+Live add batches are limited to five exact candidates. The successful batch preview writes a frozen manifest and prints its confirmation. Review that manifest before executing. Each item must verify before the next starts.

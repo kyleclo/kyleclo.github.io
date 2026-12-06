@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.scholar_hygiene.workflow import collect_issues, review_issues, run_refresh, verify_issues
+from scripts.scholar_hygiene.candidate_decisions import load_candidate_decisions
 from scripts.scholar_hygiene.ui_artifacts import (
     format_add_articles_candidates,
     load_add_articles_candidates,
@@ -30,7 +31,8 @@ def build_parser() -> argparse.ArgumentParser:
     refresh.add_argument("--skip-profile", action="store_true", help="Do not refresh your own Scholar profile")
     refresh.add_argument("--coauthors", action="store_true", help="Refresh cached coauthor profiles")
 
-    subparsers.add_parser("detect", help="Detect Scholar hygiene issues and write JSON/CSV artifacts")
+    detect = subparsers.add_parser("detect", help="Detect Scholar hygiene issues and write JSON/CSV artifacts")
+    detect.add_argument("--profile-snapshot", type=Path, help="Complete current browser profile JSON; historical metadata remains labeled for review.")
 
     review = subparsers.add_parser("review", help="Print a ranked review queue")
     review.add_argument("--type", choices=[
@@ -52,6 +54,11 @@ def build_parser() -> argparse.ArgumentParser:
         default="all",
     )
     add_articles.add_argument("--limit", type=int, default=20)
+    add_articles.add_argument(
+        "--include-decided",
+        action="store_true",
+        help="Include candidates already marked added, rejected, or already in profile.",
+    )
 
     subparsers.add_parser("verify", help="Re-run detection and compare with the previous issue snapshot")
     return parser
@@ -70,7 +77,7 @@ def main() -> None:
         return
 
     if args.command == "detect":
-        issues = collect_issues()
+        issues = collect_issues(profile_snapshot=args.profile_snapshot)
         print(json.dumps({"issue_count": len(issues)}, indent=2, sort_keys=True))
         return
 
@@ -85,9 +92,13 @@ def main() -> None:
                 status = True
             elif args.status == "not-in-profile":
                 status = False
+            decisions = load_candidate_decisions()
             print(
                 format_add_articles_candidates(
-                    load_add_articles_candidates(),
+                    load_add_articles_candidates(
+                        decisions=decisions,
+                        include_decided=args.include_decided,
+                    ),
                     in_profile=status,
                     limit=args.limit,
                 )
