@@ -129,6 +129,8 @@ python3 -m unittest discover -s tests -v
 python3 -m unittest discover -s tests/browser -v
 ```
 
-The browser fixtures require Playwright and an existing CDP browser on port 9223. They create an isolated context
-and intercept every request. They exercise local fixtures without account actions. Site builds use the repository's
-separate Jekyll toolchain. Discovery campaigns and bulk-review reports are follow-up work.
+The browser fixtures require Playwright and an existing CDP browser on port 9223. They create an isolated context,
+intercept every request, and disable networking in that context. They cover changed or ambiguous candidates,
+disabled controls, CAPTCHA, wrong profiles, login redirects, and prevention of retries after an unverified add.
+Run the two suites sequentially because they exercise the same profile operation lock. Site builds use the
+repository's separate Jekyll toolchain. Discovery campaigns and bulk-review reports are follow-up work.

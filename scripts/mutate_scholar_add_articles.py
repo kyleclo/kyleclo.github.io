@@ -63,17 +63,13 @@ def choose_target_row(rows: list[dict], doc_id: str, expected_title: str | None)
     matches = [row for row in rows if row.get("doc_id") == doc_id]
     if not matches:
         raise RuntimeError(f"Could not find a visible Add Articles row with doc_id={doc_id}.")
-    if expected_title:
-        matches = [
-            row for row in matches if row_matches_expected_title(row.get("title", ""), expected_title)
-        ]
-        if not matches:
-            raise RuntimeError(
-                "The visible Add Articles row matched the requested doc_id but not the expected title."
-            )
     if len(matches) != 1:
         raise RuntimeError(
             f"Expected exactly one visible Add Articles row for doc_id={doc_id}; found {len(matches)}."
+        )
+    if expected_title and not row_matches_expected_title(matches[0].get("title", ""), expected_title):
+        raise RuntimeError(
+            "The visible Add Articles row matched the requested doc_id but not the expected title."
         )
     return matches[0]
 

@@ -23,6 +23,7 @@ async def snapshot(page, *, refresh=False):
             + get_scholar_user_id()
             + "&hl=en"
         )
+        require_profile(page.url)
     await page.locator("#gsc_prf_in").wait_for(timeout=20000)
     close = page.locator("#gsc_md_iad-x:visible")
     if await close.count():
@@ -49,6 +50,7 @@ async def snapshot(page, *, refresh=False):
         title:link.textContent.trim(), num_citations:parseInt((r.querySelector('.gsc_a_c')?.textContent || '0').replace(/[^0-9]/g,'')) || 0, authors:meta[0]?.textContent.trim() || '',
         venue:meta[1]?.textContent.trim() || '', year:r.querySelector('.gsc_a_y')?.textContent.trim() || '',
         detail_url:link.href};})""")
+    require_profile(page.url)
     if (
         not rows
         or any(not r["row_id"] for r in rows)
@@ -90,6 +92,11 @@ def verify_delta(before, after, *, removed=(), added_limit=0):
 async def wait_search_results(page, timeout_seconds=20):
     deadline = asyncio.get_running_loop().time() + timeout_seconds
     while asyncio.get_running_loop().time() < deadline:
+        require_profile(page.url)
+        if await page.locator(
+            '#gs_captcha_ccl:visible, .g-recaptcha:visible, form[action*="Captcha"]:visible'
+        ).count():
+            raise RuntimeError("CAPTCHA encountered; stop and resolve it manually before collecting evidence.")
         result = page.locator("#gsc_iads_res")
         if await result.count() and await result.is_visible():
             text = (await result.inner_text()).strip().lower()
