@@ -93,6 +93,7 @@ async def run(
     wait_seconds: int,
     update_candidate_decisions: bool,
     decisions_path: Path,
+    expected_authors_venue: str | None = None,
 ) -> None:
     require_candidate_undecided(load_candidate_decisions(decisions_path), doc_id)
     from playwright.async_api import async_playwright
@@ -492,6 +493,10 @@ async def run(
         pre_artifacts["profile_path"] = baseline_path
         rows = await add_articles_rows(page)
         target_row = choose_target_row(rows, doc_id, title)
+        if expected_authors_venue is not None and normalize_space(
+            target_row.get("authors_venue", "")
+        ) != normalize_space(expected_authors_venue):
+            raise RuntimeError("The visible candidate does not match the reviewed authors and venue.")
         summary = {
             "doc_id": target_row.get("doc_id", ""),
             "title": target_row.get("title", ""),

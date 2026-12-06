@@ -108,9 +108,11 @@ Adds run serially, at most five per batch, and each must verify before the next 
 one reviewed family at a time; live merge batching is disabled. See the repository add/merge skills for exact commands.
 
 Approval fingerprints bind candidate identity and metadata. Changed evidence invalidates approval.
+Queue previews must also match the reviewed authors and venue shown in the live candidate row.
 Durable journals under `_local/scholar_ui/operations/` block completed, executing, or uncertain actions from
 being repeated. Never erase a journal to retry. Use `scholar_reconcile.py` with fresh before/after evidence
 for an uncertain execution, then reconcile the queue record through review. No recovery command repeats the mutation.
+Replay checks compare candidate or row IDs, so renaming or reordering the same targets cannot bypass an earlier journal.
 
 All correction queues, candidate decisions, manifests, and raw browser evidence belong under `_local/scholar_ui/`.
 `candidate_decisions.json` stores profile-bound candidate dispositions only; it contains no query history or approvals.

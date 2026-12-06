@@ -49,6 +49,16 @@ def fingerprint(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
+def same_operation_targets(first, second):
+    if any(first.get(key) != second.get(key) for key in ("profile_id", "kind")):
+        return False
+    if first.get("kind") == "add":
+        return first.get("doc_id") == second.get("doc_id")
+    return {t.split("::", 1)[0] for t in first.get("targets", [])} == {
+        t.split("::", 1)[0] for t in second.get("targets", [])
+    }
+
+
 def guarded_operation(kind):
     def decorate(fn):
         @functools.wraps(fn)
@@ -81,6 +91,18 @@ def guarded_operation(kind):
                     raise RuntimeError(
                         "Prior operation requires read-only reconciliation; refusing to repeat it."
                     )
+                # Older journals include titles and target order in their filename.
+                # Keep them intact, but prevent changed presentation from bypassing them.
+                for recorded_path in path.parent.glob("*.json"):
+                    if recorded_path == path:
+                        continue
+                    recorded = json.loads(recorded_path.read_text())
+                    if recorded.get("state") in {"executing", "needs_verification", "verified"} and same_operation_targets(
+                        recorded.get("specification", {}), specification
+                    ):
+                        raise RuntimeError(
+                            "Prior operation requires read-only reconciliation; refusing to repeat it."
+                        )
                 execute = kwargs.get("execute", False)
                 if execute and (
                     previous.get("state") != "previewed"

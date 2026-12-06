@@ -63,6 +63,7 @@ async def run_queue_item(
             cdp_url=cdp_url,
             doc_id=item["doc_id"],
             title=item.get("title", ""),
+            expected_authors_venue=item.get("authors_venue") or "",
             query=item.get("search_query", ""),
             target_start=item.get("target_start", ""),
             find_doc_id_pages=20,

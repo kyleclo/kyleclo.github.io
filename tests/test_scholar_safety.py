@@ -62,6 +62,43 @@ class SafetyTests(unittest.TestCase):
 
 
 class JournalTests(unittest.IsolatedAsyncioTestCase):
+    async def assert_changed_specification_cannot_repeat(self, kind, original, changed):
+        calls = []
+
+        @guarded_operation(kind)
+        async def action(**kwargs):
+            calls.append(kwargs)
+            return {"summary": {}}
+
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch("scripts.scholar_operation.LOCAL_SCHOLAR_UI_ARTIFACT_DIR", Path(directory)),
+        ):
+            await action(execute=False, cdp_url="fake", **original)
+            path = next((Path(directory) / "operations").glob("*.json"))
+            record = json.loads(path.read_text())
+            for state in ("needs_verification", "executing", "verified"):
+                record["state"] = state
+                path.write_text(json.dumps(record))
+                before = path.read_bytes()
+                with self.assertRaisesRegex(RuntimeError, "refusing to repeat"):
+                    await action(execute=False, cdp_url="fake", **changed)
+                self.assertEqual(path.read_bytes(), before)
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(len(list(path.parent.glob("*.json"))), 1)
+
+    async def test_changed_add_title_cannot_bypass_prior_journal(self):
+        await self.assert_changed_specification_cannot_repeat(
+            "add", {"doc_id": "a", "title": "Paper"},
+            {"doc_id": "a", "title": " paper "},
+        )
+
+    async def test_reordered_merge_targets_cannot_bypass_prior_journal(self):
+        await self.assert_changed_specification_cannot_repeat(
+            "merge", {"targets": ["a::Paper", "b::Paper"], "canonical_row_id": "a"},
+            {"targets": ["b::paper", "a::paper"], "canonical_row_id": "b"},
+        )
+
     async def test_completed_or_inflight_journal_blocks_even_a_new_preview(self):
         calls = []
 

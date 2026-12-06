@@ -11,7 +11,9 @@ from unittest.mock import AsyncMock, patch
 from playwright.async_api import async_playwright
 
 from scripts.mutate_scholar_add_articles import run
+from scripts.run_next_scholar_add_queue_item import run_queue_item
 from scripts.scholar_hygiene.config import get_scholar_user_id
+from scripts.scholar_operation import atomic_json, fingerprint, identity
 
 
 class AddFailureTests(unittest.IsolatedAsyncioTestCase):
@@ -126,6 +128,34 @@ class AddFailureTests(unittest.IsolatedAsyncioTestCase):
             await self.invoke(execute=True)
         self.assertEqual(self.clicks, 0)
         self.assertFalse(any(a["execute"] for a in self.journal()["attempts"]))
+
+    async def preview_queue(self, authors_venue):
+        item = {
+            "id": "add:target", "doc_id": "target", "title": "Reviewed paper",
+            "authors_venue": authors_venue,
+            "status": "approved", "approved_by_operator": True,
+        }
+        item["approval_fingerprint"] = fingerprint(identity(item))
+        queue = self.root / "queue.json"
+        atomic_json(queue, {"items": [item]})
+        with patch("scripts.run_next_scholar_add_queue_item.CANDIDATE_DECISIONS_FILE", self.root / "decisions.json"):
+            return await run_queue_item(
+                cdp_url="fixture-only", queue_file=queue, item_id=item["id"],
+                execute=False, artifact_dir=self.root, wait_seconds=0.3,
+            )
+
+    async def test_queue_preview_requires_reviewed_authors_and_venue(self):
+        with self.assertRaisesRegex(RuntimeError, "reviewed authors and venue"):
+            await self.preview_queue("Reviewed authors - Venue, 2026")
+        self.assertEqual(self.clicks, 0)
+        self.assertEqual(self.journal()["state"], "failed")
+        self.assertEqual(json.loads((self.root / "queue.json").read_text())["items"][0]["status"], "failed")
+
+    async def test_queue_preview_accepts_matching_reviewed_metadata(self):
+        result = await self.preview_queue(" A Author  - Venue, 2026 ")
+        self.assertEqual(result["status"], "approved")
+        self.assertEqual(self.journal()["state"], "previewed")
+        self.assertEqual(self.clicks, 0)
 
     async def test_disabled_add_button_stops_before_click(self):
         await self.set_fixture(self.row(), add_disabled=True)
