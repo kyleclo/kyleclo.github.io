@@ -101,15 +101,27 @@ An explicitly approved single add (`8dVKLI6pdEYJ`) was verified by a fresh in-pr
 151-entry profile comparison with no unrelated changes. Loaded-result pagination was exercised over two pages.
 The initial search exposed and fixed a loading-dialog capture race. The first live merge passed on December 5: the approved OLMo duplicate disappeared,
 the intended canonical entry and unrelated metadata were preserved, and the survivor detail contained the added variant.
-The profile went from 151 to 150 entries. The two-item add batch is still pending: bounded searches on December 5
+The profile went from 151 to 150 entries. Initial bounded searches on December 5
 found no verified missing candidate pair. The first 120 Kyle Lo results and three title queries were reviewed;
-unlinked results remain unapproved. No additional articles were added, and a fresh 150-entry profile comparison
+unlinked results remained unapproved. No additional articles were added during those scans, and a fresh 150-entry profile comparison
 confirmed unchanged membership and metadata after the scans. The paper-by-paper campaign has searched 10 of
 170 title records (20 queries, 52 pages). The next-ten run stopped after eight additional records when three
 unapproved SciBERT variants needed review. One query hit the 20-page cap. Candidate stops currently occur after
 each query, so the final query raised the pending count from one to three. The final profile comparison for this
-campaign checkpoint remains pending because Playwright was unavailable in the offline cache; no download was attempted.
-See `plans/artifacts/scholar_ui/campaign_progress_20261205.json` for the bounded coverage and review candidates.
+campaign checkpoint was initially pending because Playwright was unavailable in the offline cache; no download was attempted.
+The December 5 follow-up found Playwright in an existing local Python environment and completed fresh profile
+comparisons before and after three targeted candidate dry-runs. All 150 rows, metadata, and citation counts matched
+the campaign baseline. All three SciBERT candidates passed exact-title, enabled, and not-in-profile checks.
+The user then explicitly approved `rxrSJhtguLMJ` followed by `1Q4bPZGZIncJ`. The frozen two-item batch preview
+matched the reviewed identities and metadata. Serial execution verified each addition before continuing:
+150 to 151 to 152 entries. Fresh Add Articles captures mark both exact candidates in profile, and the final
+complete profile preserves every preexisting row, its metadata, and its citation count. Both journals are verified;
+do not repeat these additions. Both added rows retain the malformed year 1903. No merge was authorized or performed.
+`rPpOIh2V0HAJ` remains deferred and unapproved. Campaign search coverage is unchanged; only the two verified
+candidate dispositions were updated, with the preceding ledger preserved locally. Broad searches remain paused.
+See `plans/artifacts/scholar_ui/campaign_progress_20261205.json` for the historical bounded campaign checkpoint,
+`plans/artifacts/scholar_ui/scibert_candidate_review_20261205.json` for the pre-approval review, and
+`plans/artifacts/scholar_ui/live_add_batch_test_20261205.json` for the successful batch evidence.
 
 `scholar_campaign.py --profile-snapshot SNAPSHOT --output-dir NEW_DIRECTORY` creates a paper coverage ledger
 and query list. Use 20 pages per query, eight low-yield pages, eight seconds between pages, and twelve seconds
@@ -119,7 +131,7 @@ contains 170 distinct title records from the profile and bibliography.
 `scholar_hygiene.py detect --profile-snapshot SNAPSHOT` uses current membership evidence while explicitly
 labeling historical versions-based metadata issues for recapture. Raw captures stay under `_local/scholar_ui/`.
 
-Remaining release checks: frozen add batch, full campaign and dispositions, reconciliation of the
+Remaining release checks: full campaign and dispositions, reconciliation of the
 historical records, broader browser fixture coverage, and local Jekyll build. The available system Ruby lacks Bundler
 2.5.18 and Docker is not running. No push or deployment is authorized as part of this delivery.
 

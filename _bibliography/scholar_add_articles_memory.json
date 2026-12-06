@@ -22,6 +22,17 @@
       "title": "FollowIR: Evaluating and teaching information retrieval models to follow instructions. arXiv",
       "title_fingerprint": "followir evaluating and teaching information retrieval models to follow instructions arxiv"
     },
+    "1Q4bPZGZIncJ": {
+      "authors_venue": "I Beltagy, K Lo, A Cohan - 1903",
+      "decided_at": "2026-12-06T02:04:52Z",
+      "disposition": "added",
+      "doc_id": "1Q4bPZGZIncJ",
+      "note": "",
+      "reason": "confirmed_add_articles_mutation",
+      "source_query": "\"SciBERT: a pretrained language model for scientific text. arXiv [csCL]. 2019\"",
+      "title": "SciBERT: a pretrained language model for scientific text. arXiv [csCL]. 2019",
+      "title_fingerprint": "scibert a pretrained language model for scientific text arxiv cscl 2019"
+    },
     "3T8nZXfZlNgJ": {
       "authors_venue": "L Lucy, T August, RE Wang, L Soldaini, C Allison, K Lo\u00a0- Preprint, 2024",
       "decided_at": "2026-07-05T06:40:17Z",
@@ -483,6 +494,17 @@
       "source_query": "",
       "title": "Molmo and pixmo: Open weights and open data for state-of-the-art multimodal models, 2024",
       "title_fingerprint": "molmo and pixmo open weights and open data for state of the art multimodal models 2024"
+    },
+    "rxrSJhtguLMJ": {
+      "authors_venue": "I Beltagy, K Lo, A Cohan\u00a0- arXiv preprint arXiv:1903.10676, 1903",
+      "decided_at": "2026-12-06T02:04:45Z",
+      "disposition": "added",
+      "doc_id": "rxrSJhtguLMJ",
+      "note": "",
+      "reason": "confirmed_add_articles_mutation",
+      "source_query": "\"SciBERT: A pretrained language model for scientific text. arXiv 2019\"",
+      "title": "SciBERT: A pretrained language model for scientific text. arXiv; 2019;[DOI: https://dx. doi. org/10.48550/arXiv",
+      "title_fingerprint": "scibert a pretrained language model for scientific text arxiv 2019 doi https dx doi org 10 48550 arxiv"
     },
     "sARX-SbS-A0J": {
       "authors_venue": "L Soldaini, K Lo\u00a0- URL https://github. com/allenai/pes2o",
