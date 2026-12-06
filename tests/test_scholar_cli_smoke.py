@@ -11,6 +11,10 @@ class ScholarCliSmokeTests(unittest.TestCase):
             'run_next_scholar_add_queue_item.py',
             'run_next_scholar_merge_queue_item.py',
             'run_batch_scholar_add_queue.py',
+            'mutate_scholar_add_articles.py',
+            'investigate_scholar_ui.py',
+            'run_scholar_add_articles_scan.py',
+            'scholar_hygiene.py',
         ):
             with self.subTest(script=name):
                 result = subprocess.run(

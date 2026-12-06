@@ -38,16 +38,14 @@ Supporting commands:
 
 ### Queue workflow for many candidates
 
-Capture a broader read-only Add Articles evidence set. Use explicit caps when scanning more than the conservative default:
+Use saved Add Articles evidence. When fresh collection is separately authorized, the bounded scanner accepts at most three queries and three pages per query:
 
 ```bash
 env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/run_scholar_add_articles_scan.py \
   _local/scholar_ui/add_queries.txt \
   --cdp-url http://127.0.0.1:9223 \
   --artifact-dir _local/scholar_ui/add_batch \
-  --capture-add-articles-pages 5 \
-  --max-add-articles-pages 5 \
-  --max-queries 20
+  --capture-add-articles-pages 3
 ```
 
 Build or refresh a local add queue from parsed evidence:
@@ -167,6 +165,5 @@ Stop without executing when a candidate is missing, duplicated, disabled, title-
 - `executing` or `needs_verification` requires read-only reconciliation; do not repeat the mutation.
 - An operation is successful only when fresh evidence verifies the intended profile change and unchanged unrelated entries.
 - Search captures must wait for loaded results; a loading dialog is not empty evidence.
-- Read-only campaign coverage must record capped and blocked queries explicitly.
 
 Live add batches are limited to five exact candidates. The successful batch preview writes a frozen manifest and prints its confirmation. Review that manifest before executing. Each item must verify before the next starts.

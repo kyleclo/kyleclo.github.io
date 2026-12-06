@@ -317,7 +317,6 @@ Recovery / handling:
 Incorrect merge to repair manually:
 
 - `Scim`
-
   - merged in error
   - do not count as a validated success
   - manual Scholar repair is needed before considering that family resolved

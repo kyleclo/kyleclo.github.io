@@ -13,7 +13,7 @@ from .detector import (
     write_issue_artifacts,
 )
 from .expected import load_expected_papers
-from .search_memory import load_search_memory
+from .candidate_decisions import load_candidate_decisions
 from .ui_artifacts import load_add_articles_candidates
 from .utils import title_similarity
 
@@ -58,7 +58,7 @@ def collect_issues(profile_snapshot=None) -> list[dict]:
                         for r in snapshot['rows']]
         cached_coauthors = []  # Historical coauthor membership cannot override the fresh profile.
     expected_papers = load_expected_papers()
-    add_articles_candidates = load_add_articles_candidates(memory=load_search_memory())
+    add_articles_candidates = load_add_articles_candidates(decisions=load_candidate_decisions())
 
     missing = detect_missing_profile_articles(
         expected_papers,
@@ -127,7 +127,7 @@ def review_issues(issue_type: str | None = None, limit: int = 20) -> str:
         issues = json.loads(ISSUES_JSON_FILE.read_text())
     if issue_type:
         issues = [issue for issue in issues if issue["type"] == issue_type]
-    add_articles_candidates = load_add_articles_candidates(memory=load_search_memory())
+    add_articles_candidates = load_add_articles_candidates(decisions=load_candidate_decisions())
 
     lines = []
     for index, issue in enumerate(issues[:limit], start=1):

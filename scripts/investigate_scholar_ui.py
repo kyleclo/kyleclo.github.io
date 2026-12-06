@@ -28,17 +28,9 @@ from urllib.parse import parse_qs, quote, quote_plus, unquote, urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.parse_scholar_add_articles_snapshot import parse_snapshot
 from scripts.scholar_hygiene.config import (
-    ADD_ARTICLES_MEMORY_FILE,
     LOCAL_SCHOLAR_UI_ARTIFACT_DIR,
     SCHOLAR_UI_ARTIFACT_DIR,
     get_scholar_user_id,
-)
-from scripts.scholar_hygiene.search_memory import (
-    load_search_memory,
-    record_query_stop,
-    record_scan_page,
-    resume_start_for_query,
-    save_search_memory,
 )
 
 
@@ -90,15 +82,8 @@ async def run(
     capture_add_articles_pages: int,
     between_pages_seconds: int,
     between_queries_seconds: int,
-    update_search_memory: bool = False,
-    search_memory_path: Path = ADD_ARTICLES_MEMORY_FILE,
-    resume_search_memory: bool = False,
-    overlap_pages: int = 2,
-    low_yield_stop_pages: int = 0,
 ) -> None:
     from playwright.async_api import async_playwright
-
-    search_memory = load_search_memory(search_memory_path) if update_search_memory else None
 
     def page_marker_summary(markers: dict[str, bool]) -> str:
         return ",".join(key for key, value in markers.items() if value)
@@ -311,139 +296,54 @@ async def run(
                 "Could not rewind Add Articles results to page 1 within the bounded step limit."
             )
 
-    async def page_to_add_articles_start(page, desired_start: str, timeout_seconds: int) -> None:
-        if desired_start in {"", "1"}:
-            await rewind_add_articles_to_first_page(page, timeout_seconds)
-            return
-        await rewind_add_articles_to_first_page(page, timeout_seconds)
-        try:
-            desired = int(desired_start)
-        except ValueError as exc:
-            raise RuntimeError(
-                f"Invalid Add Articles start value for resume: {desired_start!r}"
-            ) from exc
-        max_steps = 100
-        for _ in range(max_steps):
-            current_start = await add_articles_start(page)
-            if current_start == desired_start:
-                return
-            if current_start:
-                try:
-                    current = int(current_start)
-                except ValueError:
-                    current = 1
-                if current > desired:
-                    break
-            advanced = await advance_add_articles_page(page, timeout_seconds)
-            if not advanced:
-                break
-        raise RuntimeError(
-            f"Could not reach Add Articles start={desired_start} within the bounded page limit."
-        )
-
-    def page_index_from_start(start: str) -> int:
-        try:
-            start_number = int(start or "1")
-        except ValueError:
-            start_number = 1
-        return max(1, ((start_number - 1) // 10) + 1)
-
     async def capture_add_articles_sequence(
         page,
         *,
         query_label: str | None,
     ) -> None:
-        if capture_add_articles_pages > 1 and not wait_for_add_articles:
+        capture_kind = "current page"
+        if query_label:
+            capture_kind = f'current page (add articles query "{query_label}" page 1)'
+        await capture_page_artifacts(page, stem="current_page", capture_kind=capture_kind)
+        if capture_add_articles_pages <= 1:
+            return
+        if not wait_for_add_articles:
             raise RuntimeError(
                 "--capture-add-articles-pages requires --wait-for-add-articles "
                 "so the script can verify the modal is present."
             )
-        if capture_add_articles_pages > 1 and not (cdp_url and use_existing_page):
+        if not (cdp_url and use_existing_page):
             raise RuntimeError(
                 "--capture-add-articles-pages requires --cdp-url and "
                 "--use-existing-page to preserve the existing logged-in modal state."
             )
-
-        consecutive_low_yield_pages = 0
-        pages_captured = 0
-        while pages_captured < capture_add_articles_pages:
-            current_start = await add_articles_start(page)
-            page_index = page_index_from_start(current_start)
-            capture_kind = "current page"
-            if query_label:
-                capture_kind = (
-                    f'current page (add articles query "{query_label}" page {page_index})'
-                )
-            artifacts = await capture_page_artifacts(
-                page,
-                stem="current_page",
-                capture_kind=capture_kind,
-            )
-            pages_captured += 1
-
-            parsed_payload = artifacts.get("parsed_payload")
-            if search_memory is not None and parsed_payload:
-                effective_query = query_label or parsed_payload.get("search_query", "")
-                page_yield = record_scan_page(
-                    search_memory,
-                    query=effective_query,
-                    payload=parsed_payload,
-                )
-                save_search_memory(search_memory, search_memory_path)
-                print(
-                    "Search memory page yield:",
-                    json.dumps(page_yield, sort_keys=True),
-                )
-                if page_yield["new_undecided_doc_ids"] == 0:
-                    consecutive_low_yield_pages += 1
-                else:
-                    consecutive_low_yield_pages = 0
-                if (
-                    low_yield_stop_pages > 0
-                    and consecutive_low_yield_pages >= low_yield_stop_pages
-                ):
-                    record_query_stop(
-                        search_memory,
-                        query=effective_query,
-                        status="paused",
-                        reason=f"low_yield_{low_yield_stop_pages}_pages",
-                    )
-                    save_search_memory(search_memory, search_memory_path)
-                    print(
-                        "Stopping query after "
-                        f"{consecutive_low_yield_pages} consecutive low-yield page(s)."
-                    )
-                    return
-
+        for page_index in range(2, capture_add_articles_pages + 1):
             next_url = await next_add_articles_url(page)
             if not next_url:
-                if search_memory is not None and query_label:
-                    record_query_stop(
-                        search_memory,
-                        query=query_label,
-                        status="exhausted",
-                        reason="no_next_page",
-                    )
-                    save_search_memory(search_memory, search_memory_path)
                 print(
                     "No further Add Articles page is available; "
-                    f"stopping after {pages_captured} page(s)."
+                    f"stopping after {page_index - 1} page(s)."
                 )
                 break
-            if pages_captured >= capture_add_articles_pages:
-                if search_memory is not None and query_label:
-                    record_query_stop(search_memory, query=query_label, status="paused", reason="page_cap")
-                    save_search_memory(search_memory, search_memory_path)
-                return
             print(
                 f"Waiting {between_pages_seconds} seconds before advancing "
-                "to the next Add Articles page."
+                f"to Add Articles page {page_index}."
             )
             await page.wait_for_timeout(between_pages_seconds * 1000)
             advanced = await advance_add_articles_page(page, wait_seconds)
             if not advanced:
                 raise RuntimeError("Modal pagination did not advance; stop for UI review.")
-            print("Detected next Add Articles page; capturing.")
+            print(f"Detected Add Articles page {page_index}; capturing.")
+            capture_kind = f"current page (add articles page {page_index})"
+            if query_label:
+                capture_kind = (
+                    f'current page (add articles query "{query_label}" page {page_index})'
+                )
+            await capture_page_artifacts(
+                page,
+                stem="current_page",
+                capture_kind=capture_kind,
+            )
 
     async def capture_page_artifacts(page, *, stem: str, capture_kind: str) -> dict[str, object]:
         if await page.locator("#gsc_md_iad:visible").count():
@@ -477,7 +377,6 @@ async def run(
         print(f"Saved capture metadata: {metadata_path}")
 
         parsed_path = None
-        parsed_payload = None
         if parse_add_articles and (
             markers["has_add_articles_input"]
             or markers["has_add_articles_results"]
@@ -496,7 +395,6 @@ async def run(
             "html_path": html_path,
             "metadata_path": metadata_path,
             "parsed_path": parsed_path,
-            "parsed_payload": parsed_payload,
             "markers": markers,
         }
 
@@ -661,22 +559,6 @@ async def run(
                         print(f'Starting Add Articles query 1: "{add_articles_query}"')
                     await open_add_articles_modal_from_profile(page, add_articles_query)
                     await rewind_add_articles_to_first_page(page, wait_seconds)
-                    if resume_search_memory and search_memory is not None:
-                        desired_start = resume_start_for_query(
-                            search_memory,
-                            add_articles_query,
-                            overlap_pages=overlap_pages,
-                        )
-                        if desired_start not in {"", "1"}:
-                            print(
-                                f'Resuming query "{add_articles_query}" '
-                                f"from Add Articles start={desired_start}."
-                            )
-                            await page_to_add_articles_start(
-                                page,
-                                desired_start,
-                                wait_seconds,
-                            )
                     print(f'Add Articles results loaded for query: "{add_articles_query}"')
                     await capture_add_articles_sequence(page, query_label=add_articles_query)
             else:
@@ -703,12 +585,6 @@ def main() -> None:
             "Curated Add Articles query to run in the already-open modal. "
             "Repeat this flag for multiple queries."
         ),
-    )
-    parser.add_argument(
-        "--max-add-articles-queries",
-        type=int,
-        default=3,
-        help="Safety cap for repeated --add-articles-query. Raise explicitly for broader read-only scans.",
     )
     parser.add_argument(
         "--capture-profile",
@@ -791,12 +667,6 @@ def main() -> None:
         ),
     )
     parser.add_argument(
-        "--max-add-articles-pages",
-        type=int,
-        default=3,
-        help="Safety cap for --capture-add-articles-pages. Raise explicitly for broader read-only scans.",
-    )
-    parser.add_argument(
         "--between-pages-seconds",
         type=int,
         default=8,
@@ -808,56 +678,13 @@ def main() -> None:
         default=12,
         help="Delay between curated Add Articles queries.",
     )
-    parser.add_argument(
-        "--update-search-memory",
-        action="store_true",
-        help="Update the committed Add Articles query/candidate memory from parsed captures.",
-    )
-    parser.add_argument(
-        "--search-memory-path",
-        type=Path,
-        default=ADD_ARTICLES_MEMORY_FILE,
-        help="Path to the Add Articles search memory JSON.",
-    )
-    parser.add_argument(
-        "--resume-search-memory",
-        action="store_true",
-        help="Resume each query from its prior deepest page with overlap.",
-    )
-    parser.add_argument(
-        "--overlap-pages",
-        type=int,
-        default=2,
-        help="When resuming, repeat this many prior pages before deeper pages.",
-    )
-    parser.add_argument(
-        "--low-yield-stop-pages",
-        type=int,
-        default=0,
-        help="Stop a query after this many consecutive pages with no new undecided doc_ids.",
-    )
     args = parser.parse_args()
     if args.capture_add_articles_pages < 1:
         parser.error("--capture-add-articles-pages must be at least 1")
-    if args.max_add_articles_pages < 1:
-        parser.error("--max-add-articles-pages must be at least 1")
-    if args.capture_add_articles_pages > args.max_add_articles_pages:
-        parser.error(
-            "--capture-add-articles-pages exceeds "
-            f"--max-add-articles-pages {args.max_add_articles_pages}"
-        )
-    if args.max_add_articles_queries < 1:
-        parser.error("--max-add-articles-queries must be at least 1")
-    if len(args.add_articles_queries) > args.max_add_articles_queries:
-        parser.error(
-            "--add-articles-query was provided "
-            f"{len(args.add_articles_queries)} times, exceeding --max-add-articles-queries "
-            f"{args.max_add_articles_queries}"
-        )
-    if args.overlap_pages < 0:
-        parser.error("--overlap-pages must be non-negative")
-    if args.low_yield_stop_pages < 0:
-        parser.error("--low-yield-stop-pages must be non-negative")
+    if args.capture_add_articles_pages > 3:
+        parser.error("--capture-add-articles-pages must not exceed 3 during investigation")
+    if len(args.add_articles_queries) > 3:
+        parser.error("--add-articles-query must not be provided more than 3 times during investigation")
     asyncio.run(
         run(
             args.query,
@@ -877,11 +704,6 @@ def main() -> None:
             capture_add_articles_pages=args.capture_add_articles_pages,
             between_pages_seconds=args.between_pages_seconds,
             between_queries_seconds=args.between_queries_seconds,
-            update_search_memory=args.update_search_memory,
-            search_memory_path=args.search_memory_path,
-            resume_search_memory=args.resume_search_memory,
-            overlap_pages=args.overlap_pages,
-            low_yield_stop_pages=args.low_yield_stop_pages,
         )
     )
 

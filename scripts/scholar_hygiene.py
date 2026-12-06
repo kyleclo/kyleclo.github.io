@@ -16,35 +16,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.scholar_hygiene.workflow import collect_issues, review_issues, run_refresh, verify_issues
-from scripts.scholar_hygiene.config import ADD_ARTICLES_MEMORY_FILE
-from scripts.scholar_hygiene.search_memory import (
-    format_memory_summary,
-    format_query_history,
-    load_search_memory,
-    record_candidate_decision,
-    save_search_memory,
-)
+from scripts.scholar_hygiene.candidate_decisions import load_candidate_decisions
 from scripts.scholar_hygiene.ui_artifacts import (
     format_add_articles_candidates,
     load_add_articles_candidates,
 )
-
-
-def resolve_candidate(doc_id: str, candidates: list[dict]) -> dict:
-    matches = [candidate for candidate in candidates if candidate.get("doc_id") == doc_id]
-    if not matches:
-        return {}
-    return matches[0]
-
-
-def add_decision_arguments(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--doc-id", required=True, help="Scholar Add Articles doc_id to record.")
-    parser.add_argument("--title", help="Candidate title. Defaults to newest local evidence for doc_id.")
-    parser.add_argument("--authors-venue", help="Candidate metadata line. Defaults to newest local evidence.")
-    parser.add_argument("--query", help="Source query. Defaults to newest local evidence.")
-    parser.add_argument("--reason", required=True, help="Short reason for this decision.")
-    parser.add_argument("--note", default="", help="Optional longer note.")
-    parser.add_argument("--memory-path", type=Path, default=ADD_ARTICLES_MEMORY_FILE)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -84,28 +60,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="Include candidates already marked added, rejected, or already in profile.",
     )
 
-    memory = subparsers.add_parser("memory", help="Inspect or update Add Articles search memory")
-    memory.add_argument("--memory-path", type=Path, default=ADD_ARTICLES_MEMORY_FILE)
-    memory_subparsers = memory.add_subparsers(dest="memory_command", required=True)
-    memory_subparsers.add_parser("summary", help="Summarize tracked query and candidate memory")
-    queries = memory_subparsers.add_parser("queries", help="List tracked Add Articles queries")
-    queries.add_argument("--limit", type=int, default=50)
-    candidates = memory_subparsers.add_parser("candidates", help="List Add Articles candidates after memory filtering")
-    candidates.add_argument("--limit", type=int, default=20)
-    candidates.add_argument("--include-decided", action="store_true")
-    candidates.add_argument(
-        "--status",
-        choices=["all", "in-profile", "not-in-profile"],
-        default="not-in-profile",
-    )
-    for command, help_text in [
-        ("reject", "Record a candidate that should not be added"),
-        ("defer", "Record a candidate that needs later review"),
-        ("mark-added", "Record a candidate that has been added"),
-        ("mark-in-profile", "Record a candidate already in profile"),
-    ]:
-        add_decision_arguments(memory_subparsers.add_parser(command, help=help_text))
-
     subparsers.add_parser("verify", help="Re-run detection and compare with the previous issue snapshot")
     return parser
 
@@ -138,72 +92,17 @@ def main() -> None:
                 status = True
             elif args.status == "not-in-profile":
                 status = False
-            memory = load_search_memory()
+            decisions = load_candidate_decisions()
             print(
                 format_add_articles_candidates(
                     load_add_articles_candidates(
-                        memory=memory,
+                        decisions=decisions,
                         include_decided=args.include_decided,
                     ),
                     in_profile=status,
                     limit=args.limit,
                 )
             )
-            return
-
-    if args.command == "memory":
-        memory = load_search_memory(args.memory_path)
-        if args.memory_command == "summary":
-            print(format_memory_summary(memory))
-            return
-        if args.memory_command == "queries":
-            print(format_query_history(memory, limit=args.limit))
-            return
-        if args.memory_command == "candidates":
-            status = None
-            if args.status == "in-profile":
-                status = True
-            elif args.status == "not-in-profile":
-                status = False
-            print(
-                format_add_articles_candidates(
-                    load_add_articles_candidates(
-                        memory=memory,
-                        include_decided=args.include_decided,
-                    ),
-                    in_profile=status,
-                    limit=args.limit,
-                )
-            )
-            return
-
-        disposition_by_command = {
-            "reject": "rejected",
-            "defer": "defer",
-            "mark-added": "added",
-            "mark-in-profile": "already_in_profile",
-        }
-        disposition = disposition_by_command.get(args.memory_command)
-        if disposition:
-            candidate = resolve_candidate(
-                args.doc_id,
-                load_add_articles_candidates(memory=memory, include_decided=True),
-            )
-            title = args.title or candidate.get("title", "")
-            if not title:
-                parser.error("--title is required when no local evidence exists for --doc-id")
-            decision = record_candidate_decision(
-                memory,
-                doc_id=args.doc_id,
-                title=title,
-                authors_venue=args.authors_venue or candidate.get("authors_venue", ""),
-                disposition=disposition,
-                reason=args.reason,
-                source_query=args.query or candidate.get("search_query", ""),
-                note=args.note,
-            )
-            save_search_memory(memory, args.memory_path)
-            print(json.dumps(decision, indent=2, sort_keys=True))
             return
 
     if args.command == "verify":

@@ -15,7 +15,7 @@ import traceback
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.scholar_hygiene.config import LOCAL_SCHOLAR_UI_ARTIFACT_DIR, ADD_ARTICLES_MEMORY_FILE
+from scripts.scholar_hygiene.config import LOCAL_SCHOLAR_UI_ARTIFACT_DIR, CANDIDATE_DECISIONS_FILE
 from scripts.mutate_scholar_add_articles import build_confirmation_phrase, run as run_add_candidate
 from scripts.scholar_add_queue import (
     default_add_queue_path,
@@ -66,8 +66,8 @@ async def run_queue_item(
             query=item.get("search_query", ""),
             target_start=item.get("target_start", ""),
             find_doc_id_pages=20,
-            update_search_memory=True,
-            search_memory_path=ADD_ARTICLES_MEMORY_FILE,
+            update_candidate_decisions=True,
+            decisions_path=CANDIDATE_DECISIONS_FILE,
             confirm=build_confirmation_phrase(item["doc_id"]) if execute else None,
             execute=execute,
             artifact_dir=artifact_dir or LOCAL_SCHOLAR_UI_ARTIFACT_DIR,

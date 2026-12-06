@@ -46,7 +46,7 @@ Start with the existing queue:
 
 ```bash
 python3 scripts/review_scholar_merge_queue.py \
-  --queue-file plans/artifacts/scholar_ui/merge_queue.json \
+  --queue-file _local/scholar_ui/merge_queue.json \
   list --triage --limit 20
 ```
 
@@ -54,7 +54,7 @@ Inspect one item before changing its status:
 
 ```bash
 python3 scripts/review_scholar_merge_queue.py \
-  --queue-file plans/artifacts/scholar_ui/merge_queue.json \
+  --queue-file _local/scholar_ui/merge_queue.json \
   show --id "QUEUE_ITEM_ID"
 ```
 
@@ -62,7 +62,7 @@ Approve only one reviewed family at a time:
 
 ```bash
 python3 scripts/review_scholar_merge_queue.py \
-  --queue-file plans/artifacts/scholar_ui/merge_queue.json \
+  --queue-file _local/scholar_ui/merge_queue.json \
   approve \
   --id "QUEUE_ITEM_ID" \
   --canonical-row-id "CANONICAL_ROW_ID" \
@@ -74,7 +74,7 @@ Dry-run the next approved item:
 ```bash
 env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/run_next_scholar_merge_queue_item.py \
   --cdp-url http://127.0.0.1:9224 \
-  --queue-file plans/artifacts/scholar_ui/merge_queue.json
+  --queue-file _local/scholar_ui/merge_queue.json
 ```
 
 Execute exactly one approved item only after the dry-run succeeds:
@@ -82,7 +82,7 @@ Execute exactly one approved item only after the dry-run succeeds:
 ```bash
 env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/run_next_scholar_merge_queue_item.py \
   --cdp-url http://127.0.0.1:9224 \
-  --queue-file plans/artifacts/scholar_ui/merge_queue.json \
+  --queue-file _local/scholar_ui/merge_queue.json \
   --execute
 ```
 
@@ -91,14 +91,7 @@ Use batch mode for dry-run preview only:
 ```bash
 env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/run_batch_scholar_merge_queue.py \
   --cdp-url http://127.0.0.1:9224 \
-  --queue-file plans/artifacts/scholar_ui/merge_queue.json
-```
-
-After approvals or executions, refresh the running reviewed-merge examples note:
-
-```bash
-python3 scripts/update_scholar_merge_examples.py \
-  --queue-file plans/artifacts/scholar_ui/merge_queue.json
+  --queue-file _local/scholar_ui/merge_queue.json
 ```
 
 ## Discovery
@@ -108,7 +101,7 @@ Rediscover only when the existing queue is stale or insufficient. Discovery is r
 ```bash
 env UV_CACHE_DIR=/tmp/uv-cache uv run scripts/discover_scholar_merge_queue.py \
   --cdp-url http://127.0.0.1:9224 \
-  --queue-file plans/artifacts/scholar_ui/merge_queue.json \
+  --queue-file _local/scholar_ui/merge_queue.json \
   --expand-show-more 1
 ```
 
@@ -148,4 +141,3 @@ Stop without executing when any reviewed row is missing, duplicated, disabled, o
 - `executing` or `needs_verification` requires read-only reconciliation; do not repeat the mutation.
 - An operation is successful only when fresh evidence verifies the intended profile change and unchanged unrelated entries.
 - Search captures must wait for loaded results; a loading dialog is not empty evidence.
-- Read-only campaign coverage must record capped and blocked queries explicitly.

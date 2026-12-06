@@ -33,14 +33,15 @@ from scripts.investigate_scholar_ui import (
 from scripts.parse_scholar_add_articles_snapshot import parse_snapshot
 from scripts.parse_scholar_add_articles_snapshot import normalize_space
 from scripts.scholar_hygiene.config import (
-    ADD_ARTICLES_MEMORY_FILE,
+    CANDIDATE_DECISIONS_FILE,
     LOCAL_SCHOLAR_UI_ARTIFACT_DIR,
     SCHOLAR_UI_ARTIFACT_DIR,
 )
-from scripts.scholar_hygiene.search_memory import (
-    load_search_memory,
+from scripts.scholar_hygiene.candidate_decisions import (
+    load_candidate_decisions,
     record_candidate_decision,
-    save_search_memory,
+    require_candidate_undecided,
+    save_candidate_decisions,
 )
 
 
@@ -94,9 +95,10 @@ async def run(
     execute: bool,
     artifact_dir: Path,
     wait_seconds: int,
-    update_search_memory: bool,
-    search_memory_path: Path,
+    update_candidate_decisions: bool,
+    decisions_path: Path,
 ) -> None:
+    require_candidate_undecided(load_candidate_decisions(decisions_path), doc_id)
     from playwright.async_api import async_playwright
 
     async def page_markers(page) -> dict[str, bool]:
@@ -553,10 +555,10 @@ async def run(
             verified = bool(fresh.get("in_profile")) and normalize_title_text(fresh.get("title", "")) == normalize_title_text(target_row["title"]) and verify_delta(before_snapshot, after_snapshot, added_limit=1)
         atomic_json(post_artifacts["metadata_path"].with_suffix(".verification.json"), {"before":before_snapshot,"after":after_snapshot,"verified":verified})
         outcome["verification"] = {"status": "verified" if verified else "needs_verification"}
-        if update_search_memory and outcome["verification"]["status"] == "verified":
-            memory = load_search_memory(search_memory_path)
+        if update_candidate_decisions and outcome["verification"]["status"] == "verified":
+            decisions = load_candidate_decisions(decisions_path)
             record_candidate_decision(
-                memory,
+                decisions,
                 doc_id=doc_id,
                 title=target_row.get("title", ""),
                 authors_venue=target_row.get("authors_venue", ""),
@@ -564,8 +566,8 @@ async def run(
                 reason="confirmed_add_articles_mutation",
                 source_query=query or await add_articles_input_query(page),
             )
-            save_search_memory(memory, search_memory_path)
-            outcome["search_memory_updated"] = str(search_memory_path)
+            save_candidate_decisions(decisions, decisions_path)
+            outcome["candidate_decisions_updated"] = str(decisions_path)
         print("")
         print(json.dumps(outcome, indent=2, sort_keys=True))
         await browser.close()
@@ -625,15 +627,15 @@ def main() -> None:
         help="How long to wait for the modal and post-click queue change.",
     )
     parser.add_argument(
-        "--memory-path",
+        "--decisions-path",
         type=Path,
-        default=ADD_ARTICLES_MEMORY_FILE,
-        help="Path to the Add Articles search memory JSON to update after successful execution.",
+        default=CANDIDATE_DECISIONS_FILE,
+        help="Path to the local candidate decisions JSON to update after successful execution.",
     )
     parser.add_argument(
-        "--no-update-memory",
+        "--no-update-decisions",
         action="store_true",
-        help="Do not record a successful Add in Add Articles search memory.",
+        help="Do not record a successful Add in local candidate decisions.",
     )
     args = parser.parse_args()
     asyncio.run(
@@ -648,8 +650,8 @@ def main() -> None:
             execute=args.execute,
             artifact_dir=args.artifact_dir,
             wait_seconds=args.wait_seconds,
-            update_search_memory=not args.no_update_memory,
-            search_memory_path=args.memory_path,
+            update_candidate_decisions=not args.no_update_decisions,
+            decisions_path=args.decisions_path,
         )
     )
 

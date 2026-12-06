@@ -62,6 +62,32 @@ class SafetyTests(unittest.TestCase):
 
 
 class JournalTests(unittest.IsolatedAsyncioTestCase):
+    async def test_completed_or_inflight_journal_blocks_even_a_new_preview(self):
+        calls = []
+
+        @guarded_operation("add")
+        async def action(**kwargs):
+            calls.append(kwargs)
+            return {"summary": {}}
+
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch("scripts.scholar_operation.LOCAL_SCHOLAR_UI_ARTIFACT_DIR", Path(directory)),
+        ):
+            args = {"execute": False, "doc_id": "a", "title": "Paper", "cdp_url": "fake"}
+            await action(**args)
+            path = next((Path(directory) / "operations").glob("*.json"))
+            record = json.loads(path.read_text())
+            for state in ("verified", "executing", "needs_verification"):
+                with self.subTest(state=state):
+                    record["state"] = state
+                    path.write_text(json.dumps(record))
+                    before = path.read_bytes()
+                    with self.assertRaisesRegex(RuntimeError, "refusing to repeat"):
+                        await action(**args)
+                    self.assertEqual(path.read_bytes(), before)
+            self.assertEqual(len(calls), 1)
+
     async def test_uncertain_attempt_blocks_retry_and_preserves_history(self):
         calls = []
 
@@ -113,31 +139,6 @@ class JournalTests(unittest.IsolatedAsyncioTestCase):
                 next((Path(d) / "operations").glob("*.json")).read_text()
             )
             self.assertEqual(record["state"], "needs_verification")
-
-
-class CampaignTests(unittest.TestCase):
-    def test_campaign_includes_missing_bibliography_papers(self):
-        from scripts.scholar_campaign import prepare
-        from scripts.scholar_hygiene.config import get_scholar_user_id
-
-        profile = {
-            "profile_id": get_scholar_user_id(),
-            "complete": True,
-            "captured_at": "now",
-            "rows": [{"row_id": "a", "title": "Existing"}],
-        }
-        ledger = prepare(
-            profile,
-            [
-                {"id": "bib-new", "title": "Missing"},
-                {"id": "bib-existing", "title": "Existing"},
-            ],
-        )
-        self.assertEqual(len(ledger["papers"]), 2)
-        self.assertTrue(all(p["status"] == "pending" for p in ledger["papers"]))
-        profile["complete"] = False
-        with self.assertRaises(ValueError):
-            prepare(profile, [])
 
 
 class BatchSafetyTests(unittest.IsolatedAsyncioTestCase):

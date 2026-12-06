@@ -27,10 +27,6 @@ on:
       - "!FAQ.md"
       - "!INSTALL.md"
       - "!README.md"
-      - "!scripts/**"
-      - "!tests/**"
-      - "!plans/**"
-      - "!.codex/**"
   pull_request:
     branches:
       - main
@@ -57,10 +53,6 @@ on:
       - "!FAQ.md"
       - "!INSTALL.md"
       - "!README.md"
-      - "!scripts/**"
-      - "!tests/**"
-      - "!plans/**"
-      - "!.codex/**"
   workflow_dispatch:
 
 permissions:
@@ -76,7 +68,7 @@ jobs:
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.14"
+          ruby-version: "3.3.5"
           bundler-cache: true
       - name: Setup Python 🐍
         uses: actions/setup-python@v5

@@ -92,83 +92,43 @@ Generates `publications.tex` from `papers.bib` and pushes to the Overleaf CV pro
 - `scripts/mutate_scholar_add_articles.py` — Bounded one-row Add Articles mutation helper with explicit confirmation and pre/post evidence capture
 - `scripts/run_scholar_add_articles_scan.py` — File-based wrapper for bounded curated Add Articles scans
 
-## Integration and live validation (November 2026)
+## Reviewed Scholar corrections
 
-The cleanup worktree combines the Add Articles queue with main's search memory and merge safeguards.
-Operation journals and frozen batch manifests are required for execution. Old approvals require renewed review.
-Uncertain or interrupted operations cannot be repeated; inspect their evidence and use `scholar_reconcile.py`
-with fresh read-only captures. This command updates the operation journal; reconcile its queue record separately
-through review after inspecting the journal. Do not erase journals to bypass this requirement.
-
-Current validation: 110 offline tests pass, including campaign resume and evidence checks. Three isolated browser-fixture tests passed previously. A complete live profile snapshot contained 150 entries.
-An explicitly approved single add (`8dVKLI6pdEYJ`) was verified by a fresh in-profile result and a complete
-151-entry profile comparison with no unrelated changes. Loaded-result pagination was exercised over two pages.
-The initial search exposed and fixed a loading-dialog capture race. The first live merge passed on December 5: the approved OLMo duplicate disappeared,
-the intended canonical entry and unrelated metadata were preserved, and the survivor detail contained the added variant.
-The profile went from 151 to 150 entries. Initial bounded searches on December 5
-found no verified missing candidate pair. The first 120 Kyle Lo results and three title queries were reviewed;
-unlinked results remained unapproved. No additional articles were added during those scans, and a fresh 150-entry profile comparison
-confirmed unchanged membership and metadata after the scans. The paper-by-paper campaign has searched 10 of
-170 title records (20 queries, 52 pages). The next-ten run stopped after eight additional records when three
-unapproved SciBERT variants needed review. One query hit the 20-page cap. Candidate stops currently occur after
-each query, so the final query raised the pending count from one to three. The final profile comparison for this
-campaign checkpoint was initially pending because Playwright was unavailable in the offline cache; no download was attempted.
-The December 5 follow-up found Playwright in an existing local Python environment and completed fresh profile
-comparisons before and after three targeted candidate dry-runs. All 150 rows, metadata, and citation counts matched
-the campaign baseline. All three SciBERT candidates passed exact-title, enabled, and not-in-profile checks.
-The user then explicitly approved `rxrSJhtguLMJ` followed by `1Q4bPZGZIncJ`. The frozen two-item batch preview
-matched the reviewed identities and metadata. Serial execution verified each addition before continuing:
-150 to 151 to 152 entries. Fresh Add Articles captures mark both exact candidates in profile, and the final
-complete profile preserves every preexisting row, its metadata, and its citation count. Both journals are verified;
-do not repeat these additions. Both added rows retain the malformed year 1903. No merge was authorized or performed.
-`rPpOIh2V0HAJ` remains deferred and unapproved. Campaign search coverage is unchanged; only the two verified
-candidate dispositions were updated, with the preceding ledger preserved locally. Broad searches remain paused.
-See `plans/artifacts/scholar_ui/campaign_progress_20261205.json` for the historical bounded campaign checkpoint,
-`plans/artifacts/scholar_ui/scibert_candidate_review_20261205.json` for the pre-approval review, and
-`plans/artifacts/scholar_ui/live_add_batch_test_20261205.json` for the successful batch evidence.
-
-`scholar_campaign.py --profile-snapshot SNAPSHOT --output-dir NEW_DIRECTORY` creates a paper coverage ledger
-and query list. Use 20 pages per query, eight low-yield pages, eight seconds between pages, and twelve seconds
-between queries; record caps and interruptions rather than claiming exhaustive coverage. The current ledger
-contains 170 distinct title records from the profile and bibliography.
-
-`scholar_hygiene.py detect --profile-snapshot SNAPSHOT` uses current membership evidence while explicitly
-labeling historical versions-based metadata issues for recapture. Raw captures stay under `_local/scholar_ui/`.
-
-Remaining release checks: full campaign and dispositions, reconciliation of the
-historical records, broader browser fixture coverage, and local Jekyll build. The available system Ruby lacks Bundler
-2.5.18 and Docker is not running. No push or deployment is authorized as part of this delivery.
-
-The December 6 PR validation review rechecked all 110 offline tests and three isolated browser fixtures.
-The latest CI logs at `53e5fbf` confirmed three inherited blockers: unavailable Ruby 3.3.5 on Ubuntu 26.04,
-an unused commented Unsplash redirect returning 401, and five formatting failures. Prepared fixes pin Ruby
-3.3.14 as identified by the setup log, remove the unused redirect comment, format four data/documentation files,
-and install the locked formatter with `npm ci`. The unchanged Liquid template passes the locked plugin;
-the previous CI install command replaced locked versions. JSON values and project page behavior are preserved.
-Successful CI on the corrected revision and a site build remain pending; the unchanged local build failure
-was not retried. See `plans/artifacts/scholar_ui/pr_validation_20261206.json`. The bulk-discovery implementation
-has not started, and this validation work performed no Scholar requests or mutations.
-
-## Working checkout
-
-Continue implementation on `scholar-cleanup-workflow` in `../kyleclo.github.io-scholar-cleanup/`.
-The original `main` checkout is preserved. Its modified and untracked files are archived under
-`_local/original-checkout-20261204/`; the tracked consolidation inventory records their hashes.
-The former `_local/scholar-implementation/` staging copy is retired; do not develop or run live corrections there.
-
-## Resumable search campaign
-
-Prepare a fresh ledger with `scholar_campaign.py`, then run:
+Build an add queue from saved evidence, review exact candidates, and preview approved items:
 
 ```bash
-uv run scripts/run_scholar_campaign.py _local/scholar_ui/campaign_20261205/coverage.json \
-  --cdp-url http://127.0.0.1:9223 --max-papers 2 --stop-after-candidates 2 \
-  --prioritize SciBERT --prioritize S2ORC
+python3 scripts/discover_scholar_add_queue.py --artifact-dir _local/scholar_ui/add_batch
+python3 scripts/review_scholar_add_queue.py list --triage
+python3 scripts/run_batch_scholar_add_queue.py --cdp-url http://127.0.0.1:9223 --limit 5
 ```
 
-The runner saves each query before starting, skips completed queries on resumption, and retains interrupted
-attempts and their captures. Interrupted queries restart from page one in a new attempt directory.
-Queries stop at 20 pages, eight consecutive low-yield pages, or no next page; caps are not exhaustive coverage.
-Pagination drift and mismatched profile/query evidence stop the run. A profile lock excludes simultaneous mutations.
-Candidates are only suggestions for review: the runner never approves or performs account changes.
-Record reviewed dispositions in search memory (or update candidate status in the ledger) before resuming past a candidate stop.
+Queue creation never approves candidates. Use the review command to record an explicit operator decision.
+A successful batch preview writes a frozen manifest and prints the exact confirmation needed for execution.
+Adds run serially, at most five per batch, and each must verify before the next starts. Merge execution remains
+one reviewed family at a time; live merge batching is disabled. See the repository add/merge skills for exact commands.
+
+Approval fingerprints bind candidate identity and metadata. Changed evidence invalidates approval.
+Durable journals under `_local/scholar_ui/operations/` block completed, executing, or uncertain actions from
+being repeated. Never erase a journal to retry. Use `scholar_reconcile.py` with fresh before/after evidence
+for an uncertain execution, then reconcile the queue record through review. No recovery command repeats the mutation.
+
+All correction queues, candidate decisions, manifests, and raw browser evidence belong under `_local/scholar_ui/`.
+`candidate_decisions.json` stores profile-bound candidate dispositions only; it contains no query history or approvals.
+Verified additions record their disposition there. Historical decisions can prevent repeat work but do not establish
+fresh verification. `scholar_hygiene.py evidence add-articles --include-decided` includes previously handled candidates
+for read-only inspection. New corrections still require an exact preview and explicit approval.
+
+The local state is ignored by Git. Back up and restore the whole `_local/scholar_ui/` directory, including journals,
+before using a different checkout or machine for live corrections. An empty checkout has no knowledge of prior actions.
+Do not treat a saved historical queue or an imported disposition as execution authorization.
+
+Validation uses temporary queues and journals:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests/browser -v
+```
+
+The browser fixtures require Playwright and an existing CDP browser on port 9223. They create an isolated context
+and intercept every request. They exercise local fixtures without account actions. Site builds use the repository's
+separate Jekyll toolchain. Discovery campaigns and bulk-review reports are follow-up work.

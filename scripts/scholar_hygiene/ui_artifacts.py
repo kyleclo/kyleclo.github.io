@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Iterable
 
 from .config import LOCAL_SCHOLAR_UI_ARTIFACT_DIR
-from .search_memory import filter_candidates_by_memory
+from .candidate_decisions import filter_candidates_by_decisions
 
 
 def extract_year(text: str) -> str:
@@ -18,7 +18,7 @@ def extract_year(text: str) -> str:
 def load_add_articles_candidates(
     artifact_dir: Path | None = None,
     *,
-    memory: dict | None = None,
+    decisions: dict | None = None,
     include_decided: bool = False,
 ) -> list[dict]:
     base_dir = artifact_dir or LOCAL_SCHOLAR_UI_ARTIFACT_DIR
@@ -82,10 +82,10 @@ def load_add_articles_candidates(
             candidate.get("title", "").lower(),
         ),
     )
-    if memory is not None:
-        candidates = filter_candidates_by_memory(
+    if decisions is not None:
+        candidates = filter_candidates_by_decisions(
             candidates,
-            memory,
+            decisions,
             include_decided=include_decided,
         )
     return candidates
@@ -104,9 +104,9 @@ def format_add_articles_candidates(
     lines = []
     for index, row in enumerate(rows[:limit], start=1):
         status = "in profile" if row.get("in_profile") else "not in profile"
-        memory_status = row.get("memory_disposition", "")
-        if memory_status:
-            status = f"{status}, memory={memory_status}"
+        decision_status = row.get("decision_disposition", "")
+        if decision_status:
+            status = f"{status}, decisions={decision_status}"
         lines.append(
             f"{index}. {row.get('title', '')} "
             f"({status}, doc_id={row.get('doc_id', '')}, query={row.get('search_query', '')})"

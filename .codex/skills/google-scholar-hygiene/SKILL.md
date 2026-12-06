@@ -96,4 +96,3 @@ Read-only UI artifacts default to `_local/scholar_ui/`. Commit only concise note
 - `executing` or `needs_verification` requires read-only reconciliation; do not repeat the mutation.
 - An operation is successful only when fresh evidence verifies the intended profile change and unchanged unrelated entries.
 - Search captures must wait for loaded results; a loading dialog is not empty evidence.
-- Read-only campaign coverage must record capped and blocked queries explicitly.

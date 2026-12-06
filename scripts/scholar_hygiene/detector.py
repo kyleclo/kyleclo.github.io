@@ -555,7 +555,6 @@ def write_issue_artifacts(issues: list[dict], generated_at: str | None = None) -
     with ISSUES_CSV_FILE.open("w", newline="") as handle:
         writer = csv.DictWriter(
             handle,
-            lineterminator="\n",
             fieldnames=[
                 "id",
                 "type",

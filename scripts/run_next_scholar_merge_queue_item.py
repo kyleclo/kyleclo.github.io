@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.scholar_hygiene.config import LOCAL_SCHOLAR_UI_ARTIFACT_DIR, ADD_ARTICLES_MEMORY_FILE
+from scripts.scholar_hygiene.config import LOCAL_SCHOLAR_UI_ARTIFACT_DIR
 from scripts.mutate_scholar_merge_family import build_confirmation_phrase, run as run_merge_family
 from scripts.scholar_merge_queue import (
     default_merge_queue_path,
