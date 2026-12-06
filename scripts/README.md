@@ -139,6 +139,16 @@ Remaining release checks: full campaign and dispositions, reconciliation of the
 historical records, broader browser fixture coverage, and local Jekyll build. The available system Ruby lacks Bundler
 2.5.18 and Docker is not running. No push or deployment is authorized as part of this delivery.
 
+The December 6 PR validation review rechecked all 110 offline tests and three isolated browser fixtures.
+The latest CI logs at `53e5fbf` confirmed three inherited blockers: unavailable Ruby 3.3.5 on Ubuntu 26.04,
+an unused commented Unsplash redirect returning 401, and five formatting failures. Prepared fixes pin Ruby
+3.3.14 as identified by the setup log, remove the unused redirect comment, format four data/documentation files,
+and install the locked formatter with `npm ci`. The unchanged Liquid template passes the locked plugin;
+the previous CI install command replaced locked versions. JSON values and project page behavior are preserved.
+Successful CI on the corrected revision and a site build remain pending; the unchanged local build failure
+was not retried. See `plans/artifacts/scholar_ui/pr_validation_20261206.json`. The bulk-discovery implementation
+has not started, and this validation work performed no Scholar requests or mutations.
+
 ## Working checkout
 
 Continue implementation on `scholar-cleanup-workflow` in `../kyleclo.github.io-scholar-cleanup/`.

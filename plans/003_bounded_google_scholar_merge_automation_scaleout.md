@@ -231,9 +231,7 @@ Illustrative JSON shape:
       "year": "2023"
     }
   ],
-  "discovery_evidence": [
-    "plans/artifacts/scholar_ui/merge_pre_20260413_082530.html"
-  ],
+  "discovery_evidence": ["plans/artifacts/scholar_ui/merge_pre_20260413_082530.html"],
   "review_notes": "Clear duplicate title variant",
   "approved_by_operator": true,
   "execution_attempts": 0,
