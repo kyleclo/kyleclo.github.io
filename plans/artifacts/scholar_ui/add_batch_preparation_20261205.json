@@ -86,11 +86,7 @@
     {
       "distinct_results": 30,
       "in_profile_results": 6,
-      "page_starts": [
-        1,
-        11,
-        21
-      ],
+      "page_starts": [1, 11, 21],
       "query": "\"OpenScholar\"",
       "stop_reason": "bounded_scan_cap",
       "unlinked_not_approved": [
@@ -219,20 +215,7 @@
     {
       "distinct_results": 120,
       "in_profile_results": 112,
-      "page_starts": [
-        1,
-        11,
-        21,
-        31,
-        41,
-        51,
-        61,
-        71,
-        81,
-        91,
-        101,
-        111
-      ],
+      "page_starts": [1, 11, 21, 31, 41, 51, 61, 71, 81, 91, 101, 111],
       "query": "Kyle Lo",
       "stop_reason": "bounded_scan_cap",
       "unlinked_not_approved": [
@@ -281,9 +264,7 @@
     {
       "distinct_results": 3,
       "in_profile_results": 1,
-      "page_starts": [
-        1
-      ],
+      "page_starts": [1],
       "query": "\"Setting The Table with Intent\"",
       "stop_reason": "no_next_page",
       "unlinked_not_approved": [
@@ -302,10 +283,7 @@
     {
       "distinct_results": 20,
       "in_profile_results": 9,
-      "page_starts": [
-        1,
-        11
-      ],
+      "page_starts": [1, 11],
       "query": "\"Molmo and Pixmo\"",
       "stop_reason": "bounded_scan_cap",
       "unlinked_not_approved": [

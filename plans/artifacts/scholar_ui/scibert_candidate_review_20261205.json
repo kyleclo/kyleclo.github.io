@@ -187,10 +187,7 @@
   "python": "/Users/kyleclo/.local/share/uv/python/cpython-3.14.3-macos-aarch64-none/bin/python3",
   "queue_file": "_local/scholar_ui/scibert_review_20261205/reviewed_add_queue.json",
   "queue_operator_approval": false,
-  "recommended_doc_ids_in_order": [
-    "rxrSJhtguLMJ",
-    "1Q4bPZGZIncJ"
-  ],
+  "recommended_doc_ids_in_order": ["rxrSJhtguLMJ", "1Q4bPZGZIncJ"],
   "recorded_at": "2026-12-06T02:02:19.982748+00:00",
   "remaining_project_work": [
     "two-item frozen add batch execution and verification",

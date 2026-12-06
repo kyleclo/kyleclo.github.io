@@ -613,20 +613,7 @@
       "normalized_query": "\"1.6tb composite multilingual dataset\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"1.6TB Composite Multilingual Dataset\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-1KQbDflq2gJ",
         "-5UbfIH2tcQJ",
@@ -776,9 +763,7 @@
       "normalized_query": "\"10.1109/cvpr52734.2025.00018\"",
       "pages_reviewed": 1,
       "query": "\"10.1109/CVPR52734.2025.00018\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -818,9 +803,7 @@
       "normalized_query": "\"10.1609/aaai.v39i11.33306\"",
       "pages_reviewed": 1,
       "query": "\"10.1609/aaai.v39i11.33306\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -860,9 +843,7 @@
       "normalized_query": "\"10.18653/v1/2021.eacl-main.34\"",
       "pages_reviewed": 1,
       "query": "\"10.18653/v1/2021.eacl-main.34\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -902,16 +883,7 @@
       "normalized_query": "\"10.18653/v1/2021.naacl-main.365\"",
       "pages_reviewed": 8,
       "query": "\"10.18653/v1/2021.naacl-main.365\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-XtKaOOyF_sJ",
@@ -1017,13 +989,8 @@
       "normalized_query": "\"10.18653/v1/n19-1184\"",
       "pages_reviewed": 1,
       "query": "\"10.18653/v1/N19-1184\"",
-      "scanned_starts": [
-        "1"
-      ],
-      "seen_doc_ids": [
-        "32AB0j9xHZwJ",
-        "IdLPTYhlGT4J"
-      ],
+      "scanned_starts": ["1"],
+      "seen_doc_ids": ["32AB0j9xHZwJ", "IdLPTYhlGT4J"],
       "status": "exhausted",
       "stop_reason": "no_next_page",
       "yield": {
@@ -1051,9 +1018,7 @@
       "normalized_query": "\"10.18653/v1/w18-2306\"",
       "pages_reviewed": 1,
       "query": "\"10.18653/v1/W18-2306\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -1093,20 +1058,7 @@
       "normalized_query": "\"176b-parameter\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"176B-Parameter\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-agbxl0w_-MJ",
         "-na2oDdANesJ",
@@ -1246,20 +1198,7 @@
       "normalized_query": "\"2 olmo 2 furious\"",
       "pages_reviewed": 12,
       "query": "\"2 OLMo 2 Furious\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0wxCAYbQ5L0J",
@@ -1409,11 +1348,7 @@
       "normalized_query": "\"2005.04474\" \"kyle lo\"",
       "pages_reviewed": 3,
       "query": "\"2005.04474\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21"
-      ],
+      "scanned_starts": ["1", "11", "21"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0bRJxKstnT0J",
@@ -1471,9 +1406,7 @@
       "normalized_query": "\"2206.03216\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"2206.03216\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -1513,20 +1446,7 @@
       "normalized_query": "\"2211.05100\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"2211.05100\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-xhLzyDEusIJ",
@@ -1676,20 +1596,7 @@
       "normalized_query": "\"2301.10140\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"2301.10140\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "0aMAs_nutqoJ",
         "1eDRWcYQRdsJ",
@@ -1829,13 +1736,7 @@
       "normalized_query": "\"2403.15246\" \"kyle lo\"",
       "pages_reviewed": 5,
       "query": "\"2403.15246\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "2-85APceFm0J",
@@ -1906,20 +1807,7 @@
       "normalized_query": "\"2409.02060\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"2409.02060\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "0W5P_1TlrVYJ",
         "0vAo7-1wmWoJ",
@@ -2059,9 +1947,7 @@
       "normalized_query": "\"2409.02685\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"2409.02685\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -2101,20 +1987,7 @@
       "normalized_query": "\"2409.17146\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"2409.17146\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-7X4pgqrWMsJ",
         "-9TLDda2mgMJ",
@@ -2255,9 +2128,7 @@
       "normalized_query": "\"accelerating scientific paper skimming\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Accelerating Scientific Paper Skimming\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "active",
       "stop_reason": "",
@@ -2286,20 +2157,7 @@
       "normalized_query": "\"anchored in research papers\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"Anchored in Research Papers\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-22XdBJBF9YJ",
         "-PgOIWcSjccJ",
@@ -2449,11 +2307,7 @@
       "normalized_query": "\"answering research questions\" \"kyle lo\"",
       "pages_reviewed": 3,
       "query": "\"Answering Research Questions\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21"
-      ],
+      "scanned_starts": ["1", "11", "21"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "23Jlv1kdHpAJ",
@@ -2510,10 +2364,7 @@
       "normalized_query": "\"arxivdigestables\" \"kyle lo\"",
       "pages_reviewed": 2,
       "query": "\"ArxivDIGESTables\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11"
-      ],
+      "scanned_starts": ["1", "11"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-rvVsOyZUN8J",
@@ -2559,9 +2410,7 @@
       "normalized_query": "\"augmenting scientific papers\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Augmenting Scientific Papers\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -2592,9 +2441,7 @@
       "normalized_query": "\"automatic detection of research values\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Automatic detection of research values\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "active",
       "stop_reason": "",
@@ -2623,9 +2470,7 @@
       "normalized_query": "\"back to basics\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Back to Basics\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -2656,9 +2501,7 @@
       "normalized_query": "\"back to basics\" \"soldaini\"",
       "pages_reviewed": 1,
       "query": "\"Back to Basics\" \"Soldaini\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "active",
       "stop_reason": "",
@@ -2687,12 +2530,7 @@
       "normalized_query": "\"beyond summarization\" \"kyle lo\"",
       "pages_reviewed": 4,
       "query": "\"Beyond Summarization\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31"
-      ],
+      "scanned_starts": ["1", "11", "21", "31"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "27z9PaBVi4oJ",
@@ -2747,9 +2585,7 @@
       "normalized_query": "\"bigscience roots\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"BigScience ROOTS\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -2778,20 +2614,7 @@
       "normalized_query": "\"biomedical domain\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"biomedical domain\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-WCGhHTWMRcJ",
@@ -2941,9 +2764,7 @@
       "normalized_query": "\"citation count analysis for papers with preprints\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Citation count analysis for papers with preprints\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -2983,15 +2804,7 @@
       "normalized_query": "\"citesee\" \"kyle lo\"",
       "pages_reviewed": 7,
       "query": "\"CiteSee\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-W8IrZmZUn0J",
@@ -3086,9 +2899,7 @@
       "normalized_query": "\"combining distant and direct supervision\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Combining Distant and Direct Supervision\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -3119,9 +2930,7 @@
       "normalized_query": "\"complex mathematical symbol definition\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Complex Mathematical Symbol Definition\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -3150,20 +2959,7 @@
       "normalized_query": "\"constructing a pandemic information retrieval test collection\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"Constructing a Pandemic Information Retrieval Test Collection\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-WCGhHTWMRcJ",
@@ -3313,10 +3109,7 @@
       "normalized_query": "\"contextualized evaluations\" \"kyle lo\"",
       "pages_reviewed": 2,
       "query": "\"Contextualized evaluations\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11"
-      ],
+      "scanned_starts": ["1", "11"],
       "seen_doc_ids": [
         "2oHQ9P739YEJ",
         "RNgKEMdCWuEJ",
@@ -3354,20 +3147,7 @@
       "normalized_query": "\"cord-19\" \"wang\"",
       "pages_reviewed": 12,
       "query": "\"CORD-19\" \"Wang\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-MML42SadfgJ",
         "-PgOIWcSjccJ",
@@ -3515,9 +3295,7 @@
       "normalized_query": "\"covid-19 open research dataset\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"COVID-19 Open Research Dataset\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -3557,20 +3335,7 @@
       "normalized_query": "\"covid-19 open research dataset\" \"wang\"",
       "pages_reviewed": 12,
       "query": "\"COVID-19 open research dataset\" \"Wang\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-MML42SadfgJ",
         "-PgOIWcSjccJ",
@@ -3718,14 +3483,7 @@
       "normalized_query": "\"data attribution\" \"kyle lo\"",
       "pages_reviewed": 6,
       "query": "\"Data Attribution\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51"],
       "seen_doc_ids": [
         "-J9qm_pAfHcJ",
         "1J_KsSh6qjEJ",
@@ -3802,20 +3560,7 @@
       "normalized_query": "\"data governance\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"Data Governance\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-5UbfIH2tcQJ",
         "-PgOIWcSjccJ",
@@ -3965,9 +3710,7 @@
       "normalized_query": "\"decomposing complex queries\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Decomposing Complex Queries\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -4007,12 +3750,7 @@
       "normalized_query": "\"discourse understanding\" \"kyle lo\"",
       "pages_reviewed": 4,
       "query": "\"Discourse Understanding\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31"
-      ],
+      "scanned_starts": ["1", "11", "21", "31"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-x3RQB7lmIsJ",
@@ -4064,9 +3802,7 @@
       "normalized_query": "\"don't stop pretraining\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Don't Stop Pretraining\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -4095,9 +3831,7 @@
       "normalized_query": "\"efficiency pentathlon\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Efficiency Pentathlon\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -4137,9 +3871,7 @@
       "normalized_query": "\"explaining relationships between scientific documents\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Explaining Relationships Between Scientific Documents\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -4179,9 +3911,7 @@
       "normalized_query": "\"exploring the role of local and global explanations\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Exploring the Role of Local and Global Explanations\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -4221,20 +3951,7 @@
       "normalized_query": "\"fact or fiction\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"Fact or Fiction\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-d6sj6tvrlYJ",
@@ -4384,20 +4101,7 @@
       "normalized_query": "\"fact or fiction\" \"wadden\"",
       "pages_reviewed": 12,
       "query": "\"Fact or Fiction\" \"Wadden\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-HSSPNOI53sJ",
         "-PgOIWcSjccJ",
@@ -4547,11 +4251,7 @@
       "normalized_query": "\"factual consistency in abstractive summarization\" \"kyle lo\"",
       "pages_reviewed": 3,
       "query": "\"Factual Consistency in Abstractive Summarization\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21"
-      ],
+      "scanned_starts": ["1", "11", "21"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-x3RQB7lmIsJ",
@@ -4602,10 +4302,7 @@
       "normalized_query": "\"flexolmo\" \"kyle lo\"",
       "pages_reviewed": 2,
       "query": "\"FlexOlmo\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11"
-      ],
+      "scanned_starts": ["1", "11"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -4644,9 +4341,7 @@
       "normalized_query": "\"fluid language model benchmarking\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Fluid language model benchmarking\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "active",
       "stop_reason": "",
@@ -4675,11 +4370,7 @@
       "normalized_query": "\"generative query and document expansions\" \"kyle lo\"",
       "pages_reviewed": 3,
       "query": "\"Generative Query and Document Expansions\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21"
-      ],
+      "scanned_starts": ["1", "11", "21"],
       "seen_doc_ids": [
         "3DFPYrw-3DoJ",
         "8Xt6Dr8HnPcJ",
@@ -4711,9 +4402,7 @@
       "normalized_query": "\"human-ai collaboration\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Human-AI Collaboration\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -4733,9 +4422,7 @@
       "normalized_query": "\"human-centric framework\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Human-Centric Framework\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "active",
       "stop_reason": "",
@@ -4764,20 +4451,7 @@
       "normalized_query": "\"information-seeking questions\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"Information-Seeking Questions\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-WkMRy1u2TUJ",
@@ -4918,9 +4592,7 @@
       "normalized_query": "\"intent-aware schema generation\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Intent-aware Schema Generation\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -4949,18 +4621,7 @@
       "normalized_query": "\"k lo\" \"allen institute for ai\"",
       "pages_reviewed": 10,
       "query": "\"K Lo\" \"Allen Institute for AI\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91"],
       "seen_doc_ids": [
         "-AUMnKoABu4J",
         "-MML42SadfgJ",
@@ -5087,9 +4748,7 @@
       "normalized_query": "\"know your audience\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Know Your Audience\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -5129,10 +4788,7 @@
       "normalized_query": "\"knowledge-intensive writing instructions\" \"kyle lo\"",
       "pages_reviewed": 2,
       "query": "\"Knowledge-Intensive Writing Instructions\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11"
-      ],
+      "scanned_starts": ["1", "11"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "23Jlv1kdHpAJ",
@@ -5178,20 +4834,7 @@
       "normalized_query": "\"kyle lo\" \"akari asai\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Akari Asai\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-Od-LkHDZzQJ",
         "096yTJOFyAkJ",
@@ -5331,18 +4974,7 @@
       "normalized_query": "\"kyle lo\" \"allen institute for ai\"",
       "pages_reviewed": 10,
       "query": "\"Kyle Lo\" \"Allen Institute for AI\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91"],
       "seen_doc_ids": [
         "096yTJOFyAkJ",
         "0f0hf3ceiOMJ",
@@ -5462,18 +5094,7 @@
       "normalized_query": "\"kyle lo\" \"andrew head\"",
       "pages_reviewed": 10,
       "query": "\"Kyle Lo\" \"Andrew Head\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-_q28b16X1IJ",
@@ -5602,20 +5223,7 @@
       "normalized_query": "\"kyle lo\" \"arman cohan\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Arman Cohan\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-22XdBJBF9YJ",
         "-PgOIWcSjccJ",
@@ -5755,20 +5363,7 @@
       "normalized_query": "\"kyle lo\" \"chandra bhagavatula\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Chandra Bhagavatula\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "096yTJOFyAkJ",
@@ -5908,9 +5503,7 @@
       "normalized_query": "\"kyle lo\" \"david wadden\"",
       "pages_reviewed": 1,
       "query": "\"Kyle Lo\" \"David Wadden\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -5930,9 +5523,7 @@
       "normalized_query": "\"kyle lo\" \"doug downey\"",
       "pages_reviewed": 1,
       "query": "\"Kyle Lo\" \"Doug Downey\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -5961,20 +5552,7 @@
       "normalized_query": "\"kyle lo\" \"fangyuan xu\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Fangyuan Xu\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0YGbpcRBlVIJ",
@@ -6115,9 +5693,7 @@
       "normalized_query": "\"kyle lo\" \"hannaneh hajishirzi\"",
       "pages_reviewed": 1,
       "query": "\"Kyle Lo\" \"Hannaneh Hajishirzi\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -6137,9 +5713,7 @@
       "normalized_query": "\"kyle lo\" \"hugo laurencon\"",
       "pages_reviewed": 1,
       "query": "\"Kyle Lo\" \"Hugo Laurencon\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -6168,16 +5742,7 @@
       "normalized_query": "\"kyle lo\" \"hyunji lee\"",
       "pages_reviewed": 8,
       "query": "\"Kyle Lo\" \"Hyunji Lee\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71"],
       "seen_doc_ids": [
         "-0fr7aEy-cMJ",
         "-PgOIWcSjccJ",
@@ -6280,20 +5845,7 @@
       "normalized_query": "\"kyle lo\" \"jake poznanski\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Jake Poznanski\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-1qXLxobt90J",
         "-PgOIWcSjccJ",
@@ -6443,20 +5995,7 @@
       "normalized_query": "\"kyle lo\" \"jesse dodge\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Jesse Dodge\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "0ThElWSCcfIJ",
         "0eevegIGs9IJ",
@@ -6587,9 +6126,7 @@
       "normalized_query": "\"kyle lo\" \"joseph chee chang\"",
       "pages_reviewed": 1,
       "query": "\"Kyle Lo\" \"Joseph Chee Chang\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -6618,20 +6155,7 @@
       "normalized_query": "\"kyle lo\" \"kirk roberts\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Kirk Roberts\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-WCGhHTWMRcJ",
@@ -6772,9 +6296,7 @@
       "normalized_query": "\"kyle lo\" \"luca soldaini\"",
       "pages_reviewed": 1,
       "query": "\"Kyle Lo\" \"Luca Soldaini\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -6803,18 +6325,7 @@
       "normalized_query": "\"kyle lo\" \"lucy lu wang\"",
       "pages_reviewed": 10,
       "query": "\"Kyle Lo\" \"Lucy Lu Wang\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91"],
       "seen_doc_ids": [
         "0f0hf3ceiOMJ",
         "0pcaNPJfyXYJ",
@@ -6924,9 +6435,7 @@
       "normalized_query": "\"kyle lo\" \"marissa radensky\"",
       "pages_reviewed": 1,
       "query": "\"Kyle Lo\" \"Marissa Radensky\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -6955,20 +6464,7 @@
       "normalized_query": "\"kyle lo\" \"mark neumann\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Mark Neumann\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-0Rgfj1jAyAJ",
         "-4mSvHIW5GoJ",
@@ -7115,20 +6611,7 @@
       "normalized_query": "\"kyle lo\" \"marzena karpinska\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Marzena Karpinska\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-TEDgeSfrhMJ",
         "-jWIHTA_bqsJ",
@@ -7268,20 +6751,7 @@
       "normalized_query": "\"kyle lo\" \"matt deitke\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Matt Deitke\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-dj0FOEXQeIJ",
         "-j7LTjv1bZIJ",
@@ -7420,20 +6890,7 @@
       "normalized_query": "\"kyle lo\" \"matt jordan\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Matt Jordan\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-gasUwDKnXAJ",
@@ -7581,20 +7038,7 @@
       "normalized_query": "\"kyle lo\" \"niklas muennighoff\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Niklas Muennighoff\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-DlFo0_P-wEJ",
         "-PgOIWcSjccJ",
@@ -7744,20 +7188,7 @@
       "normalized_query": "\"kyle lo\" \"orion weller\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Orion Weller\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-g4tjQSYkAAJ",
         "-jWIHTA_bqsJ",
@@ -7897,20 +7328,7 @@
       "normalized_query": "\"kyle lo\" \"pradeep dasigi\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Pradeep Dasigi\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-Od-LkHDZzQJ",
         "18kuD2dBcpYJ",
@@ -8050,20 +7468,7 @@
       "normalized_query": "\"kyle lo\" \"saadia gabriel\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Saadia Gabriel\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-2ecD1UIiJQJ",
         "-PgOIWcSjccJ",
@@ -8213,18 +7618,7 @@
       "normalized_query": "\"kyle lo\" \"semantic scholar\"",
       "pages_reviewed": 10,
       "query": "\"Kyle Lo\" \"Semantic Scholar\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "02fZFLXqEHsJ",
@@ -8349,20 +7743,7 @@
       "normalized_query": "\"kyle lo\" \"tal august\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Tal August\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "02fZFLXqEHsJ",
         "096yTJOFyAkJ",
@@ -8502,20 +7883,7 @@
       "normalized_query": "\"kyle lo\" \"tasmeer alam\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Tasmeer Alam\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-WCGhHTWMRcJ",
@@ -8665,20 +8033,7 @@
       "normalized_query": "\"kyle lo\" \"teven le scao\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Teven Le Scao\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-d6sj6tvrlYJ",
@@ -8827,20 +8182,7 @@
       "normalized_query": "\"kyle lo\" \"waleed ammar\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Waleed Ammar\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-FkAdlZ-B8wJ",
         "-PgOIWcSjccJ",
@@ -8987,20 +8329,7 @@
       "normalized_query": "\"kyle lo\" \"weijia shi\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Weijia Shi\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-Od-LkHDZzQJ",
         "0ANW8--k1MsJ",
@@ -9140,20 +8469,7 @@
       "normalized_query": "\"kyle lo\" \"yacine jernite\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Yacine Jernite\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-d6sj6tvrlYJ",
@@ -9300,20 +8616,7 @@
       "normalized_query": "\"kyle lo\" \"yapei chang\"",
       "pages_reviewed": 12,
       "query": "\"Kyle Lo\" \"Yapei Chang\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-OEqKRkeRboJ",
         "-iE0SZuktuwJ",
@@ -9453,13 +8756,7 @@
       "normalized_query": "\"kyle lo\" scholar",
       "pages_reviewed": 5,
       "query": "\"Kyle Lo\" scholar",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0pcaNPJfyXYJ",
@@ -9534,17 +8831,7 @@
       "normalized_query": "\"large scale survey\" \"kyle lo\"",
       "pages_reviewed": 9,
       "query": "\"Large Scale Survey\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-QEi-htx8CgJ",
@@ -9656,12 +8943,7 @@
       "normalized_query": "\"large-scale data-driven language technology\" \"kyle lo\"",
       "pages_reviewed": 4,
       "query": "\"Large-Scale Data-Driven Language Technology\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31"
-      ],
+      "scanned_starts": ["1", "11", "21", "31"],
       "seen_doc_ids": [
         "-5UbfIH2tcQJ",
         "-PgOIWcSjccJ",
@@ -9731,9 +9013,7 @@
       "normalized_query": "\"layout-infused language models\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Layout-Infused Language Models\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -9764,9 +9044,7 @@
       "normalized_query": "\"llms as research tools\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"LLMs as Research Tools\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -9795,10 +9073,7 @@
       "normalized_query": "\"local and global explanations\" \"kyle lo\"",
       "pages_reviewed": 2,
       "query": "\"Local and Global Explanations\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11"
-      ],
+      "scanned_starts": ["1", "11"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -9836,9 +9111,7 @@
       "normalized_query": "\"mining the web for how-to procedures\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Mining the Web for How-To Procedures\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -9867,20 +9140,7 @@
       "normalized_query": "\"molmo and pixmo\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"Molmo and PixMo\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-j7LTjv1bZIJ",
@@ -10030,18 +9290,7 @@
       "normalized_query": "\"neural relation extraction\" \"kyle lo\"",
       "pages_reviewed": 10,
       "query": "\"Neural Relation Extraction\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "09z87j_jYzcJ",
@@ -10162,9 +9411,7 @@
       "normalized_query": "\"olmix\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Olmix\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "active",
       "stop_reason": "",
@@ -10184,9 +9431,7 @@
       "normalized_query": "\"olmo 3\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Olmo 3\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -10215,11 +9460,7 @@
       "normalized_query": "\"olmocr 2\" \"kyle lo\"",
       "pages_reviewed": 3,
       "query": "\"olmOCR 2\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21"
-      ],
+      "scanned_starts": ["1", "11", "21"],
       "seen_doc_ids": [
         "-1qXLxobt90J",
         "6bLGbjLVz3gJ",
@@ -10269,18 +9510,7 @@
       "normalized_query": "\"olmocr\" \"kyle lo\"",
       "pages_reviewed": 10,
       "query": "\"olmOCR\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91"],
       "seen_doc_ids": [
         "-1qXLxobt90J",
         "-PgOIWcSjccJ",
@@ -10410,9 +9640,7 @@
       "normalized_query": "\"one thousand and one pairs\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"One Thousand and One Pairs\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -10452,13 +9680,7 @@
       "normalized_query": "\"ontology alignment\" \"kyle lo\"",
       "pages_reviewed": 5,
       "query": "\"Ontology alignment\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-YWyKXKLQjgJ",
@@ -10522,9 +9744,7 @@
       "normalized_query": "\"open domain multi-document summarization\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Open Domain Multi-document Summarization\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "active",
       "stop_reason": "",
@@ -10553,9 +9773,7 @@
       "normalized_query": "\"open mixture-of-experts language models\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Open mixture-of-experts language models\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -10595,15 +9813,7 @@
       "normalized_query": "\"organize the web\" \"kyle lo\"",
       "pages_reviewed": 7,
       "query": "\"Organize the Web\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61"],
       "seen_doc_ids": [
         "-DlFo0_P-wEJ",
         "-FJLw1M72oMJ",
@@ -10685,9 +9895,7 @@
       "normalized_query": "\"paper plain\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Paper Plain\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -10716,11 +9924,7 @@
       "normalized_query": "\"papermage\" \"kyle lo\"",
       "pages_reviewed": 3,
       "query": "\"PaperMage\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21"
-      ],
+      "scanned_starts": ["1", "11", "21"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0R36_kgAMw4J",
@@ -10769,9 +9973,7 @@
       "normalized_query": "\"quantifying sex bias\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Quantifying Sex Bias\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "active",
       "stop_reason": "",
@@ -10800,13 +10002,7 @@
       "normalized_query": "\"question answering framework\" \"kyle lo\"",
       "pages_reviewed": 5,
       "query": "\"Question Answering Framework\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "1X4dWqEQQfkJ",
@@ -10878,17 +10074,7 @@
       "normalized_query": "\"rationale and structure\" \"trec-covid\" \"kyle lo\"",
       "pages_reviewed": 9,
       "query": "\"rationale and structure\" \"TREC-COVID\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-VpWXqzzB90J",
@@ -11000,12 +10186,7 @@
       "normalized_query": "\"reducing uncertainty\" \"kyle lo\"",
       "pages_reviewed": 4,
       "query": "\"reducing uncertainty\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31"
-      ],
+      "scanned_starts": ["1", "11", "21", "31"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0aUjWQcCP-AJ",
@@ -11068,9 +10249,7 @@
       "normalized_query": "\"responsible foundation model development\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Responsible foundation model development\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -11110,20 +10289,7 @@
       "normalized_query": "\"retrieval-augmented language models\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"retrieval-augmented language models\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0YGbpcRBlVIJ",
@@ -11273,9 +10439,7 @@
       "normalized_query": "\"routing over a mixture of expert embedding models\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Routing over a Mixture of Expert Embedding Models\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -11315,20 +10479,7 @@
       "normalized_query": "\"scifact-open\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"SciFact-open\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-d6sj6tvrlYJ",
         "-o54VOX8IdsJ",
@@ -11468,14 +10619,7 @@
       "normalized_query": "\"sciriff\" \"kyle lo\"",
       "pages_reviewed": 6,
       "query": "\"SciRIFF\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51"],
       "seen_doc_ids": [
         "-22XdBJBF9YJ",
         "-PgOIWcSjccJ",
@@ -11601,17 +10745,7 @@
       "normalized_query": "\"semantic reader project\"",
       "pages_reviewed": 9,
       "query": "\"Semantic Reader Project\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "1MDGc0LelpcJ",
@@ -11727,10 +10861,7 @@
       "normalized_query": "\"semantic reader\"",
       "pages_reviewed": 2,
       "query": "\"Semantic Reader\"",
-      "scanned_starts": [
-        "1",
-        "11"
-      ],
+      "scanned_starts": ["1", "11"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -11780,20 +10911,7 @@
       "normalized_query": "\"semantic scholar open data platform\"",
       "pages_reviewed": 12,
       "query": "\"Semantic Scholar Open Data Platform\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-IjXkAESZdoJ",
         "-PgOIWcSjccJ",
@@ -11943,20 +11061,7 @@
       "normalized_query": "\"semantic scholar open data platform\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"Semantic Scholar Open Data Platform\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0eevegIGs9IJ",
@@ -12106,20 +11211,7 @@
       "normalized_query": "\"semantic scholar open research corpus\" \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "\"Semantic Scholar Open Research Corpus\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "0AlCFWmU_Q8J",
         "0pcaNPJfyXYJ",
@@ -12259,9 +11351,7 @@
       "normalized_query": "\"setting the table\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Setting The Table\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -12292,9 +11382,7 @@
       "normalized_query": "\"signal and noise\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Signal and noise\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -12314,9 +11402,7 @@
       "normalized_query": "\"synthesizing scientific literature\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Synthesizing scientific literature\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -12345,15 +11431,7 @@
       "normalized_query": "\"teaching information retrieval models to follow instructions\" \"kyle lo\"",
       "pages_reviewed": 7,
       "query": "\"Teaching Information Retrieval Models to Follow Instructions\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-g4tjQSYkAAJ",
@@ -12452,9 +11530,7 @@
       "normalized_query": "\"text mining approaches\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"Text mining approaches\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -12494,9 +11570,7 @@
       "normalized_query": "\"text mining approaches\" \"wang\"",
       "pages_reviewed": 1,
       "query": "\"Text mining approaches\" \"Wang\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -12536,9 +11610,7 @@
       "normalized_query": "\"the rise of open science\" \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "\"The Rise of Open Science\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -12578,20 +11650,7 @@
       "normalized_query": "\"trec-covid\" \"ellen voorhees\"",
       "pages_reviewed": 12,
       "query": "\"TREC-COVID\" \"Ellen Voorhees\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0bRJxKstnT0J",
@@ -12739,11 +11798,7 @@
       "normalized_query": "\"unit test rewards\" \"kyle lo\"",
       "pages_reviewed": 3,
       "query": "\"Unit Test Rewards\" \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21"
-      ],
+      "scanned_starts": ["1", "11", "21"],
       "seen_doc_ids": [
         "-1qXLxobt90J",
         "-PgOIWcSjccJ",
@@ -12799,20 +11854,7 @@
       "normalized_query": "accord \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "ACCoRD \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-ayQ-PrcpDAJ",
         "-miUAxzFfEcJ",
@@ -12952,20 +11994,7 @@
       "normalized_query": "bloom \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "BLOOM \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-miUAxzFfEcJ",
         "-soOP-b8a_kJ",
@@ -13105,20 +12134,7 @@
       "normalized_query": "booookscore \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "Booookscore \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-OEqKRkeRboJ",
         "-PgOIWcSjccJ",
@@ -13265,20 +12281,7 @@
       "normalized_query": "cord-19 \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "CORD-19 \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-WCGhHTWMRcJ",
@@ -13428,20 +12431,7 @@
       "normalized_query": "datacomp-lm \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "DataComp-LM \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-DlFo0_P-wEJ",
         "-PgOIWcSjccJ",
@@ -13581,9 +12571,7 @@
       "normalized_query": "dolma",
       "pages_reviewed": 1,
       "query": "Dolma",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -13612,10 +12600,7 @@
       "normalized_query": "drawedumath \"kyle lo\"",
       "pages_reviewed": 2,
       "query": "DrawEduMath \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11"
-      ],
+      "scanned_starts": ["1", "11"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0xmhDigmeGYJ",
@@ -13660,20 +12645,7 @@
       "normalized_query": "fables \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "FABLES \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0f0hf3ceiOMJ",
@@ -13814,9 +12786,7 @@
       "normalized_query": "flex \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "FLEX \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -13845,20 +12815,7 @@
       "normalized_query": "followir",
       "pages_reviewed": 12,
       "query": "FollowIR",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-4jO_0q4MbgJ",
         "-PgOIWcSjccJ",
@@ -14008,17 +12965,7 @@
       "normalized_query": "followir \"kyle lo\"",
       "pages_reviewed": 9,
       "query": "FollowIR \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81"],
       "seen_doc_ids": [
         "-g4tjQSYkAAJ",
         "0JkTls9sHh0J",
@@ -14130,9 +13077,7 @@
       "normalized_query": "how2everything \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "How2Everything \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -14172,11 +13117,7 @@
       "normalized_query": "infolossqa \"kyle lo\"",
       "pages_reviewed": 3,
       "query": "InfoLossQA \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21"
-      ],
+      "scanned_starts": ["1", "11", "21"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "3wjiVENdF8MJ",
@@ -14230,12 +13171,7 @@
       "normalized_query": "kiwi \"kyle lo\"",
       "pages_reviewed": 4,
       "query": "KIWI \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31"
-      ],
+      "scanned_starts": ["1", "11", "21", "31"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0D-KbCS-ysEJ",
@@ -14295,9 +13231,7 @@
       "normalized_query": "kyle lo",
       "pages_reviewed": 1,
       "query": "Kyle Lo",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -14326,10 +13260,7 @@
       "normalized_query": "limeade \"kyle lo\"",
       "pages_reviewed": 2,
       "query": "LIMEADE \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11"
-      ],
+      "scanned_starts": ["1", "11"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "2v3HDMdop-wJ",
@@ -14378,20 +13309,7 @@
       "normalized_query": "longeval \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "LongEval \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-OEqKRkeRboJ",
         "-PgOIWcSjccJ",
@@ -14541,10 +13459,7 @@
       "normalized_query": "mathfish \"kyle lo\"",
       "pages_reviewed": 2,
       "query": "MathFish \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11"
-      ],
+      "scanned_starts": ["1", "11"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AQqVQvXBV3gJ",
@@ -14588,20 +13503,7 @@
       "normalized_query": "molmo",
       "pages_reviewed": 12,
       "query": "Molmo",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-9TLDda2mgMJ",
         "-EtkMaIsD0oJ",
@@ -14751,13 +13653,7 @@
       "normalized_query": "molmo \"kyle lo\"",
       "pages_reviewed": 5,
       "query": "Molmo \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41"],
       "seen_doc_ids": [
         "-9TLDda2mgMJ",
         "-PgOIWcSjccJ",
@@ -14837,18 +13733,7 @@
       "normalized_query": "multi-lexsum \"kyle lo\"",
       "pages_reviewed": 10,
       "query": "Multi-LexSum \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91"],
       "seen_doc_ids": [
         "-IP8t5CwQrwJ",
         "-PgOIWcSjccJ",
@@ -14969,15 +13854,7 @@
       "normalized_query": "multicite \"kyle lo\"",
       "pages_reviewed": 7,
       "query": "MultiCite \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61"],
       "seen_doc_ids": [
         "-22XdBJBF9YJ",
         "-KFe8U_7AcMJ",
@@ -15073,20 +13950,7 @@
       "normalized_query": "multivers",
       "pages_reviewed": 12,
       "query": "MultiVerS",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-4GMmK7wxLsJ",
         "1YqI7GQCEnYJ",
@@ -15226,18 +14090,7 @@
       "normalized_query": "multivers \"kyle lo\"",
       "pages_reviewed": 10,
       "query": "MultiVerS \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91"],
       "seen_doc_ids": [
         "-KszH0av4fsJ",
         "-PgOIWcSjccJ",
@@ -15350,9 +14203,7 @@
       "normalized_query": "olmo",
       "pages_reviewed": 1,
       "query": "OLMo",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -15381,20 +14232,7 @@
       "normalized_query": "olmoe",
       "pages_reviewed": 12,
       "query": "Olmoe",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0ThElWSCcfIJ",
@@ -15544,20 +14382,7 @@
       "normalized_query": "olmoe \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "Olmoe \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0ThElWSCcfIJ",
@@ -15697,9 +14522,7 @@
       "normalized_query": "openscholar",
       "pages_reviewed": 1,
       "query": "OpenScholar",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",
@@ -15728,20 +14551,7 @@
       "normalized_query": "paloma \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "Paloma \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "0uBnXF8s1vMJ",
         "0xmhDigmeGYJ",
@@ -15881,10 +14691,7 @@
       "normalized_query": "papermage",
       "pages_reviewed": 2,
       "query": "PaperMage",
-      "scanned_starts": [
-        "1",
-        "11"
-      ],
+      "scanned_starts": ["1", "11"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "2kDwneGhiY0J",
@@ -15934,20 +14741,7 @@
       "normalized_query": "pes2o \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "peS2o \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-5UbfIH2tcQJ",
         "-PgOIWcSjccJ",
@@ -16097,20 +14891,7 @@
       "normalized_query": "pixmo",
       "pages_reviewed": 12,
       "query": "Pixmo",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-dj0FOEXQeIJ",
@@ -16260,20 +15041,7 @@
       "normalized_query": "pixmo \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "PixMo \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-9TLDda2mgMJ",
         "-PgOIWcSjccJ",
@@ -16423,12 +15191,7 @@
       "normalized_query": "routerretriever",
       "pages_reviewed": 4,
       "query": "ROUTERRETRIEVER",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31"
-      ],
+      "scanned_starts": ["1", "11", "21", "31"],
       "seen_doc_ids": [
         "-CnsGL9z-kIJ",
         "-PgOIWcSjccJ",
@@ -16496,10 +15259,7 @@
       "normalized_query": "routerretriever \"kyle lo\"",
       "pages_reviewed": 2,
       "query": "RouterRetriever \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11"
-      ],
+      "scanned_starts": ["1", "11"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "AF0R0gYs7MwJ",
@@ -16545,20 +15305,7 @@
       "normalized_query": "s2orc",
       "pages_reviewed": 12,
       "query": "S2ORC",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "15j36GzVZvAJ",
@@ -16698,20 +15445,7 @@
       "normalized_query": "s2orc \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "S2ORC \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "-aBTD2InewkJ",
@@ -16855,20 +15589,7 @@
       "normalized_query": "scibert",
       "pages_reviewed": 12,
       "query": "SciBERT",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-NTgPhiHLgwJ",
         "-PgOIWcSjccJ",
@@ -17018,20 +15739,7 @@
       "normalized_query": "scibert \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "SciBERT \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "02fZFLXqEHsJ",
@@ -17171,20 +15879,7 @@
       "normalized_query": "scifact-open",
       "pages_reviewed": 12,
       "query": "SciFact-open",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-Nq_bfCHduEJ",
         "-d6sj6tvrlYJ",
@@ -17324,20 +16019,7 @@
       "normalized_query": "tldr \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "TLDR \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "02fZFLXqEHsJ",
@@ -17483,20 +16165,7 @@
       "normalized_query": "trec-covid \"kyle lo\"",
       "pages_reviewed": 12,
       "query": "TREC-COVID \"Kyle Lo\"",
-      "scanned_starts": [
-        "1",
-        "11",
-        "21",
-        "31",
-        "41",
-        "51",
-        "61",
-        "71",
-        "81",
-        "91",
-        "101",
-        "111"
-      ],
+      "scanned_starts": ["1", "11", "21", "31", "41", "51", "61", "71", "81", "91", "101", "111"],
       "seen_doc_ids": [
         "-PgOIWcSjccJ",
         "0bRJxKstnT0J",
@@ -17636,9 +16305,7 @@
       "normalized_query": "vila \"kyle lo\"",
       "pages_reviewed": 1,
       "query": "VILA \"Kyle Lo\"",
-      "scanned_starts": [
-        "1"
-      ],
+      "scanned_starts": ["1"],
       "seen_doc_ids": [],
       "status": "exhausted",
       "stop_reason": "no_next_page",

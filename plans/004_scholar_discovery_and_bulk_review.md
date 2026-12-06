@@ -217,12 +217,12 @@ The merge workflow remains separately approved and one family at a time.
 
 ## Implementation sequence and validation
 
-| Milestone | Scope | Completion evidence |
-| --- | --- | --- |
-| A: Offline catalog and first packet | Import captures, preserve provenance, family-aware ranking, HTML/CSV/JSON report | Five historical SciBERT variants surfaced; the two verified additions excluded from pending adds; false-positive and ambiguous examples retained appropriately |
-| B: Bounded continuous discovery | Page events, durable progress, independent budgets, adaptive query scheduling, coverage state | Replay tests prove progress survives interruption, duplicate results do not duplicate candidates, unrelated novelty does not reset useful-yield counters, and budget stops retain the final page |
-| C: Bulk decisions and authorization | Explicit selection, validated decision imports, reviewed-only previews, frozen parent/child manifests | Offline and local-browser tests reject stale or altered approvals, changed group membership, hidden-row inclusion, and duplicate decision imports |
-| D: Serial execution controller | Partition exact approved set, reuse verified add helper, checkpoint and reconcile | Fixtures cover interruption before/after Add, unverified outcomes, and resume without duplicate mutations; separately approved five-item live validation before a larger exact set |
+| Milestone                           | Scope                                                                                                 | Completion evidence                                                                                                                                                                              |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A: Offline catalog and first packet | Import captures, preserve provenance, family-aware ranking, HTML/CSV/JSON report                      | Five historical SciBERT variants surfaced; the two verified additions excluded from pending adds; false-positive and ambiguous examples retained appropriately                                   |
+| B: Bounded continuous discovery     | Page events, durable progress, independent budgets, adaptive query scheduling, coverage state         | Replay tests prove progress survives interruption, duplicate results do not duplicate candidates, unrelated novelty does not reset useful-yield counters, and budget stops retain the final page |
+| C: Bulk decisions and authorization | Explicit selection, validated decision imports, reviewed-only previews, frozen parent/child manifests | Offline and local-browser tests reject stale or altered approvals, changed group membership, hidden-row inclusion, and duplicate decision imports                                                |
+| D: Serial execution controller      | Partition exact approved set, reuse verified add helper, checkpoint and reconcile                     | Fixtures cover interruption before/after Add, unverified outcomes, and resume without duplicate mutations; separately approved five-item live validation before a larger exact set               |
 
 Run the existing offline suite plus focused tests for each changed behavior. Use
 local browser fixtures for loading dialogs, reordered results, CAPTCHA/redirects,

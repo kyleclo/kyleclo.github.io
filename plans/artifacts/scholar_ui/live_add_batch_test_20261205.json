@@ -1,19 +1,13 @@
 {
   "account_additions": 2,
-  "added_row_ids": [
-    "jY919eMAAAAJ:g3aElNc5_aQC",
-    "jY919eMAAAAJ:hMsQuOkrut0C"
-  ],
+  "added_row_ids": ["jY919eMAAAAJ:g3aElNc5_aQC", "jY919eMAAAAJ:hMsQuOkrut0C"],
   "after_count": 152,
   "before_count": 150,
   "broad_campaign_resumed": false,
   "campaign_coverage": {
     "coverage_file": "_local/scholar_ui/campaign_20261205/coverage.json",
     "coverage_sha256": "f7f05a4d4baf9c062d9e113a9dc5468c00fb84ffa8793e19c93f7b19c3dd479c",
-    "dispositions_updated": [
-      "rxrSJhtguLMJ",
-      "1Q4bPZGZIncJ"
-    ],
+    "dispositions_updated": ["rxrSJhtguLMJ", "1Q4bPZGZIncJ"],
     "pages": 52,
     "previous_coverage_preserved": "_local/scholar_ui/scibert_review_20261205/approved_batch/coverage_before_dispositions.json",
     "queries": 20,
@@ -21,10 +15,7 @@
     "total_title_records": 170
   },
   "deferred_doc_id": "rPpOIh2V0HAJ",
-  "do_not_repeat": [
-    "rxrSJhtguLMJ",
-    "1Q4bPZGZIncJ"
-  ],
+  "do_not_repeat": ["rxrSJhtguLMJ", "1Q4bPZGZIncJ"],
   "final_profile_file": "_local/scholar_ui/scibert_review_20261205/approved_batch/profile_final.json",
   "final_profile_sha256": "9564dc7dc7b29d39e34110a2b6a9b40691d4afc72adef6ce617450476ec7298c",
   "items": [

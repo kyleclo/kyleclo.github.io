@@ -6,9 +6,7 @@
   "operator_approved": true,
   "recorded_at": "2026-12-05T08:09:25.184964+00:00",
   "remaining_live_test": "two-item frozen add batch",
-  "removed_row_ids": [
-    "jY919eMAAAAJ:ILKRHgRFtOwC"
-  ],
+  "removed_row_ids": ["jY919eMAAAAJ:ILKRHgRFtOwC"],
   "specification": {
     "canonical_row_id": "jY919eMAAAAJ:roLk4NBRz8UC",
     "kind": "merge",

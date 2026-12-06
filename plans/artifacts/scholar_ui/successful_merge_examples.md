@@ -17,8 +17,8 @@ Recorded examples: `24`
 - Review note: Live smoke test: exact duplicate title; keep high-citation canonical row
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:7PzlFSSx8tAC` A dataset of information-seeking questions and answers anchored in research papers (citations: 569, year: 2021)
--   `jY919eMAAAAJ:9Nmd_mFXekcC` A dataset of information-seeking questions and answers anchored in research papers, 2021 (citations: 7, year: unknown year)
+- - `jY919eMAAAAJ:7PzlFSSx8tAC` A dataset of information-seeking questions and answers anchored in research papers (citations: 569, year: 2021)
+- `jY919eMAAAAJ:9Nmd_mFXekcC` A dataset of information-seeking questions and answers anchored in research papers, 2021 (citations: 7, year: unknown year)
 
 ## 2. Bloom: A 176b-parameter open-access multilingual language model
 
@@ -29,8 +29,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:bEWYMUwI8FkC` Bloom: A 176b-parameter open-access multilingual language model (citations: 2509, year: 2022)
--   `jY919eMAAAAJ:uc_IGeMz5qoC` BLOOM: A 176B-Parameter Open-Access Multilingual Language Model (citations: 0, year: 2022)
+- - `jY919eMAAAAJ:bEWYMUwI8FkC` Bloom: A 176b-parameter open-access multilingual language model (citations: 2509, year: 2022)
+- `jY919eMAAAAJ:uc_IGeMz5qoC` BLOOM: A 176B-Parameter Open-Access Multilingual Language Model (citations: 0, year: 2022)
 
 ## 3. Booookscore: A systematic exploration of book-length summarization in the era of llms
 
@@ -41,8 +41,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:738O_yMBCRsC` Booookscore: A systematic exploration of book-length summarization in the era of llms (citations: 215, year: 2024)
--   `jY919eMAAAAJ:zLWjf1WUPmwC` BooookScore: a systematic exploration of book-length summarization in the era of LLMs (2024) (citations: 2, year: 2024)
+- - `jY919eMAAAAJ:738O_yMBCRsC` Booookscore: A systematic exploration of book-length summarization in the era of llms (citations: 215, year: 2024)
+- `jY919eMAAAAJ:zLWjf1WUPmwC` BooookScore: a systematic exploration of book-length summarization in the era of LLMs (2024) (citations: 2, year: 2024)
 
 ## 4. Construction of the literature graph in semantic scholar
 
@@ -53,9 +53,9 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:mVmsd5A6BfQC` Construction of the literature graph in semantic scholar (citations: 654, year: 2018)
--   `jY919eMAAAAJ:dQ2og3OwTAUC` van Zuylen, & M., Etzi‑oni, O.(2018) Construction of the literature graph in semantic scholar (citations: 4, year: unknown year)
--   `jY919eMAAAAJ:hkOj_22Ku90C` oren. 2018. Construction of the Literature Graph in Semantic Scholar (citations: 2, year: unknown year)
+- - `jY919eMAAAAJ:mVmsd5A6BfQC` Construction of the literature graph in semantic scholar (citations: 654, year: 2018)
+- `jY919eMAAAAJ:dQ2og3OwTAUC` van Zuylen, & M., Etzi‑oni, O.(2018) Construction of the literature graph in semantic scholar (citations: 4, year: unknown year)
+- `jY919eMAAAAJ:hkOj_22Ku90C` oren. 2018. Construction of the Literature Graph in Semantic Scholar (citations: 2, year: unknown year)
 
 ## 5. Flexolmo: Open language models for flexible data use
 
@@ -66,8 +66,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:35N4QoGY0k4C` Flexolmo: Open language models for flexible data use (citations: 16, year: 2026)
--   `jY919eMAAAAJ:VL0QpB8kHFEC` Flexolmo: Open language models for flexible data use, 2025 (citations: 1, year: unknown year)
+- - `jY919eMAAAAJ:35N4QoGY0k4C` Flexolmo: Open language models for flexible data use (citations: 16, year: 2026)
+- `jY919eMAAAAJ:VL0QpB8kHFEC` Flexolmo: Open language models for flexible data use, 2025 (citations: 1, year: unknown year)
 
 ## 6. Fluid language model benchmarking
 
@@ -78,8 +78,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:RHpTSmoSYBkC` Fluid language model benchmarking (citations: 26, year: 2025)
--   `jY919eMAAAAJ:AvfA0Oy_GE0C` Fluid Language Model Benchmarking.(2025) (citations: 2, year: 2025)
+- - `jY919eMAAAAJ:RHpTSmoSYBkC` Fluid language model benchmarking (citations: 26, year: 2025)
+- `jY919eMAAAAJ:AvfA0Oy_GE0C` Fluid Language Model Benchmarking.(2025) (citations: 2, year: 2025)
 
 ## 7. Followir: Evaluating and teaching information retrieval models to follow instructions
 
@@ -90,9 +90,9 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:ns9cj8rnVeAC` Followir: Evaluating and teaching information retrieval models to follow instructions (citations: 88, year: 2025)
--   `jY919eMAAAAJ:NJ774b8OgUMC` FollowIR: Evaluating and teaching information retrieval models to follow instructions. arXiv 2024 (citations: 3, year: unknown year)
--   `jY919eMAAAAJ:kzcrU_BdoSEC` FollowIR: Evaluating and teaching information retrieval models to follow instructions. arXiv (citations: 2, year: 2024)
+- - `jY919eMAAAAJ:ns9cj8rnVeAC` Followir: Evaluating and teaching information retrieval models to follow instructions (citations: 88, year: 2025)
+- `jY919eMAAAAJ:NJ774b8OgUMC` FollowIR: Evaluating and teaching information retrieval models to follow instructions. arXiv 2024 (citations: 3, year: unknown year)
+- `jY919eMAAAAJ:kzcrU_BdoSEC` FollowIR: Evaluating and teaching information retrieval models to follow instructions. arXiv (citations: 2, year: 2024)
 
 ## 8. Mathfish: Evaluating language model math reasoning via grounding in educational curricula
 
@@ -103,9 +103,9 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:2osOgNQ5qMEC` Mathfish: Evaluating language model math reasoning via grounding in educational curricula (citations: 8, year: 2024)
--   `jY919eMAAAAJ:vDijr-p_gm4C` Mathfish: Evaluating language model math reasoning via grounding in educational curricula, 2024 (citations: 2, year: unknown year)
--   `jY919eMAAAAJ:uWiczbcajpAC` Evaluating Language Model Math Reasoning via Grounding in Educational Curricula. (citations: 1, year: 2024)
+- - `jY919eMAAAAJ:2osOgNQ5qMEC` Mathfish: Evaluating language model math reasoning via grounding in educational curricula (citations: 8, year: 2024)
+- `jY919eMAAAAJ:vDijr-p_gm4C` Mathfish: Evaluating language model math reasoning via grounding in educational curricula, 2024 (citations: 2, year: unknown year)
+- `jY919eMAAAAJ:uWiczbcajpAC` Evaluating Language Model Math Reasoning via Grounding in Educational Curricula. (citations: 1, year: 2024)
 
 ## 9. Multi-lexsum: Real-world summaries of civil rights lawsuits at multiple granularities
 
@@ -116,8 +116,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:_kc_bZDykSQC` Multi-lexsum: Real-world summaries of civil rights lawsuits at multiple granularities (citations: 99, year: 2022)
--   `jY919eMAAAAJ:URolC5Kub84C` Multi-LexSum: Real-World Summaries of Civil Rights Lawsuits at Multiple Granularities, July 2022 (citations: 2, year: unknown year)
+- - `jY919eMAAAAJ:_kc_bZDykSQC` Multi-lexsum: Real-world summaries of civil rights lawsuits at multiple granularities (citations: 99, year: 2022)
+- `jY919eMAAAAJ:URolC5Kub84C` Multi-LexSum: Real-World Summaries of Civil Rights Lawsuits at Multiple Granularities, July 2022 (citations: 2, year: unknown year)
 
 ## 10. Olmo 3
 
@@ -128,9 +128,9 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:bnK-pcrLprsC` Olmo 3 (citations: 78, year: 2025)
--   `jY919eMAAAAJ:blknAaTinKkC` Olmo 3 (citations: 51, year: 2025)
--   `jY919eMAAAAJ:tzM49s52ZIMC` Olmo 3 (citations: 2, year: 2025)
+- - `jY919eMAAAAJ:bnK-pcrLprsC` Olmo 3 (citations: 78, year: 2025)
+- `jY919eMAAAAJ:blknAaTinKkC` Olmo 3 (citations: 51, year: 2025)
+- `jY919eMAAAAJ:tzM49s52ZIMC` Olmo 3 (citations: 2, year: 2025)
 
 ## 11. Olmoe: Open mixture-of-experts language models
 
@@ -141,10 +141,10 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:eQOLeE2rZwMC` Olmoe: Open mixture-of-experts language models (citations: 286*, year: 2025)
--   `jY919eMAAAAJ:WA5NYHcadZ8C` Olmoe: Open mixture-of-experts language models, 2024 (citations: 17, year: unknown year)
--   `jY919eMAAAAJ:W5xh706n7nkC` Sewon Min, Weijia Shi, Pete Walsh, Oyvind Tafjord, Nathan Lambert, and 1 others. 2024. Olmoe: Open mixture-of-experts language models (citations: 12, year: unknown year)
--   `jY919eMAAAAJ:Fu2w8maKXqMC` Sewon Min, Weijia Shi, Evan Pete Walsh, Oyvind Tafjord, Nathan Lambert, et al. 2025. OLMoE: Open mixture-of-experts language models (citations: 2, year: unknown year)
+- - `jY919eMAAAAJ:eQOLeE2rZwMC` Olmoe: Open mixture-of-experts language models (citations: 286\*, year: 2025)
+- `jY919eMAAAAJ:WA5NYHcadZ8C` Olmoe: Open mixture-of-experts language models, 2024 (citations: 17, year: unknown year)
+- `jY919eMAAAAJ:W5xh706n7nkC` Sewon Min, Weijia Shi, Pete Walsh, Oyvind Tafjord, Nathan Lambert, and 1 others. 2024. Olmoe: Open mixture-of-experts language models (citations: 12, year: unknown year)
+- `jY919eMAAAAJ:Fu2w8maKXqMC` Sewon Min, Weijia Shi, Evan Pete Walsh, Oyvind Tafjord, Nathan Lambert, et al. 2025. OLMoE: Open mixture-of-experts language models (citations: 2, year: unknown year)
 
 ## 12. One thousand and one pairs: A “novel” challenge for long-context language models
 
@@ -155,9 +155,9 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:j3f4tGmQtD8C` One thousand and one pairs: A “novel” challenge for long-context language models (citations: 96, year: 2024)
--   `jY919eMAAAAJ:EkHepimYqZsC` One thousand and one pairs: A” novel” challenge for long-context language models, 2024 (citations: 5, year: unknown year)
--   `jY919eMAAAAJ:ipzZ9siozwsC` One thousand and one pairs: A “novel” challenge for long-context language models (citations: 2, year: 2024)
+- - `jY919eMAAAAJ:j3f4tGmQtD8C` One thousand and one pairs: A “novel” challenge for long-context language models (citations: 96, year: 2024)
+- `jY919eMAAAAJ:EkHepimYqZsC` One thousand and one pairs: A” novel” challenge for long-context language models, 2024 (citations: 5, year: unknown year)
+- `jY919eMAAAAJ:ipzZ9siozwsC` One thousand and one pairs: A “novel” challenge for long-context language models (citations: 2, year: 2024)
 
 ## 13. Ontology alignment in the biomedical domain using entity definitions and context
 
@@ -168,8 +168,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:zA6iFVUQeVQC` Ontology alignment in the biomedical domain using entity definitions and context (citations: 82, year: 2018)
--   `jY919eMAAAAJ:nrtMV_XWKgEC` Ontology alignment in the biomedical domain using entity definitions and context (citations: 3, year: 2018)
+- - `jY919eMAAAAJ:zA6iFVUQeVQC` Ontology alignment in the biomedical domain using entity definitions and context (citations: 82, year: 2018)
+- `jY919eMAAAAJ:nrtMV_XWKgEC` Ontology alignment in the biomedical domain using entity definitions and context (citations: 3, year: 2018)
 
 ## 14. Openscholar: Synthesizing scientific literature with retrieval-augmented lms
 
@@ -180,11 +180,11 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:SP6oXDckpogC` Openscholar: Synthesizing scientific literature with retrieval-augmented lms (citations: 169*, year: 2024)
--   `jY919eMAAAAJ:WqliGbK-hY8C` others. 2024. Openscholar: Synthesizing scientific literature with retrieval-augmented lms (citations: 28, year: 1)
--   `jY919eMAAAAJ:tkaPQYYpVKoC` Openscholar: Synthesizing scientific literature with retrieval-augmented lms, 2024 (citations: 20, year: unknown year)
--   `jY919eMAAAAJ:SdhP9T11ey4C` Openscholar: Synthesizing scientific literature with retrieval-augmented lms, CoRR abs/2411.14199 (2024) (citations: 3, year: 2024)
--   `jY919eMAAAAJ:AXPGKjj_ei8C` OpenScholar: Synthesizing Scientific Literature with Retrieval-augmented LMs, November 2024 (citations: 3, year: unknown year)
+- - `jY919eMAAAAJ:SP6oXDckpogC` Openscholar: Synthesizing scientific literature with retrieval-augmented lms (citations: 169\*, year: 2024)
+- `jY919eMAAAAJ:WqliGbK-hY8C` others. 2024. Openscholar: Synthesizing scientific literature with retrieval-augmented lms (citations: 28, year: 1)
+- `jY919eMAAAAJ:tkaPQYYpVKoC` Openscholar: Synthesizing scientific literature with retrieval-augmented lms, 2024 (citations: 20, year: unknown year)
+- `jY919eMAAAAJ:SdhP9T11ey4C` Openscholar: Synthesizing scientific literature with retrieval-augmented lms, CoRR abs/2411.14199 (2024) (citations: 3, year: 2024)
+- `jY919eMAAAAJ:AXPGKjj_ei8C` OpenScholar: Synthesizing Scientific Literature with Retrieval-augmented LMs, November 2024 (citations: 3, year: unknown year)
 
 ## 15. Organize the web: Constructing domains enhances pre-training data curation
 
@@ -195,8 +195,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:L8Ckcad2t8MC` Organize the web: Constructing domains enhances pre-training data curation (citations: 38, year: 2025)
--   `jY919eMAAAAJ:JoZmwDi-zQgC` Sewon Min, Hannaneh Hajishirzi, Danqi Chen, and Luca Soldaini. 2025. Organize the web: Constructing domains enhances pretraining data curation (citations: 23, year: 2025)
+- - `jY919eMAAAAJ:L8Ckcad2t8MC` Organize the web: Constructing domains enhances pre-training data curation (citations: 38, year: 2025)
+- `jY919eMAAAAJ:JoZmwDi-zQgC` Sewon Min, Hannaneh Hajishirzi, Danqi Chen, and Luca Soldaini. 2025. Organize the web: Constructing domains enhances pretraining data curation (citations: 23, year: 2025)
 
 ## 16. Overview of the second workshop on scholarly document processing
 
@@ -207,8 +207,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:KxtntwgDAa4C` Overview of the second workshop on scholarly document processing (citations: 8, year: 2021)
--   `jY919eMAAAAJ:qjMakFHDy7sC` Proceedings of the Second Workshop on Scholarly Document Processing (citations: 0, year: 2021)
+- - `jY919eMAAAAJ:KxtntwgDAa4C` Overview of the second workshop on scholarly document processing (citations: 8, year: 2021)
+- `jY919eMAAAAJ:qjMakFHDy7sC` Proceedings of the Second Workshop on Scholarly Document Processing (citations: 0, year: 2021)
 
 ## 17. Paloma: A benchmark for evaluating language model fit
 
@@ -219,9 +219,9 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:NMxIlDl6LWMC` Paloma: A benchmark for evaluating language model fit (citations: 24, year: 2024)
--   `jY919eMAAAAJ:ML0RJ9NH7IQC` Ananya Harsh Jha, Oyvind Tafjord, Dustin Schwenk, Evan Pete Walsh, Yanai Elazar, Kyle Lo, et al. 2023. Paloma: A benchmark for evaluating language model fit (citations: 14, year: 2023)
--   `jY919eMAAAAJ:4MWp96NkSFoC` Ananya Harsh Jha, Oyvind Tafjord, Dustin Schwenk, Evan Walsh, Yanai Elazar, Kyle Lo, and 1 others. 2024. Paloma: A benchmark for evaluating language model fit (citations: 8, year: unknown year)
+- - `jY919eMAAAAJ:NMxIlDl6LWMC` Paloma: A benchmark for evaluating language model fit (citations: 24, year: 2024)
+- `jY919eMAAAAJ:ML0RJ9NH7IQC` Ananya Harsh Jha, Oyvind Tafjord, Dustin Schwenk, Evan Pete Walsh, Yanai Elazar, Kyle Lo, et al. 2023. Paloma: A benchmark for evaluating language model fit (citations: 14, year: 2023)
+- `jY919eMAAAAJ:4MWp96NkSFoC` Ananya Harsh Jha, Oyvind Tafjord, Dustin Schwenk, Evan Walsh, Yanai Elazar, Kyle Lo, and 1 others. 2024. Paloma: A benchmark for evaluating language model fit (citations: 8, year: unknown year)
 
 ## 18. peS2o (pretraining efficiently on S2ORC) dataset
 
@@ -232,8 +232,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:_FxGoFyzp5QC` peS2o (pretraining efficiently on S2ORC) dataset (citations: 69, year: 2023)
--   `jY919eMAAAAJ:yB1At4FlUx8C` peS2o (Pretraining Efficiently on S2ORC) Dataset, 2023 (citations: 6, year: unknown year)
+- - `jY919eMAAAAJ:_FxGoFyzp5QC` peS2o (pretraining efficiently on S2ORC) dataset (citations: 69, year: 2023)
+- `jY919eMAAAAJ:yB1At4FlUx8C` peS2o (Pretraining Efficiently on S2ORC) Dataset, 2023 (citations: 6, year: unknown year)
 
 ## 19. S2ORC: The semantic scholar open research corpus
 
@@ -244,10 +244,10 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:u9iWguZQMMsC` S2ORC: The semantic scholar open research corpus (citations: 984, year: 2020)
--   `jY919eMAAAAJ:JQOojiI6XY0C` S2ORC: The semantic scholar open research corpus. arXiv 2019 (citations: 8, year: 1911)
--   `jY919eMAAAAJ:35r97b3x0nAC` S2ORC: The Semantic Scholar Open Research Corpus (2019) (citations: 5, year: 1911)
--   `jY919eMAAAAJ:uLbwQdceFCQC` S2ORC: The Semantic Scholar Open Research Corpus (arXiv: 1911.02782). arXiv (citations: 2, year: 1911)
+- - `jY919eMAAAAJ:u9iWguZQMMsC` S2ORC: The semantic scholar open research corpus (citations: 984, year: 2020)
+- `jY919eMAAAAJ:JQOojiI6XY0C` S2ORC: The semantic scholar open research corpus. arXiv 2019 (citations: 8, year: 1911)
+- `jY919eMAAAAJ:35r97b3x0nAC` S2ORC: The Semantic Scholar Open Research Corpus (2019) (citations: 5, year: 1911)
+- `jY919eMAAAAJ:uLbwQdceFCQC` S2ORC: The Semantic Scholar Open Research Corpus (arXiv: 1911.02782). arXiv (citations: 2, year: 1911)
 
 ## 20. Scim: Intelligent faceted highlights for interactive, multi-pass skimming of scientific papers
 
@@ -258,8 +258,8 @@ Recorded examples: `24`
 - Review note: User explicitly reviewed displayed Scim faceted-highlights cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:eflP2zaiRacC` Scim: Intelligent faceted highlights for interactive, multi-pass skimming of scientific papers (citations: 10, year: 2022)
--   `jY919eMAAAAJ:ZuybSZzF8UAC` Scim: Intelligent faceted highlights for interactive, multi-pass skimming of scientific papers, 2022 (citations: 3, year: 2022)
+- - `jY919eMAAAAJ:eflP2zaiRacC` Scim: Intelligent faceted highlights for interactive, multi-pass skimming of scientific papers (citations: 10, year: 2022)
+- `jY919eMAAAAJ:ZuybSZzF8UAC` Scim: Intelligent faceted highlights for interactive, multi-pass skimming of scientific papers, 2022 (citations: 3, year: 2022)
 
 ## 21. Sciriff: A resource to enhance language model instruction-following over scientific literature
 
@@ -270,8 +270,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:hFOr9nPyWt4C` Sciriff: A resource to enhance language model instruction-following over scientific literature (citations: 42, year: 2025)
--   `jY919eMAAAAJ:N5tVd3kTz84C` others. 2024. SciRIFF: A resource to enhance language model instruction-following over scientific literature (citations: 3, year: 1)
+- - `jY919eMAAAAJ:hFOr9nPyWt4C` Sciriff: A resource to enhance language model instruction-following over scientific literature (citations: 42, year: 2025)
+- `jY919eMAAAAJ:N5tVd3kTz84C` others. 2024. SciRIFF: A resource to enhance language model instruction-following over scientific literature (citations: 3, year: 1)
 
 ## 22. The bigscience roots corpus: A 1.6 tb composite multilingual dataset
 
@@ -282,8 +282,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:UebtZRa9Y70C` The bigscience roots corpus: A 1.6 tb composite multilingual dataset (citations: 313, year: 2022)
--   `jY919eMAAAAJ:0KyAp5RtaNEC` The BigScience ROOTS corpus: A 1.6 TB composite multilingual dataset (2023) (citations: 2, year: unknown year)
+- - `jY919eMAAAAJ:UebtZRa9Y70C` The bigscience roots corpus: A 1.6 tb composite multilingual dataset (citations: 313, year: 2022)
+- `jY919eMAAAAJ:0KyAp5RtaNEC` The BigScience ROOTS corpus: A 1.6 TB composite multilingual dataset (2023) (citations: 2, year: unknown year)
 
 ## 23. TLDR: Extreme summarization of scientific documents
 
@@ -294,8 +294,8 @@ Recorded examples: `24`
 - Review note: User reviewed displayed cluster and approved merge with displayed canonical row.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:XiSMed-E-HIC` TLDR: Extreme summarization of scientific documents (citations: 347, year: 2020)
--   `jY919eMAAAAJ:BwyfMAYsbu0C` Tldr: Extreme summarization of scientific documents (2020) (citations: 3, year: 2004)
+- - `jY919eMAAAAJ:XiSMed-E-HIC` TLDR: Extreme summarization of scientific documents (citations: 347, year: 2020)
+- `jY919eMAAAAJ:BwyfMAYsbu0C` Tldr: Extreme summarization of scientific documents (2020) (citations: 3, year: 2004)
 
 ## 24. 2 OLMo 2 Furious
 
@@ -306,9 +306,9 @@ Recorded examples: `24`
 - Review note: User reviewed displayed six-row cluster and approved merge with displayed canonical row; applied as two exact sub-merges due Scholar five-selection merge limit.
 - Verification: `verified_visible_rows`
 
-- * `jY919eMAAAAJ:roLk4NBRz8UC` 2 OLMo 2 Furious (citations: 608*, year: 2024)
--   `jY919eMAAAAJ:5awf1xo2G04C` Faeze Brahman, Christopher Clark, Pradeep Dasigi, Nouha Dziri, and 21 others. 2024. 2 olmo 2 furious (citations: 17, year: unknown year)
--   `jY919eMAAAAJ:9vf0nzSNQJEC` OLMo 2 Furious. arXiv 2024 (citations: 7, year: 2)
--   `jY919eMAAAAJ:BUYA1_V_uYcC` others. 2025. 2 olmo 2 furious (citations: 4, year: 1)
--   `jY919eMAAAAJ:eJXPG6dFmWUC` & Hajishirzi, H.(2024). 2 OLMo 2 Furious (citations: 2, year: unknown year)
--   `jY919eMAAAAJ:Z5m8FVwuT1cC` others. 2025. 2 olmo 2 furious (colm’s version) (citations: 2, year: 1)
+- - `jY919eMAAAAJ:roLk4NBRz8UC` 2 OLMo 2 Furious (citations: 608\*, year: 2024)
+- `jY919eMAAAAJ:5awf1xo2G04C` Faeze Brahman, Christopher Clark, Pradeep Dasigi, Nouha Dziri, and 21 others. 2024. 2 olmo 2 furious (citations: 17, year: unknown year)
+- `jY919eMAAAAJ:9vf0nzSNQJEC` OLMo 2 Furious. arXiv 2024 (citations: 7, year: 2)
+- `jY919eMAAAAJ:BUYA1_V_uYcC` others. 2025. 2 olmo 2 furious (citations: 4, year: 1)
+- `jY919eMAAAAJ:eJXPG6dFmWUC` & Hajishirzi, H.(2024). 2 OLMo 2 Furious (citations: 2, year: unknown year)
+- `jY919eMAAAAJ:Z5m8FVwuT1cC` others. 2025. 2 olmo 2 furious (colm’s version) (citations: 2, year: 1)
